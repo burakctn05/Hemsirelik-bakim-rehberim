@@ -578,7 +578,7 @@ function initCarePlanWizard() {
     const stepItems = document.querySelectorAll('.step-item');
     const stepPanels = document.querySelectorAll('.wizard-step-panel');
 
-    window.triggerAuto10PlansAndGoToStep = function(targetStep = 2) {
+    window.triggerAuto10PlansAndGoToStep = function(targetStep = 4) {
         const patientForm = document.getElementById('patient-info-form');
         if (patientForm) {
             const formData = new FormData(patientForm);
@@ -607,7 +607,7 @@ function initCarePlanWizard() {
         const secCount = generated.length - mainCount;
 
         if (window.showToast) {
-            window.showToast(`⚡ Vital bulgular ve tıbbi tanıya özel ${generated.length} adet bakım planı (${mainCount} Ana + ${secCount} Yan Plan) başarıyla oluşturuldu!`, 'success');
+            window.showToast(`⚡ Vital bulgular ve tıbbi tanıya özel ${generated.length} adet bakım planı (${mainCount} Ana + ${secCount} Yan Plan) başarıyla oluşturuldu! Tablo önizlemesi açıldı.`, 'success');
         }
 
         window.goToWizardStep(targetStep);
@@ -889,33 +889,43 @@ function initCarePlanWizard() {
         carePlanBuilder.setAcademicInfo(academic);
     }
 
-    // Final Save / Export / Copy / JSON Backup Buttons
-
-    document.getElementById('save-plan-btn')?.addEventListener('click', () => {
+    // Final Save / Export / Copy / JSON Backup Buttons & Handlers
+    window.saveCurrentPlanHandler = function() {
         syncFormToState();
         const saved = window.savePlanToStorage(carePlanBuilder.currentPlan);
-        if (window.showToast) window.showToast(`"Bakım Planı (${saved.patientInfo?.name || 'Hasta'})" başarıyla kaydedildi!`, 'success');
-    });
+        const name = saved?.patientInfo?.name || 'Hasta';
+        if (window.showToast) window.showToast(`💾 "${name}" bakım planı başarıyla kaydedildi!`, 'success');
+    };
 
-    document.getElementById('copy-plan-btn')?.addEventListener('click', () => {
+    window.copyCurrentPlanHandler = function() {
         syncFormToState();
         window.copyPlanToClipboard(carePlanBuilder.currentPlan);
-    });
+    };
 
+    window.exportCurrentPlanAsWord = function() {
+        syncFormToState();
+        window.exportPlanAsWord(carePlanBuilder.currentPlan);
+    };
+
+    window.exportCurrentPlanAsPDF = function() {
+        syncFormToState();
+        window.exportPlanAsPDF(carePlanBuilder.currentPlan);
+    };
+
+    window.exportCurrentPlanAsJSON = function() {
+        syncFormToState();
+        window.exportPlanAsJSON(carePlanBuilder.currentPlan);
+    };
+
+    document.getElementById('save-plan-btn')?.addEventListener('click', window.saveCurrentPlanHandler);
+    document.getElementById('copy-plan-btn')?.addEventListener('click', window.copyCurrentPlanHandler);
     document.getElementById('export-text-btn')?.addEventListener('click', () => {
         syncFormToState();
         window.exportPlanAsText(carePlanBuilder.currentPlan);
     });
-
-    document.getElementById('export-word-btn')?.addEventListener('click', () => {
-        syncFormToState();
-        window.exportPlanAsWord(carePlanBuilder.currentPlan);
-    });
-
-    document.getElementById('export-json-btn')?.addEventListener('click', () => {
-        syncFormToState();
-        window.exportPlanAsJSON(carePlanBuilder.currentPlan);
-    });
+    document.getElementById('export-word-btn')?.addEventListener('click', window.exportCurrentPlanAsWord);
+    document.getElementById('export-pdf-btn')?.addEventListener('click', window.exportCurrentPlanAsPDF);
+    document.getElementById('export-json-btn')?.addEventListener('click', window.exportCurrentPlanAsJSON);
 
     const importJsonBtn = document.getElementById('import-json-btn');
     const importFileInput = document.getElementById('import-json-file-input');
@@ -1371,17 +1381,28 @@ function renderCarePlanPreviewTable() {
     const mainCount = items.filter(cp => cp.isMainPlan !== false).length;
     const secCount = items.length - mainCount;
 
+    let bmiSnippet = '';
+    if (info.weight && info.height) {
+        const w = parseFloat(info.weight);
+        const h = parseFloat(info.height) / 100;
+        if (w > 0 && h > 0) {
+            const bmi = (w / (h * h)).toFixed(1);
+            bmiSnippet = ` | <strong>Kilo:</strong> ${info.weight} kg, <strong>Boy:</strong> ${info.height} cm (<strong>VKİ:</strong> ${bmi} kg/m²)`;
+        }
+    }
+
     html += `
         <div class="patient-print-summary">
             <div><strong>Hasta Adı Soyadı:</strong> ${info.name || 'Girilmedi'}</div>
-            <div><strong>Yaş / Cinsiyet:</strong> ${info.age || '-'} / ${info.gender || '-'}</div>
+            <div><strong>Yaş / Cinsiyet:</strong> ${info.age || '-'} / ${info.gender || '-'}${bmiSnippet}</div>
             <div><strong>Tıbbi Tanı:</strong> ${info.diagnosis || 'Girilmedi'}</div>
             <div><strong>Oda / Servis:</strong> ${info.room || 'Girilmedi'}</div>
-            <div style="grid-column: span 2;">
-                <strong>Yaşam Bulguları:</strong> Ateş: ${v.ates || '-'}°C | TA: ${v.tansiyonSystolic || '-'}/${v.tansiyonDiastolic || '-'} | Nabız: ${v.nabiz || '-'}/dk | Solunum: ${v.solunum || '-'}/dk | SpO2: %${v.spo2 || '-'} | Ağrı: ${v.agri || '-'}/10
+            <div style="grid-column: 1 / -1;">
+                <strong>Yaşam Bulguları:</strong> Ateş: ${v.ates || '-'}°C | TA: ${v.tansiyonSystolic || '-'}/${v.tansiyonDiastolic || '-'} mmHg | Nabız: ${v.nabiz || '-'}/dk | Solunum: ${v.solunum || '-'}/dk | SpO2: %${v.spo2 || '-'} | Ağrı: ${v.agri || '0'}/10
             </div>
-            <div style="grid-column: span 2; background: rgba(13,148,136,0.1); color: var(--primary-dark); font-weight: 700; padding: 4px 8px; border-radius: 4px;">
-                📋 Bakım Planı Özeti: Toplam ${items.length} Adet Hemşirelik Bakım Planı (${mainCount} Ana Bakım Planı + ${secCount} Yan Bakım Planı)
+            <div style="grid-column: 1 / -1; background: rgba(13,148,136,0.1); color: var(--primary-dark); font-weight: 700; padding: 6px 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span>📋 Bakım Planı Özeti: Toplam ${items.length} Adet Hemşirelik Bakım Planı (${mainCount} Ana Bakım Planı + ${secCount} Yan Bakım Planı)</span>
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary);">NANDA-I • NIC • NOC Uyumlu</span>
             </div>
         </div>
 
@@ -1406,7 +1427,13 @@ function renderCarePlanPreviewTable() {
                 <tbody>`;
 
     if (!items || items.length === 0) {
-        html += `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 30px;">Henüz plana bir hemşirelik tanısı eklenmedi. Step 2\'ye dönüp tanı ekleyin.</td></tr>`;
+        html += `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 36px 20px;">
+            <p style="margin-bottom: 12px; font-size: 1rem;">Henüz bakım planına bir hemşirelik tanısı eklenmedi.</p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-sm btn-success" onclick="triggerAuto10PlansAndGoToStep(4)" style="background: linear-gradient(135deg, #10b981, #059669); border: none;">⚡ 10+ Planı Otomatik Oluştur</button>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="goToWizardStep(2)">🔍 Tanı Listesinden Seç</button>
+            </div>
+        </td></tr>`;
     } else {
         items.forEach((cp, idx) => {
             const nandaList = window.NANDA_DIAGNOSES || [];
@@ -2090,8 +2117,12 @@ function initTemplateLibrary() {
         document.getElementById('vital-spo2-input').value = v.spo2 || '';
         document.getElementById('vital-agri-input').value = v.agri || '0';
 
-        const tabBtn = document.querySelector('.nav-tab[data-tab="builder"]');
-        if (tabBtn) tabBtn.click();
+        if (typeof window.switchTab === 'function') {
+            window.switchTab('builder');
+        } else {
+            const tabBtn = document.querySelector('.nav-tab[data-tab="builder"], .mobile-nav-btn[data-tab="builder"]');
+            if (tabBtn) tabBtn.click();
+        }
         window.goToWizardStep(4);
     };
 }
@@ -2427,10 +2458,11 @@ function renderSavedPlansList() {
                         Oluşturulma: ${p.createdAt || '-'} | Tanı: ${p.patientInfo?.diagnosis || '-'}
                     </p>
                 </div>
-                <div style="display: flex; gap: 8px;">
-                    <button class="btn btn-sm btn-primary" onclick="loadSavedPlanToBuilder('${p.id}')">📂 Yükle & Aç</button>
-                    <button class="btn btn-sm btn-secondary" onclick="exportSavedPlanAsWord('${p.id}')">📝 Word İndir</button>
-                    <button class="btn btn-sm btn-danger" onclick="deleteSavedPlanItem('${p.id}')">🗑️ Sil</button>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="btn btn-sm btn-primary" onclick="loadSavedPlanToBuilder('${p.id}')">📂 Yükle & Önizle</button>
+                    <button class="btn btn-sm btn-success" onclick="exportSavedPlanAsPDF('${p.id}')" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; color: #fff;">📥 PDF</button>
+                    <button class="btn btn-sm btn-secondary" onclick="exportSavedPlanAsWord('${p.id}')">📝 Word</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteSavedPlanItem('${p.id}')" title="Planı Sil">🗑️</button>
                 </div>
 
             </div>
@@ -2464,9 +2496,23 @@ function renderSavedPlansList() {
         document.getElementById('vital-spo2-input').value = v.spo2 || '';
         document.getElementById('vital-agri-input').value = v.agri || '0';
 
-        const tabBtn = document.querySelector('.nav-tab[data-tab="builder"]');
-        if (tabBtn) tabBtn.click();
+        if (typeof window.switchTab === 'function') {
+            window.switchTab('builder');
+        } else {
+            const tabBtn = document.querySelector('.nav-tab[data-tab="builder"], .mobile-nav-btn[data-tab="builder"]');
+            if (tabBtn) tabBtn.click();
+        }
         window.goToWizardStep(4);
+    };
+
+    window.exportSavedPlanAsPDF = function(planId) {
+        const plans = window.getSavedPlans();
+        const p = plans.find(item => item.id === planId);
+        if (p) {
+            carePlanBuilder.loadFullPlan(p);
+            if (typeof renderCarePlanPreviewTable === 'function') renderCarePlanPreviewTable();
+            window.exportPlanAsPDF(p);
+        }
     };
 
     window.exportSavedPlanAsWord = function(planId) {
@@ -3369,6 +3415,7 @@ window.updateWizardStickyBarUI = function() {
         const numDisp = document.getElementById('wizard-sticky-step-num');
         const nextBtn = document.getElementById('wizard-sticky-next-btn');
         const backBtn = document.getElementById('wizard-sticky-back-btn');
+        const wordBtn = document.getElementById('wizard-sticky-word-btn');
 
         const step = typeof currentStep !== 'undefined' ? currentStep : 1;
         if (numDisp) numDisp.textContent = step;
@@ -3386,13 +3433,32 @@ window.updateWizardStickyBarUI = function() {
 
         if (nextBtn) {
             if (step === 1) {
-                nextBtn.innerHTML = 'Tanı Seçimi →';
+                nextBtn.innerHTML = '⚡ 10+ Plan Oluştur';
+                nextBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                nextBtn.style.border = 'none';
+                nextBtn.style.color = '#ffffff';
+                if (wordBtn) wordBtn.style.display = 'none';
             } else if (step === 2) {
                 nextBtn.innerHTML = 'NIC / NOC →';
+                nextBtn.style.background = '';
+                nextBtn.style.border = '';
+                nextBtn.style.color = '';
+                if (wordBtn) wordBtn.style.display = 'none';
             } else if (step === 3) {
-                nextBtn.innerHTML = 'Önizleme & PDF →';
+                nextBtn.innerHTML = 'Önizleme & İndir →';
+                nextBtn.style.background = 'linear-gradient(135deg, #0d9488, #059669)';
+                nextBtn.style.border = 'none';
+                nextBtn.style.color = '#ffffff';
+                if (wordBtn) wordBtn.style.display = 'none';
             } else if (step === 4) {
-                nextBtn.innerHTML = '🖨️ PDF İndir / Yazdır';
+                nextBtn.innerHTML = '📥 PDF İndir';
+                nextBtn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                nextBtn.style.border = 'none';
+                nextBtn.style.color = '#ffffff';
+                if (wordBtn) {
+                    wordBtn.style.display = 'inline-flex';
+                    wordBtn.innerHTML = '📝 Word İndir';
+                }
             }
         }
     } else {
@@ -3403,13 +3469,23 @@ window.updateWizardStickyBarUI = function() {
 window.wizardStickyNextHandler = function() {
     const step = typeof currentStep !== 'undefined' ? currentStep : 1;
     if (step === 1) {
-        if (typeof window.goToWizardStep === 'function') window.goToWizardStep(2);
+        if (typeof window.triggerAuto10PlansAndGoToStep === 'function') {
+            window.triggerAuto10PlansAndGoToStep(4);
+        } else if (typeof window.goToWizardStep === 'function') {
+            window.goToWizardStep(4);
+        }
     } else if (step === 2) {
         if (typeof window.goToWizardStep === 'function') window.goToWizardStep(3);
     } else if (step === 3) {
         if (typeof window.goToWizardStep === 'function') window.goToWizardStep(4);
     } else if (step === 4) {
-        if (typeof window.printCarePlan === 'function') window.printCarePlan();
+        if (typeof window.exportCurrentPlanAsPDF === 'function') {
+            window.exportCurrentPlanAsPDF();
+        } else if (typeof window.exportPlanAsPDF === 'function') {
+            window.exportPlanAsPDF();
+        } else if (typeof window.printCarePlan === 'function') {
+            window.printCarePlan();
+        }
     }
 };
 

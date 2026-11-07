@@ -6,8 +6,15 @@
     /* Hide all non-printable UI components */
     body::before, body::after,
     .app-header, .nav-tabs, .hero-card, .stepper-container,
-    .btn, .modal-backdrop, .no-print {
+    .btn, .modal-backdrop, .no-print, .step4-actions-card, .step4-bottom-actions, .wizard-mobile-sticky-bar {
         display: none !important;
+    }
+
+    .tab-content, #tab-builder, .wizard-step-panel, .plan-table-wrapper {
+        contain: none !important;
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
     }
 
     body {

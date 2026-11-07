@@ -1,10 +1,11 @@
-const CACHE_NAME = 'bakimrehberim-v8.4';
+const CACHE_NAME = 'bakimrehberim-v8.5';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './css/main.css',
     './css/components.css',
     './css/print.css',
+    './js/html2pdf.bundle.min.js',
     './js/nandaData.js',
     './js/templatesData.js',
     './js/calculators.js',

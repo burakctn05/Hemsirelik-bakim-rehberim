@@ -2930,6 +2930,47 @@ body.dark-theme .sheet-version-tag {
         background: rgba(16, 185, 129, 0.2);
         color: #34d399;
     }
+
+    .wizard-mobile-sticky-bar #wizard-sticky-actions-container {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .wizard-mobile-sticky-bar .btn {
+        padding: 7px 11px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border-radius: 10px;
+        white-space: nowrap;
+    }
+}
+
+/* Step 4 Bottom Actions Toolbar */
+.step4-bottom-actions {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+body.dark-theme .step4-bottom-actions {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+@media (max-width: 900px) {
+    .step4-bottom-actions {
+        padding: 12px;
+        flex-direction: column;
+    }
+    .step4-bottom-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 /* ==========================================================================
