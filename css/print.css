@@ -2,6 +2,11 @@
    Hemşirelik Bakım Rehberim - Print & Academic PDF Export Stylesheet
    ========================================================================== */
 
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
 @media print {
     /* Hide all non-printable UI components */
     body::before, body::after,
@@ -79,7 +84,25 @@
     .plan-table {
         background-color: #fff !important;
         color: #000 !important;
-        font-size: 9.5pt !important;
+        font-size: 9pt !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+
+    .plan-table thead {
+        display: table-header-group;
+    }
+
+    .plan-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .plan-table th, .plan-table td {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
     }
 
     .plan-table th {

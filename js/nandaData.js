@@ -75,7 +75,7 @@ window.NANDA_DIAGNOSES = [
         ],
         rationales: [
             'High-Fowler pozisyonu diyaframın aşağı inmesini sağlayarak akciğer ekspansiyonunu ve vital kapasiteyi maksimuma çıkarır.',
-            'Ekjenik O2 desteği doku perfüzyonunu ve alveoler PaO2 basıncını artırarak hücresel hipoksiyi önler.',
+            'Eksojen O2 desteği doku perfüzyonunu ve alveoler PaO2 basıncını artırarak hücresel hipoksiyi önler.',
             'Derin solunum egzersizleri alveollerin açık kalmasını sağlar, sürfaktan salgısını uyarır ve atelektaziyi engeller.',
             'AKG takibi ventilasyon ve asit-baz dengesindeki değişiklikleri değerlendirmek için altın standarttır.'
         ],

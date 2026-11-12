@@ -225,17 +225,33 @@ window.exportPlanAsWord = function(planObject) {
 
     let html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
     <head><meta charset="utf-8"><title>Hemşirelik Bakım Planı - ${safeName}</title>
+    <!--[if gte mso 9]><xml>
+      <w:WordDocument>
+        <w:View>Print</w:View>
+        <w:Zoom>95</w:Zoom>
+        <w:DoNotOptimizeForBrowser/>
+      </w:WordDocument>
+    </xml><![endif]-->
     <style>
-        body { font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #1e293b; line-height: 1.4; }
-        h1 { font-size: 18pt; text-align: center; color: #0d9488; margin-bottom: 4pt; }
-        p.sub { font-size: 10pt; text-align: center; color: #64748b; margin-top: 0; margin-bottom: 16pt; }
-        table { width: 100%; border-collapse: collapse; margin-bottom: 16pt; }
-        th, td { border: 1px solid #94a3b8; padding: 7pt 9pt; vertical-align: top; }
-        th { background-color: #0d9488; color: #ffffff; font-weight: bold; text-align: center; font-size: 11pt; }
-        .info-table td { background-color: #f8fafc; font-size: 10.5pt; }
+        @page WordSection1 {
+            size: 297mm 210mm;
+            mso-page-orientation: landscape;
+            margin: 1.2cm 1.2cm 1.2cm 1.2cm;
+        }
+        div.WordSection1 { page: WordSection1; }
+        body { font-family: 'Calibri', 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #1e293b; line-height: 1.38; margin: 0; }
+        h1 { font-size: 16pt; text-align: center; color: #0d9488; margin: 0 0 3pt 0; }
+        p.sub { font-size: 9.5pt; text-align: center; color: #64748b; margin-top: 0; margin-bottom: 12pt; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 12pt; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; }
+        th, td { border: 1px solid #94a3b8; padding: 6pt 7pt; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; font-size: 9.5pt; }
+        th { background-color: #0d9488; color: #ffffff; font-weight: bold; text-align: center; font-size: 10pt; }
+        .info-table td { background-color: #f8fafc; font-size: 9.8pt; }
     </style>
     </head>
     <body>
+    <div class="WordSection1">
         ${academicTableHtml}
 
         <h1>T.C. HEMŞİRELİK BAKIM PLANI</h1>
@@ -258,10 +274,10 @@ window.exportPlanAsWord = function(planObject) {
         <table>
             <thead>
                 <tr>
-                    <th style="width: 22%;">Hemşirelik Tanısı (NANDA-I)</th>
+                    <th style="width: 20%;">Hemşirelik Tanısı (NANDA-I)</th>
                     <th style="width: 20%;">İlişkili Faktörler & Belirtiler (PES)</th>
-                    <th style="width: 24%;">Hedefler (NOC & Likert Skalası)</th>
-                    <th style="width: 24%;">Girişimler (NIC, Sıklık & Otonomi)</th>
+                    <th style="width: 21%;">Hedefler (NOC & Likert Skalası)</th>
+                    <th style="width: 29%;">Girişimler (NIC, Sıklık & Otonomi)</th>
                     <th style="width: 10%;">Değerlendirme</th>
                 </tr>
             </thead>
@@ -271,14 +287,19 @@ window.exportPlanAsWord = function(planObject) {
     if (carePlans.length === 0) {
         html += `<tr><td colspan="5" style="text-align:center; padding: 20pt; color: #64748b;">Henüz bakım planına tanı eklenmedi.</td></tr>`;
     } else {
+        const nandaList = window.NANDA_DIAGNOSES || [];
         carePlans.forEach((cp, idx) => {
+            const origDiag = nandaList.find(d => d.id === cp.diagnosisId);
+            const rationalesList = origDiag ? (origDiag.rationales || []) : [];
             const isMain = cp.isMainPlan !== false;
             const badgeLabel = isMain ? `[Ana Plan #${idx + 1}]` : `[Yan Plan #${idx + 1}]`;
             const nocText = (cp.noc || []).map(n => `• ${n}`).join('<br>');
-            const nicText = (cp.nic || []).map(n => {
+            const nicText = (cp.nic || []).map((n, idxNic) => {
                 const autonomy = window.getNicAutonomyInfo ? window.getNicAutonomyInfo(n) : { cleanText: n, badgeHtml: '' };
-                return `• ${autonomy.cleanText}`;
+                const r = rationalesList.length > 1 ? rationalesList[idxNic] : null;
+                return `• ${autonomy.cleanText}${r ? `<br><span style="color:#0284c7; font-size:8.5pt; font-style:italic;">Gerekçe: ${r}</span>` : ''}`;
             }).join('<br><br>');
+            const sharedRat = rationalesList.length === 1 ? `<br><span style="color:#0284c7; font-size:8.5pt; font-style:italic;"><strong>Bilimsel Gerekçe:</strong> ${rationalesList[0]}</span>` : '';
             const scoreInfo = cp.scoreBefore && cp.scoreTarget ? `<br><small style="color:#0d9488;"><strong>[Puan: Önce ${cp.scoreBefore}/5 ➔ Hedef ${cp.scoreTarget}/5]</strong></small>` : '';
             const freqInfo = cp.frequency ? `<br><small style="color:#2563eb;"><strong>[Sıklık: ${cp.frequency}]</strong></small>` : '';
 
@@ -290,7 +311,7 @@ window.exportPlanAsWord = function(planObject) {
                     </td>
                     <td><strong>Etiyoloji:</strong> ${cp.etiology || '-'}<br><br><strong>Belirtiler:</strong> ${cp.symptoms || '-'}</td>
                     <td>${nocText}${scoreInfo}</td>
-                    <td>${nicText}${freqInfo}</td>
+                    <td>${nicText}${sharedRat}${freqInfo}</td>
                     <td style="text-align: center;"><strong>${cp.evaluationStatus || 'Hedefe Ulaşıldı'}</strong></td>
                 </tr>`;
         });
@@ -310,6 +331,7 @@ window.exportPlanAsWord = function(planObject) {
         <div style="padding:10px 14px; border:1px solid #059669; background:#ecfdf5; text-align:center; font-size:9pt; color:#047857; font-style:italic;">
             "Bu bakım planı NANDA International 2024-2026 Taksonomisi, NIC (Nursing Interventions Classification 8th Ed.) ve NOC (Nursing Outcomes Classification 7th Ed.) klinik karar destek standartlarına uygun olarak oluşturulmuştur."
         </div>
+    </div>
     </body>
     </html>`;
 
@@ -353,23 +375,45 @@ window.exportPlanAsPDF = function(planObject) {
             return;
         }
 
-        // Build clean dedicated container for PDF generation
+        // Build clean dedicated container for PDF generation (fits A4 landscape 281mm printable width = 1020px safely)
+        const pdfBtn = document.getElementById('export-pdf-btn');
+        const originalPdfBtnHtml = pdfBtn ? pdfBtn.innerHTML : '';
+        if (pdfBtn) {
+            pdfBtn.disabled = true;
+            pdfBtn.setAttribute('aria-busy', 'true');
+            pdfBtn.innerHTML = '⏳ PDF Hazırlanıyor...';
+        }
+
         const pdfContainer = document.createElement('div');
         pdfContainer.className = 'pdf-render-root';
-        pdfContainer.style.width = '1080px';
-        pdfContainer.style.padding = '24px';
+        pdfContainer.style.width = '1020px';
+        pdfContainer.style.maxWidth = '1020px';
+        pdfContainer.style.boxSizing = 'border-box';
+        pdfContainer.style.padding = '18px 20px';
         pdfContainer.style.background = '#ffffff';
         pdfContainer.style.color = '#1e293b';
         pdfContainer.style.fontFamily = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif";
-        pdfContainer.style.fontSize = '12px';
-        pdfContainer.style.lineHeight = '1.45';
+        pdfContainer.style.fontSize = '11px';
+        pdfContainer.style.lineHeight = '1.42';
 
         pdfContainer.innerHTML = `
-            <div style="text-align: center; margin-bottom: 18px; border-bottom: 2.5px solid #0d9488; padding-bottom: 10px;">
-                <h1 style="color: #0d9488; font-size: 20px; font-weight: 800; margin: 0 0 4px 0; letter-spacing: 0.5px; text-transform: uppercase;">
+            <style>
+                .pdf-render-root * { box-sizing: border-box; }
+                .pdf-render-root .plan-table-wrapper { overflow: visible !important; width: 100% !important; max-width: 100% !important; border: none !important; margin: 0 !important; }
+                .pdf-render-root table.plan-table { width: 100% !important; min-width: 0 !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; margin-bottom: 14px !important; }
+                .pdf-render-root table.plan-table thead { display: table-header-group !important; }
+                .pdf-render-root table.plan-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+                .pdf-render-root table.plan-table th,
+                .pdf-render-root table.plan-table td { overflow-wrap: anywhere !important; word-break: break-word !important; white-space: normal !important; }
+                .pdf-render-root .table-bullet-list { padding-left: 14px; margin: 4px 0; }
+                .pdf-render-root .table-bullet-list li { margin-bottom: 5px; overflow-wrap: anywhere !important; }
+                .pdf-render-root .badge, .pdf-render-root .nic-autonomy-badge { white-space: normal !important; max-width: 100% !important; display: inline-block !important; }
+            </style>
+            <div style="text-align: center; margin-bottom: 14px; border-bottom: 2.5px solid #0d9488; padding-bottom: 8px;">
+                <h1 style="color: #0d9488; font-size: 18px; font-weight: 800; margin: 0 0 3px 0; letter-spacing: 0.5px; text-transform: uppercase;">
                     T.C. HEMŞİRELİK BAKIM PLANI
                 </h1>
-                <p style="color: #64748b; font-size: 11px; margin: 0; font-weight: 600;">
+                <p style="color: #64748b; font-size: 10.5px; margin: 0; font-weight: 600;">
                     Hemşirelik Bakım Rehberim - NANDA-I (2024-2026), NIC & NOC Standartlarında Dijital Akademik Form
                 </p>
             </div>
@@ -377,25 +421,14 @@ window.exportPlanAsPDF = function(planObject) {
         `;
 
         // Apply clean styling for print tables & badges in the clone
-        pdfContainer.querySelectorAll('.plan-table-wrapper').forEach(w => {
-            w.style.overflow = 'visible';
-            w.style.width = '100%';
-            w.style.border = 'none';
-        });
-
-        pdfContainer.querySelectorAll('table.plan-table').forEach(tbl => {
-            tbl.style.width = '100%';
-            tbl.style.borderCollapse = 'collapse';
-            tbl.style.tableLayout = 'fixed';
-            tbl.style.marginBottom = '16px';
-        });
-
-        pdfContainer.querySelectorAll('table.plan-table th').forEach(th => {
+        const pdfColWidths = ['20%', '20%', '21%', '29%', '10%'];
+        pdfContainer.querySelectorAll('table.plan-table thead th').forEach((th, idx) => {
+            th.style.width = pdfColWidths[idx] || 'auto';
             th.style.backgroundColor = '#0d9488';
             th.style.color = '#ffffff';
             th.style.fontWeight = '700';
-            th.style.fontSize = '11px';
-            th.style.padding = '8px 10px';
+            th.style.fontSize = '10.5px';
+            th.style.padding = '7px 8px';
             th.style.border = '1px solid #0f766e';
             th.style.textAlign = 'center';
         });
@@ -403,11 +436,10 @@ window.exportPlanAsPDF = function(planObject) {
         pdfContainer.querySelectorAll('table.plan-table td').forEach(td => {
             td.style.backgroundColor = '#ffffff';
             td.style.color = '#1e293b';
-            td.style.fontSize = '10px';
-            td.style.padding = '8px 10px';
+            td.style.fontSize = '9.8px';
+            td.style.padding = '7px 8px';
             td.style.border = '1px solid #cbd5e1';
             td.style.verticalAlign = 'top';
-            td.style.wordBreak = 'break-word';
         });
 
         pdfContainer.querySelectorAll('.patient-print-summary').forEach(s => {
@@ -469,26 +501,39 @@ window.exportPlanAsPDF = function(planObject) {
         const opt = {
             margin: [8, 8, 8, 8],
             filename: filename,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { 
-                scale: 2, 
-                useCORS: true, 
-                logging: false, 
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: {
+                scale: 2,
+                width: 1020,
+                windowWidth: 1020,
+                useCORS: true,
+                logging: false,
                 letterRendering: true,
                 backgroundColor: '#ffffff'
             },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'], avoid: ['tr', '.signature-box', '.academic-signature-block', '.academic-citation-box'] }
+        };
+
+        const restorePdfBtn = () => {
+            if (pdfBtn) {
+                pdfBtn.disabled = false;
+                pdfBtn.removeAttribute('aria-busy');
+                pdfBtn.innerHTML = originalPdfBtnHtml;
+            }
         };
 
         html2pdf().set(opt).from(pdfContainer).save().then(() => {
-            if (window.showToast) window.showToast(`✅ "${safeName}" Renkli PDF belgesi başarıyla indirildi!`, 'success');
+            restorePdfBtn();
+            if (window.showToast) window.showToast(`✅ "${safeName}" Yatay A4 PDF belgesi başarıyla indirildi!`, 'success');
         }).catch(err => {
+            restorePdfBtn();
             console.error('html2pdf generation error, falling back to print:', err);
-            window.print();
+            if (window.showToast) window.showToast('⚠️ Otomatik PDF oluşturulamadı, tarayıcı yazdırma/PDF penceresi açılıyor...', 'warning');
+            setTimeout(() => window.print(), 350);
         });
     } else {
-        // Fallback to print
+        if (window.showToast) window.showToast('ℹ️ Yazdırma penceresinden "PDF olarak kaydet" seçebilirsiniz.', 'info');
         window.print();
     }
 };

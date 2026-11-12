@@ -3,7 +3,7 @@
  */
 
 // Global Instances & State
-const carePlanBuilder = new window.CarePlanBuilder();
+const carePlanBuilder = window.carePlanBuilder = new window.CarePlanBuilder();
 let currentStep = 1;
 let selectedDiagnosisForModal = null;
 
@@ -325,6 +325,7 @@ window.switchTab = function(targetTab, pushHistory = true) {
     if (typeof window.updateTopLeftBackButtonUI === 'function') window.updateTopLeftBackButtonUI();
     if (typeof updateMobileSelectedDockUI === 'function') updateMobileSelectedDockUI();
     if (typeof window.updateWizardStickyBarUI === 'function') window.updateWizardStickyBarUI();
+    if (targetTab === 'home' && typeof window.updateHomeRecentPlanBanner === 'function') window.updateHomeRecentPlanBanner();
     if (targetTab === 'saved' && typeof renderSavedPlansList === 'function') renderSavedPlansList();
     if (targetTab === 'blog' && typeof window.renderBlogCards === 'function') {
         const routeInfo = window.resolveRouteFromPath(location.pathname);
@@ -371,6 +372,41 @@ window.handleSmartAppBack = function(fromPopState = false) {
     }
 };
 
+window.updateHomeRecentPlanBanner = function() {
+    const banner = document.getElementById('home-recent-plan-banner');
+    if (!banner) return;
+
+    const current = window.carePlanBuilder && window.carePlanBuilder.currentPlan;
+    const saved = window.getSavedPlans ? window.getSavedPlans() : [];
+    const hasActiveDraft = current && ((current.patientInfo && current.patientInfo.name) || (current.carePlans && current.carePlans.length > 0));
+    const targetPlan = hasActiveDraft ? current : (saved.length > 0 ? saved[0] : null);
+
+    if (!targetPlan) {
+        banner.style.display = 'none';
+        return;
+    }
+
+    const pInfo = targetPlan.patientInfo || {};
+    const name = pInfo.name || 'Taslak Bakım Planı';
+    const diagCount = (targetPlan.carePlans || []).length;
+    const diagText = pInfo.diagnosis ? ` • ${pInfo.diagnosis}` : '';
+    const isDraftLabel = hasActiveDraft ? 'Aktif Çalışma Taslağı' : 'Son Kaydedilen Plan';
+
+    banner.style.display = 'flex';
+    banner.innerHTML = `
+        <div class="recent-plan-info">
+            <span class="recent-plan-badge">${isDraftLabel}</span>
+            <div class="recent-plan-title">${name}${diagText}</div>
+            <div class="recent-plan-meta">${diagCount} NANDA Tanısı hazır • Kaldığınız yerden devam edin</div>
+        </div>
+        <div class="recent-plan-actions">
+            <button type="button" class="btn btn-sm btn-primary" onclick="if(!window.carePlanBuilder.currentPlan.carePlans.length && window.getSavedPlans().length){ window.carePlanBuilder.loadFullPlan(window.getSavedPlans()[0]); } switchTab('builder'); goToWizardStep(${diagCount > 0 ? 4 : 1});">
+                Devam Et →
+            </button>
+        </div>
+    `;
+};
+
 window.updateTopLeftBackButtonUI = function() {
     const btn = document.getElementById('global-top-left-back-btn');
     if (!btn) return;
@@ -379,9 +415,9 @@ window.updateTopLeftBackButtonUI = function() {
     } else {
         btn.style.display = 'inline-flex';
         if (currentActiveTab === 'builder') {
-            btn.innerHTML = `← Adım ${currentStep > 1 ? (currentStep - 1) : 'Ana Sayfa'}`;
+            btn.innerHTML = currentStep > 1 ? `← Adım ${currentStep - 1}` : '← Ana Sayfa';
         } else {
-            btn.innerHTML = `← Ana Sayfa`;
+            btn.innerHTML = '← Ana Sayfa';
         }
     }
 };
@@ -435,6 +471,7 @@ function runAppInitialization() {
     safeExec(initAcademicAndChipsHandlers, 'initAcademicAndChipsHandlers');
     safeExec(restoreDraftIfAvailable, 'restoreDraftIfAvailable');
     safeExec(updateMobileSelectedDockUI, 'updateMobileSelectedDockUI');
+    safeExec(window.updateHomeRecentPlanBanner, 'updateHomeRecentPlanBanner');
 }
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
@@ -917,15 +954,11 @@ function initCarePlanWizard() {
         window.exportPlanAsJSON(carePlanBuilder.currentPlan);
     };
 
-    document.getElementById('save-plan-btn')?.addEventListener('click', window.saveCurrentPlanHandler);
-    document.getElementById('copy-plan-btn')?.addEventListener('click', window.copyCurrentPlanHandler);
+    // Step 4 action buttons use explicit onclick handlers in index.html; bind only buttons without inline handlers
     document.getElementById('export-text-btn')?.addEventListener('click', () => {
         syncFormToState();
         window.exportPlanAsText(carePlanBuilder.currentPlan);
     });
-    document.getElementById('export-word-btn')?.addEventListener('click', window.exportCurrentPlanAsWord);
-    document.getElementById('export-pdf-btn')?.addEventListener('click', window.exportCurrentPlanAsPDF);
-    document.getElementById('export-json-btn')?.addEventListener('click', window.exportCurrentPlanAsJSON);
 
     const importJsonBtn = document.getElementById('import-json-btn');
     const importFileInput = document.getElementById('import-json-file-input');
@@ -948,9 +981,6 @@ function initCarePlanWizard() {
         });
     }
 
-    document.getElementById('print-plan-btn')?.addEventListener('click', () => {
-        window.printCarePlan();
-    });
 }
 
 
@@ -1417,10 +1447,10 @@ function renderCarePlanPreviewTable() {
             <table class="plan-table">
                 <thead>
                     <tr>
-                        <th style="width: 22%;">Hemşirelik Tanısı (NANDA-I)</th>
-                        <th style="width: 22%;">Etiyoloji & Belirti/Bulgular</th>
-                        <th style="width: 23%;">Beklenen Hasta Çıktıları (NOC)</th>
-                        <th style="width: 23%;">Hemşirelik Girişimleri (NIC)</th>
+                        <th style="width: 20%;">Hemşirelik Tanısı (NANDA-I)</th>
+                        <th style="width: 20%;">Etiyoloji & Belirti/Bulgular</th>
+                        <th style="width: 21%;">Beklenen Hasta Çıktıları (NOC)</th>
+                        <th style="width: 29%;">Hemşirelik Girişimleri (NIC)</th>
                         <th style="width: 10%;">Değerlendirme</th>
                     </tr>
                 </thead>
@@ -1466,7 +1496,7 @@ function renderCarePlanPreviewTable() {
                         <ul class="table-bullet-list">
                             ${(cp.nic || []).map((n, idxNic) => {
                                 const autonomy = window.getNicAutonomyInfo(n);
-                                const r = rationalesList[idxNic] || rationalesList[0];
+                                const r = rationalesList.length > 1 ? rationalesList[idxNic] : null;
                                 return `
                                     <li style="margin-bottom: 8px;">
                                         <div style="margin-bottom: 3px;">${autonomy.badgeHtml}</div>
@@ -1476,6 +1506,7 @@ function renderCarePlanPreviewTable() {
                                 `;
                             }).join('')}
                         </ul>
+                        ${rationalesList.length === 1 ? `<div style="margin-top: 6px; font-size: 0.76rem; color: #0284c7; font-style: italic; background: rgba(2,132,199,0.08); padding: 5px 8px; border-radius: 6px;">🔬 <strong>Bilimsel Gerekçe:</strong> ${rationalesList[0]}</div>` : ''}
                         ${cp.frequency ? `<div style="margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--secondary); background: rgba(59,130,246,0.15); padding: 4px 8px; border-radius: 6px;">⏱️ Sıklık/Zaman: <strong>${cp.frequency}</strong></div>` : ''}
                     </td>
                     <td>
@@ -3110,25 +3141,25 @@ function initDevAdminModal() {
     };
 
     // 3 Fast Clicks Secret Gesture Listener
+    let clickCount = 0;
+    let clickTimer = null;
+    window.triggerDevBrandClick = function(e) {
+        if (e) e.preventDefault();
+        if (window.getSelection) window.getSelection().removeAllRanges();
+
+        clickCount++;
+        clearTimeout(clickTimer);
+
+        if (clickCount >= 3) {
+            clickCount = 0;
+            window.openDevAdminModal();
+            if (window.showToast) window.showToast('👨‍⚕️ Geliştirici Yönetim Paneli Açıldı', 'info');
+        } else {
+            clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
+        }
+    };
     if (triggerBtn) {
-        let clickCount = 0;
-        let clickTimer = null;
-
-        triggerBtn.addEventListener('click', (e) => {
-            if (e) e.preventDefault();
-            if (window.getSelection) window.getSelection().removeAllRanges();
-
-            clickCount++;
-            clearTimeout(clickTimer);
-
-            if (clickCount >= 3) {
-                clickCount = 0;
-                window.openDevAdminModal();
-                if (window.showToast) window.showToast('👨‍⚕️ Geliştirici Yönetim Paneli Açıldı', 'info');
-            } else {
-                clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
-            }
-        });
+        triggerBtn.addEventListener('click', window.triggerDevBrandClick);
     }
 
     // Keyboard Shortcut (Ctrl + Shift + A)

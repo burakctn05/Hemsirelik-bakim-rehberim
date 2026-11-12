@@ -58,6 +58,14 @@ window.CarePlanBuilder = class CarePlanBuilder {
     saveDraft() {
         try {
             localStorage.setItem('bakimrehberim_active_draft', JSON.stringify(this.currentPlan));
+            const ind = document.getElementById('draft-autosave-indicator');
+            if (ind) {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                ind.textContent = `✓ Taslak kaydedildi (${hh}:${mm})`;
+                ind.classList.add('is-saved');
+            }
         } catch (e) {
             console.error('Draft autosave error:', e);
         }

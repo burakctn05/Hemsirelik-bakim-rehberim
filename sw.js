@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bakimrehberim-v8.5';
+const CACHE_NAME = 'bakimrehberim-v9.0';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -15,6 +15,7 @@ const ASSETS_TO_CACHE = [
     './js/blogApp.js',
     './js/app.js',
     './assets/logo.png',
+    './assets/favicon.ico',
     './manifest.json'
 ];
 

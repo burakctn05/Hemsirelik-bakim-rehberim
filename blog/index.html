@@ -89,24 +89,21 @@
                         <p class="brand-subtext">
                             NANDA-I & Klinik Asistan
                             <span class="ecg-pulse-badge" title="NANDA-I Canlı Klinik Karar Destek Sistemi">
-                                <svg class="ecg-svg" viewBox="0 0 100 24" fill="none" stroke="currentColor">
+                                <svg class="ecg-svg" viewBox="0 0 100 24" fill="none" stroke="currentColor" aria-hidden="true">
+                                    <path d="M0 12 L20 12 L25 5 L30 19 L35 0 L40 24 L45 12 L50 12 L100 12" stroke-width="2.2" opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path class="ecg-path" d="M0 12 L20 12 L25 5 L30 19 L35 0 L40 24 L45 12 L50 12 L100 12" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </span>
                         </p>
-
-                        <div id="dev-brand-trigger" onmousedown="event.preventDefault();" style="font-size: 0.8rem; color: #a7f3d0; font-weight: 700; margin-top: 4px; letter-spacing: 0.03em; cursor: pointer; user-select: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;" title="Geliştirici Paneli (3 Kez Tıklayın)">
-                            👨‍⚕️ Geliştirici: <strong style="color: #ffffff;">Hemşire Burak ÇETİN</strong>
-                        </div>
                     </div>
                 </div>
 
                 <div class="mobile-header-actions">
-                    <button type="button" class="mobile-action-btn" id="mobile-search-btn" onclick="if(window.openCommandPalette) window.openCommandPalette();" title="Hızlı Arama">
-                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <button type="button" class="mobile-action-btn" id="mobile-search-btn" onclick="if(window.openCommandPalette) window.openCommandPalette();" title="Hızlı Arama" aria-label="Hızlı Arama">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </button>
-                    <button type="button" class="mobile-action-btn" id="mobile-theme-toggle-btn" onclick="if(window.toggleThemeMode) window.toggleThemeMode();" title="Gece Nöbeti Modu">
-                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <button type="button" class="mobile-action-btn" id="mobile-theme-toggle-btn" onclick="if(window.toggleThemeMode) window.toggleThemeMode();" title="Gece Nöbeti Modu" aria-label="Gece Nöbeti Modu">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                     </button>
                 </div>
             </div>
@@ -193,45 +190,49 @@
                         Yeni Bak&#305;m Plan&#305; Ba&#351;lat
                     </button>
                     <button class="btn btn-lg btn-secondary" data-goto-tab="templates" style="flex: 1; min-width: 200px; justify-content: center;">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                        Haz&#305;r &#350;ablonlar (26+)
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        Hazır Şablonlar (14)
                     </button>
                     <button class="btn btn-lg btn-outline" data-goto-tab="blog" style="flex: 1; min-width: 180px; justify-content: center;">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line></svg>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line></svg>
                         Blog &amp; Rehberler
                     </button>
                     <button class="btn btn-lg btn-outline trigger-cmd-palette" style="flex: 1; min-width: 180px; justify-content: center;">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                        H&#305;zl&#305; Arama (Ctrl + K)
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Hızlı Arama (Ctrl + K)
                     </button>
                 </div>
             </div>
+
+            <!-- Quick Resume Recent / Active Draft Plan Banner (Populated Dynamically) -->
+            <div id="home-recent-plan-banner" class="recent-plan-banner" style="display: none;"></div>
+
             <!-- Stats Bar -->
             <div class="stats-bar">
                 <div class="stat-card">
                     <div class="stat-icon-wrapper">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
                     </div>
                     <div>
-                        <div class="stat-number">50+</div>
+                        <div class="stat-number">42</div>
                         <div class="stat-label">NANDA-I Tanısı</div>
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon-wrapper">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                     </div>
                     <div>
-                        <div class="stat-number">26+</div>
+                        <div class="stat-number">14</div>
                         <div class="stat-label">Klinik Vaka Şablonu</div>
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon-wrapper">
-                        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line></svg>
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line></svg>
                     </div>
                     <div>
-                        <div class="stat-number">12+</div>
+                        <div class="stat-number">12</div>
                         <div class="stat-label">Klinik Ölçek & Persentil</div>
                     </div>
                 </div>
@@ -296,7 +297,7 @@
                             </div>
                             <div class="portal-card-title">Hazır Vaka Şablonları</div>
                             <div class="portal-card-desc">
-                                Pediatri, Kadın Doğum, Dahiliye, Cerrahi, Psikiyatri ve Nöroloji stajlarınız için hazırlanmış 26+ akademik klinik bakım planı şablonu.
+                                Pediatri, Kadın Doğum, Dahiliye, Cerrahi, Psikiyatri ve Nöroloji stajlarınız için hazırlanmış 14 klinik vaka (110+ tanı planı) şablonu.
                             </div>
                         </div>
                         <button class="btn btn-sm btn-outline portal-card-btn" data-goto-tab="templates">
@@ -312,7 +313,7 @@
                             </div>
                             <div class="portal-card-title">NANDA-I Tanı Sözlüğü</div>
                             <div class="portal-card-desc">
-                                50+ NANDA hemşirelik tanısının Domain, Sınıf, Tanım, İlişkili Faktörler (Etiyoloji), Girişimler (NIC) ve Hemşirelik Girişim Gerekçeleri.
+                                42 NANDA hemşirelik tanısının Domain, Sınıf, Tanım, İlişkili Faktörler (Etiyoloji), Girişimler (NIC) ve Bilimsel Girişim Gerekçeleri.
                             </div>
                         </div>
                         <button class="btn btn-sm btn-outline portal-card-btn" data-goto-tab="dictionary">
@@ -351,21 +352,24 @@
              TAB 2: CARE PLAN BUILDER (WIZARD)
              =================================================================== -->
         <section id="tab-builder" class="tab-content">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                <span id="draft-autosave-indicator" class="draft-autosave-pill" aria-live="polite">💾 Verileriniz cihazınızda güvenle saklanır</span>
+            </div>
             <!-- Stepper Bar -->
-            <div class="stepper-container">
-                <div class="step-item active" onclick="goToWizardStep(1)">
+            <div class="stepper-container" role="tablist" aria-label="Bakım Planı Aşamaları">
+                <div class="step-item active" role="tab" tabindex="0" onclick="goToWizardStep(1)">
                     <div class="step-number">1</div>
                     <div class="step-title">Hasta & Vital</div>
                 </div>
-                <div class="step-item" onclick="goToWizardStep(2)">
+                <div class="step-item" role="tab" tabindex="0" onclick="goToWizardStep(2)">
                     <div class="step-number">2</div>
                     <div class="step-title">NANDA Tanıları</div>
                 </div>
-                <div class="step-item" onclick="goToWizardStep(3)">
+                <div class="step-item" role="tab" tabindex="0" onclick="goToWizardStep(3)">
                     <div class="step-number">3</div>
                     <div class="step-title">NIC / NOC</div>
                 </div>
-                <div class="step-item" onclick="goToWizardStep(4)">
+                <div class="step-item" role="tab" tabindex="0" onclick="goToWizardStep(4)">
                     <div class="step-number">4</div>
                     <div class="step-title">Önizleme & PDF</div>
                 </div>
@@ -403,16 +407,16 @@
                             <div>
                                 <h4 style="margin-bottom: 12px; color: var(--primary-dark);">Hasta Demografik Verileri</h4>
                                 <div class="form-group">
-                                    <label class="formülübel" for="patient-name-input">Hasta Adı Soyadı (Rumuz)</label>
+                                    <label class="form-label" for="patient-name-input">Hasta Adı Soyadı (Rumuz)</label>
                                     <input type="text" id="patient-name-input" name="patientName" class="form-control" placeholder="Örn. Ahmet Y. (Rumuz)" required>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="formülübel" for="patient-age-input">Yaş (0 - 120)</label>
+                                        <label class="form-label" for="patient-age-input">Yaş (0 - 120)</label>
                                         <input type="number" inputmode="numeric" id="patient-age-input" name="patientAge" min="0" max="120" class="form-control" placeholder="Örn. 55">
                                     </div>
                                     <div class="form-group">
-                                        <label class="formülübel" for="patient-gender-select">Cinsiyet</label>
+                                        <label class="form-label" for="patient-gender-select">Cinsiyet</label>
                                         <select id="patient-gender-select" name="patientGender" class="form-select">
                                             <option value="Kadın">Kadın</option>
                                             <option value="Erkek">Erkek</option>
@@ -420,64 +424,64 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="patient-diag-input">Tıbbi Tanı / Ameliyat Bilgisi</label>
+                                    <label class="form-label" for="patient-diag-input">Tıbbi Tanı / Ameliyat Bilgisi</label>
                                     <input type="text" id="patient-diag-input" name="patientDiagnosis" class="form-control" placeholder="Örn. Post-Op Apandektomi / KOAH">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="patient-room-input">Klinik / Oda No</label>
+                                    <label class="form-label" for="patient-room-input">Klinik / Oda No</label>
                                     <input type="text" id="patient-room-input" name="patientRoom" class="form-control" placeholder="Örn. Genel Cerrahi 204">
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="formülübel" for="patient-weight-input">Kilo (kg)</label>
+                                        <label class="form-label" for="patient-weight-input">Kilo (kg)</label>
                                         <input type="number" inputmode="decimal" id="patient-weight-input" name="patientWeight" min="1" max="350" step="0.1" class="form-control" placeholder="Örn. 70">
                                     </div>
                                     <div class="form-group">
-                                        <label class="formülübel" for="patient-height-input">Boy (cm)</label>
+                                        <label class="form-label" for="patient-height-input">Boy (cm)</label>
                                         <input type="number" inputmode="numeric" id="patient-height-input" name="patientHeight" min="30" max="250" class="form-control" placeholder="Örn. 175">
                                     </div>
                                 </div>
                                 <div id="step1-bmi-badge" style="margin-bottom: 12px;"></div>
+                            </div>
 
-
-
+                            <!-- Sağ sütun: Yaşam Bulguları -->
                             <div>
                                 <h4 style="margin-bottom: 12px; color: var(--secondary);">Mevcut Yaşam Bulguları (Vitals)</h4>
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="formülübel" for="vital-ates-input">Vücut Sıcaklığı (°C)</label>
+                                        <label class="form-label" for="vital-ates-input">Vücut Sıcaklığı (°C)</label>
                                         <input type="number" inputmode="decimal" step="0.1" id="vital-ates-input" name="vitalAtes" class="form-control" placeholder="36.5">
                                     </div>
                                     <div class="form-group">
-                                        <label class="formülübel" for="vital-spo2-input">SpO2 (%)</label>
+                                        <label class="form-label" for="vital-spo2-input">SpO2 (%)</label>
                                         <input type="number" inputmode="numeric" id="vital-spo2-input" name="vitalSpo2" class="form-control" placeholder="98">
                                     </div>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="formülübel" for="vital-tansys-input">Tansiyon (Sistolik - mmHg)</label>
+                                        <label class="form-label" for="vital-tansys-input">Tansiyon (Sistolik - mmHg)</label>
                                         <input type="number" inputmode="numeric" id="vital-tansys-input" name="vitalTansiyonSys" class="form-control" placeholder="120">
                                     </div>
                                     <div class="form-group">
-                                        <label class="formülübel" for="vital-tandia-input">Tansiyon (Diastolik - mmHg)</label>
+                                        <label class="form-label" for="vital-tandia-input">Tansiyon (Diastolik - mmHg)</label>
                                         <input type="number" inputmode="numeric" id="vital-tandia-input" name="vitalTansiyonDia" class="form-control" placeholder="80">
                                     </div>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="formülübel" for="vital-nabiz-input">Nabız (/dk)</label>
+                                        <label class="form-label" for="vital-nabiz-input">Nabız (/dk)</label>
                                         <input type="number" inputmode="numeric" id="vital-nabiz-input" name="vitalNabiz" class="form-control" placeholder="75">
                                     </div>
                                     <div class="form-group">
-                                        <label class="formülübel" for="vital-solunum-input">Solunum Sayısı (/dk)</label>
+                                        <label class="form-label" for="vital-solunum-input">Solunum Sayısı (/dk)</label>
                                         <input type="number" inputmode="numeric" id="vital-solunum-input" name="vitalSolunum" class="form-control" placeholder="16">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="formülübel" for="vital-agri-input">Ağrı Skoru (0 - 10 NRS)</label>
+                                    <label class="form-label" for="vital-agri-input">Ağrı Skoru (0 - 10 NRS)</label>
                                     <input type="range" min="0" max="10" id="vital-agri-input" name="vitalAgri" value="0" class="form-control" oninput="document.getElementById('agri-val-disp').textContent = this.value">
                                     <span style="font-size: 0.85rem; color: var(--warning);">Seçilen Ağrı Düzeyi: <strong id="agri-val-disp">0</strong> / 10</span>
 
@@ -643,20 +647,21 @@
 
                     <!-- Primary High-Impact Download Buttons -->
                     <div class="step4-primary-actions">
-                        <button type="button" class="btn btn-success btn-lg" id="export-pdf-btn" onclick="window.exportCurrentPlanAsPDF()" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); color: #fff;">
-                            <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            📥 Renkli PDF Olarak İndir
+                        <button type="button" class="btn btn-success btn-lg" id="export-pdf-btn" onclick="window.exportCurrentPlanAsPDF()" aria-label="Renkli Yatay A4 PDF Olarak İndir" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35); color: #fff;">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Renkli PDF Olarak İndir
                         </button>
-                        <button type="button" class="btn btn-primary btn-lg" id="export-word-btn" onclick="window.exportCurrentPlanAsWord()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); color: #fff;">
-                            <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right: 6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                            📝 Word (.doc) Olarak İndir
+                        <button type="button" class="btn btn-primary btn-lg" id="export-word-btn" onclick="window.exportCurrentPlanAsWord()" aria-label="Word (.doc) Belgesi Olarak İndir" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); color: #fff;">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            Word (.doc) Olarak İndir
                         </button>
-                        <button type="button" class="btn btn-secondary btn-lg" id="print-plan-btn" onclick="window.printCarePlan()">
-                            <svg class="svg-icon" viewBox="0 0 24 24" style="margin-right: 6px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                            🖨️ Yazdır / Baskı Al
+                        <button type="button" class="btn btn-secondary btn-lg" id="print-plan-btn" onclick="window.printCarePlan()" aria-label="Yazdır veya Tarayıcı PDF Kaydet">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                            Yazdır / Baskı Al
                         </button>
-                        <button type="button" class="btn btn-secondary btn-lg" id="save-plan-btn" onclick="window.saveCurrentPlanHandler()">
-                            💾 Bakım Planını Kaydet
+                        <button type="button" class="btn btn-secondary btn-lg" id="save-plan-btn" onclick="window.saveCurrentPlanHandler()" aria-label="Bakım Planını Cihaza Kaydet">
+                            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                            Bakım Planını Kaydet
                         </button>
                     </div>
 
@@ -689,7 +694,7 @@
                 <!-- Print Title Header (Visible in Print/PDF mode) -->
                 <div class="print-header" style="display: none;">
                     <h1>HEMŞİRELİK BAKIM PLANI</h1>
-                    <p>Hemşirelik Bakım Rehberim Dijital Akademik Formadı</p>
+                    <p>Hemşirelik Bakım Rehberim Dijital Akademik Formu</p>
                 </div>
 
                 <!-- Academic Rendered Table -->
@@ -697,17 +702,21 @@
 
                 <!-- Step 4 Bottom Actions (So user doesn't have to scroll up to download) -->
                 <div class="step4-bottom-actions no-print" style="margin-top: 24px; padding: 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;">
-                    <button type="button" class="btn btn-success btn-lg" onclick="window.exportCurrentPlanAsPDF()" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); color: #fff;">
-                        📥 Renkli PDF Olarak İndir
+                    <button type="button" class="btn btn-success btn-lg" onclick="window.exportCurrentPlanAsPDF()" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35); color: #fff;">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Renkli PDF İndir
                     </button>
-                    <button type="button" class="btn btn-primary btn-lg" onclick="window.exportCurrentPlanAsWord()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); color: #fff;">
-                        📝 Word (.doc) Olarak İndir
+                    <button type="button" class="btn btn-primary btn-lg" onclick="window.exportCurrentPlanAsWord()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); color: #fff;">
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        Word (.doc) İndir
                     </button>
                     <button type="button" class="btn btn-secondary btn-lg" onclick="window.printCarePlan()">
-                        🖨️ Yazdır / Baskı Al
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        Yazdır / Baskı Al
                     </button>
                     <button type="button" class="btn btn-secondary btn-lg" onclick="window.saveCurrentPlanHandler()">
-                        💾 Planı Kaydet
+                        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Planı Kaydet
                     </button>
                     <button type="button" class="btn btn-outline btn-lg" onclick="goToWizardStep(3)">
                         ← Düzenlemeye Dön
@@ -796,7 +805,7 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">Bilinç düzeyinin klinik tespiti. Göz, sözel ve motor yanıtları değerlendirir (3-15 puan).</p>
                         
                         <div class="form-group">
-                            <label class="formülübel" for="gcs-eye">Göz Açma Yanıtı (E)</label>
+                            <label class="form-label" for="gcs-eye">Göz Açma Yanıtı (E)</label>
                             <select id="gcs-eye" class="form-select gcs-input">
                                 <option value="4">4 - Spontan açık</option>
                                 <option value="3">3 - Sözel uyarana yanıt var</option>
@@ -806,7 +815,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="formülübel" for="gcs-verbal">Sözel Yanıt (V)</label>
+                            <label class="form-label" for="gcs-verbal">Sözel Yanıt (V)</label>
                             <select id="gcs-verbal" class="form-select gcs-input">
                                 <option value="5">5 - Oryante ve koopere</option>
                                 <option value="4">4 - Konfüze (Uyumsuz konuşma)</option>
@@ -817,7 +826,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="formülübel" for="gcs-motor">Motor Yanıt (M)</label>
+                            <label class="form-label" for="gcs-motor">Motor Yanıt (M)</label>
                             <select id="gcs-motor" class="form-select gcs-input">
                                 <option value="6">6 - Emirlere uyar</option>
                                 <option value="5">5 - Ağrıyı lokalize eder</option>
@@ -863,7 +872,7 @@
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label class="formülübel" for="braden-sensory">Duyusal Algılama</label>
+                                <label class="form-label" for="braden-sensory">Duyusal Algılama</label>
                                 <select id="braden-sensory" class="form-select braden-input">
                                     <option value="4">4 - Kısıtlanma Yok</option>
                                     <option value="3">3 - Hafif Kısıtlı</option>
@@ -872,7 +881,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="formülübel" for="braden-moisture">Nemlilik</label>
+                                <label class="form-label" for="braden-moisture">Nemlilik</label>
                                 <select id="braden-moisture" class="form-select braden-input">
                                     <option value="4">4 - Nadiren Nemli</option>
                                     <option value="3">3 - Bazen Nemli</option>
@@ -884,7 +893,7 @@
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label class="formülübel" for="braden-activity">Aktivite</label>
+                                <label class="form-label" for="braden-activity">Aktivite</label>
                                 <select id="braden-activity" class="form-select braden-input">
                                     <option value="4">4 - Sık Yürür</option>
                                     <option value="3">3 - Bazen Yürür</option>
@@ -893,7 +902,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="formülübel" for="braden-mobility">Mobilite</label>
+                                <label class="form-label" for="braden-mobility">Mobilite</label>
                                 <select id="braden-mobility" class="form-select braden-input">
                                     <option value="4">4 - Tam Hareketli</option>
                                     <option value="3">3 - Hafif Kısıtlı</option>
@@ -905,7 +914,7 @@
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label class="formülübel" for="braden-nutrition">Beslenme</label>
+                                <label class="form-label" for="braden-nutrition">Beslenme</label>
                                 <select id="braden-nutrition" class="form-select braden-input">
                                     <option value="4">4 - Mükemmel</option>
                                     <option value="3">3 - Yeterli</option>
@@ -914,7 +923,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="formülübel" for="braden-friction">Sürtünme & Yırtılma</label>
+                                <label class="form-label" for="braden-friction">Sürtünme & Yırtılma</label>
                                 <select id="braden-friction" class="form-select braden-input">
                                     <option value="3">3 - Sorun Yok</option>
                                     <option value="2">2 - Potansiyel Sorun</option>
@@ -1019,13 +1028,13 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">formülü MAP = Diastolik + (Sistolik - Diastolik) / 3. Hayati organ perfüzyonu için MAP ≥ 65 mmHg olmalıdır.</p>
 
                         <div class="form-group">
-                            <label class="formülübel" for="map-sys">Sistolik Tansiyon (Büyük Tansiyon - mmHg)</label>
+                            <label class="form-label" for="map-sys">Sistolik Tansiyon (Büyük Tansiyon - mmHg)</label>
                             <input type="number" id="map-sys" min="30" max="300" class="form-control" placeholder="Örn. 120">
                             <div class="input-error-msg" id="map-sys-error">Sistolik tansiyon 30 - 300 mmHg arasında olmalıdır.</div>
                         </div>
 
                         <div class="form-group">
-                            <label class="formülübel" for="map-dia">Diastolik Tansiyon (Küçük Tansiyon - mmHg)</label>
+                            <label class="form-label" for="map-dia">Diastolik Tansiyon (Küçük Tansiyon - mmHg)</label>
                             <input type="number" id="map-dia" min="20" max="200" class="form-control" placeholder="Örn. 80">
                             <div class="input-error-msg" id="map-dia-error">Diastolik tansiyon 20 - 200 mmHg arasında ve sistolikten küçük olmalıdır.</div>
                         </div>
@@ -1065,19 +1074,19 @@
                             <div style="background: rgba(6,182,212,0.03); padding: 10px; border-radius: var(--radius-sm); border: 1px solid #a5f3fc;">
                                 <h5 style="color: #0891b2; margin-bottom: 6px; font-weight: 700;">📥 Alınan Sıvılar (mL)</h5>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-in-oral">Oral / NG (mL)</label>
+                                    <label class="form-label" for="fluid-in-oral">Oral / NG (mL)</label>
                                     <input type="number" id="fluid-in-oral" min="0" max="20000" class="form-control" placeholder="1500">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-in-iv">IV Mayi (mL)</label>
+                                    <label class="form-label" for="fluid-in-iv">IV Mayi (mL)</label>
                                     <input type="number" id="fluid-in-iv" min="0" max="20000" class="form-control" placeholder="1000">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-in-blood">Kan / Plazma (mL)</label>
+                                    <label class="form-label" for="fluid-in-blood">Kan / Plazma (mL)</label>
                                     <input type="number" id="fluid-in-blood" min="0" max="10000" class="form-control" placeholder="0">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-in-other">Diğer Alım (mL)</label>
+                                    <label class="form-label" for="fluid-in-other">Diğer Alım (mL)</label>
                                     <input type="number" id="fluid-in-other" min="0" max="10000" class="form-control" placeholder="0">
                                 </div>
                             </div>
@@ -1085,19 +1094,19 @@
                             <div style="background: rgba(245,158,11,0.03); padding: 10px; border-radius: var(--radius-sm); border: 1px solid #fde68a;">
                                 <h5 style="color: #d97706; margin-bottom: 6px; font-weight: 700;">📤 Çıkarılan Sıvılar (mL)</h5>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-out-urine">İdrar (mL)</label>
+                                    <label class="form-label" for="fluid-out-urine">İdrar (mL)</label>
                                     <input type="number" id="fluid-out-urine" min="0" max="20000" class="form-control" placeholder="1200">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-out-drain">Dren / NG (mL)</label>
+                                    <label class="form-label" for="fluid-out-drain">Dren / NG (mL)</label>
                                     <input type="number" id="fluid-out-drain" min="0" max="10000" class="form-control" placeholder="150">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-out-vomit">Kusma (mL)</label>
+                                    <label class="form-label" for="fluid-out-vomit">Kusma (mL)</label>
                                     <input type="number" id="fluid-out-vomit" min="0" max="10000" class="form-control" placeholder="0">
                                 </div>
                                 <div class="form-group">
-                                    <label class="formülübel" for="fluid-out-stool">Dışkı / Diğer (mL)</label>
+                                    <label class="form-label" for="fluid-out-stool">Dışkı / Diğer (mL)</label>
                                     <input type="number" id="fluid-out-stool" min="0" max="10000" class="form-control" placeholder="100">
                                 </div>
                             </div>
@@ -1131,17 +1140,17 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">Böbrek perfüzyonu takibi. İdrar çıkışının &lt; 0.5 mL/kg/saat olması oligüri ve böbrek hasarı uyarısı verir.</p>
 
                         <div class="form-group">
-                            <label class="formülübel" for="urine-ml">Toplam İdrar Miktarı (mL)</label>
+                            <label class="form-label" for="urine-ml">Toplam İdrar Miktarı (mL)</label>
                             <input type="number" id="urine-ml" min="0" max="20000" class="form-control" placeholder="Örn. 350">
                             <div class="input-error-msg" id="urine-ml-error">Lütfen 0 - 20.000 mL arasında geçerli değer giriniz.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="urine-weight">Hasta Vücut Ağırlığı (kg)</label>
+                            <label class="form-label" for="urine-weight">Hasta Vücut Ağırlığı (kg)</label>
                             <input type="number" id="urine-weight" min="1" max="300" step="0.1" class="form-control" placeholder="Örn. 70">
                             <div class="input-error-msg" id="urine-weight-error">Hasta kilosu 1 - 300 kg arasında olmalıdır.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="urine-hours">Takip Süresi (Saat)</label>
+                            <label class="form-label" for="urine-hours">Takip Süresi (Saat)</label>
                             <input type="number" id="urine-hours" min="1" max="168" class="form-control" value="24" placeholder="Örn. 8 veya 24">
                             <div class="input-error-msg" id="urine-hours-error">Takip süresi 1 - 168 saat arasında olmalıdır.</div>
                         </div>
@@ -1176,17 +1185,17 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">IV Sıvı infüzyonunda dakikadaki damla sayısını tam doğru bulun.</p>
                         
                         <div class="form-group">
-                            <label class="formülübel" for="drip-volume">Sıvı Miktarı (mL)</label>
+                            <label class="form-label" for="drip-volume">Sıvı Miktarı (mL)</label>
                             <input type="number" id="drip-volume" min="1" max="10000" class="form-control" placeholder="Örn. 500">
                             <div class="input-error-msg" id="drip-volume-error">Sıvı miktarı 1 - 10.000 mL arasında olmalıdır.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="drip-hours">İnfüzyon Süresi (Saat)</label>
+                            <label class="form-label" for="drip-hours">İnfüzyon Süresi (Saat)</label>
                             <input type="number" id="drip-hours" min="0.1" max="168" step="0.1" class="form-control" placeholder="Örn. 8">
                             <div class="input-error-msg" id="drip-hours-error">Süre 0.1 - 168 saat arasında olmalıdır.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="drip-factor">Damla Faktörü (1 mL = ? damla)</label>
+                            <label class="form-label" for="drip-factor">Damla Faktörü (1 mL = ? damla)</label>
                             <select id="drip-factor" class="form-select">
                                 <option value="20">20 damla/mL (Standart Kaset/Set)</option>
                                 <option value="60">60 damla/mL (Mikro-damla / Pediatrik)</option>
@@ -1220,17 +1229,17 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">(İstenen Doz / Eldeki Doz) × Hacim formülü ile çekilecek enjeksiyon sıvısını bulun.</p>
                         
                         <div class="form-group">
-                            <label class="formülübel" for="dose-desired">İstenen Doz (mg)</label>
+                            <label class="form-label" for="dose-desired">İstenen Doz (mg)</label>
                             <input type="number" id="dose-desired" min="0.001" step="any" class="form-control" placeholder="Örn. 250">
                             <div class="input-error-msg" id="dose-desired-error">Lütfen 0'dan büyük geçerli bir doz giriniz.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="dose-onhand">Ampuldeki / Eldeki Doz (mg)</label>
+                            <label class="form-label" for="dose-onhand">Ampuldeki / Eldeki Doz (mg)</label>
                             <input type="number" id="dose-onhand" min="0.001" step="any" class="form-control" placeholder="Örn. 500">
                             <div class="input-error-msg" id="dose-onhand-error">Eldeki doz 0'dan büyük olmalıdır.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="dose-volhand">Ampul Hacmi (mL)</label>
+                            <label class="form-label" for="dose-volhand">Ampul Hacmi (mL)</label>
                             <input type="number" id="dose-volhand" min="0.01" step="any" class="form-control" placeholder="Örn. 2">
                             <div class="input-error-msg" id="dose-volhand-error">Hacim 0'dan büyük olmalıdır.</div>
                         </div>
@@ -1265,7 +1274,7 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">5 klinik durum üzerinden bası yarası risk puanlaması yapar (5-20 puan).</p>
 
                         <div class="form-group">
-                            <label class="formülübel" for="norton-physical">Fiziksel Durum</label>
+                            <label class="form-label" for="norton-physical">Fiziksel Durum</label>
                             <select id="norton-physical" class="form-select norton-input">
                                 <option value="4">4 - İyi</option>
                                 <option value="3">3 - Orta</option>
@@ -1274,7 +1283,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="norton-mental">Zihinsel (Mental) Durum</label>
+                            <label class="form-label" for="norton-mental">Zihinsel (Mental) Durum</label>
                             <select id="norton-mental" class="form-select norton-input">
                                 <option value="4">4 - Açık / Oryante</option>
                                 <option value="3">3 - Apatik (İlgisiz)</option>
@@ -1283,7 +1292,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="norton-activity">Aktivite</label>
+                            <label class="form-label" for="norton-activity">Aktivite</label>
                             <select id="norton-activity" class="form-select norton-input">
                                 <option value="4">4 - Yürür</option>
                                 <option value="3">3 - Yardım ile Yürür</option>
@@ -1292,7 +1301,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="norton-mobility">Hareketlilik (Mobilite)</label>
+                            <label class="form-label" for="norton-mobility">Hareketlilik (Mobilite)</label>
                             <select id="norton-mobility" class="form-select norton-input">
                                 <option value="4">4 - Tam</option>
                                 <option value="3">3 - Hafif Kısıtlı</option>
@@ -1301,7 +1310,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="norton-incontinence">İnkontinans (Çiş/Kaka Kaçırma)</label>
+                            <label class="form-label" for="norton-incontinence">İnkontinans (Çiş/Kaka Kaçırma)</label>
                             <select id="norton-incontinence" class="form-select norton-input">
                                 <option value="4">4 - Yok</option>
                                 <option value="3">3 - Bazen</option>
@@ -1349,7 +1358,7 @@
                         <p style="font-size: 0.84rem; margin-bottom: 14px; color: var(--text-secondary);">Bebekler, çocuklar veya konuşamayan yoğun bakım hastaları için davranışsal ağrı değerlendirmesi (0-10 puan).</p>
 
                         <div class="form-group">
-                            <label class="formülübel" for="flacc-face">Yüz İfadesi (Face)</label>
+                            <label class="form-label" for="flacc-face">Yüz İfadesi (Face)</label>
                             <select id="flacc-face" class="form-select flacc-input">
                                 <option value="0">0 - Belirgin özel bir ifade yok veya gülümser</option>
                                 <option value="1">1 - Ara sıra kaş çatma, huzursuz görünüm</option>
@@ -1357,7 +1366,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="flacc-legs">Bacaklar (Legs)</label>
+                            <label class="form-label" for="flacc-legs">Bacaklar (Legs)</label>
                             <select id="flacc-legs" class="form-select flacc-input">
                                 <option value="0">0 - Normal veya gevşek</option>
                                 <option value="1">1 - Huzursuz, gergin, kasılmış</option>
@@ -1365,7 +1374,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="flacc-activity">Aktivite (Activity)</label>
+                            <label class="form-label" for="flacc-activity">Aktivite (Activity)</label>
                             <select id="flacc-activity" class="form-select flacc-input">
                                 <option value="0">0 - Sakin yatar, rahat hareket eder</option>
                                 <option value="1">1 - Kıvranma, gerinme, ileri-geri sallanma</option>
@@ -1373,7 +1382,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="flacc-cry">Ağlama (Cry)</label>
+                            <label class="form-label" for="flacc-cry">Ağlama (Cry)</label>
                             <select id="flacc-cry" class="form-select flacc-input">
                                 <option value="0">0 - Ağlama yok (uyur veya uyanık)</option>
                                 <option value="1">1 - İnleme, sızlanma, ara sıra şikayet</option>
@@ -1381,7 +1390,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="flacc-consolability">Sakinleştirilebilirlik (Consolability)</label>
+                            <label class="form-label" for="flacc-consolability">Sakinleştirilebilirlik (Consolability)</label>
                             <select id="flacc-consolability" class="form-select flacc-input">
                                 <option value="0">0 - Sakin ve rahat</option>
                                 <option value="1">1 - Dokunma veya konuşma ile sakinleşir</option>
@@ -1425,12 +1434,12 @@
                         <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">formülü 4 mL × Kilo (kg) × % Yanık Yüzdesi (% TBSA). Sıvının %50'si ilk 8 saatte, %50'si kalan 16 saatte verilir.</p>
 
                         <div class="form-group">
-                            <label class="formülübel" for="parkland-weight">Hasta Vücut Ağırlığı (kg)</label>
+                            <label class="form-label" for="parkland-weight">Hasta Vücut Ağırlığı (kg)</label>
                             <input type="number" id="parkland-weight" min="1" max="300" step="0.1" class="form-control" placeholder="Örn. 70">
                             <div class="input-error-msg" id="parkland-weight-error">Hasta kilosu 1 - 300 kg arasında olmalıdır.</div>
                         </div>
                         <div class="form-group">
-                            <label class="formülübel" for="parkland-burn">Yanık Yüzdesi (% TBSA - 9'lar Kuralı)</label>
+                            <label class="form-label" for="parkland-burn">Yanık Yüzdesi (% TBSA - 9'lar Kuralı)</label>
                             <input type="number" id="parkland-burn" min="1" max="100" step="1" class="form-control" placeholder="Örn. 25">
                             <div class="input-error-msg" id="parkland-burn-error">Yanık yüzdesi %1 - %100 arasında olmalıdır.</div>
                         </div>
@@ -1463,31 +1472,31 @@
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="formülübel" for="percentile-gender">Cinsiyet</label>
+                                <label class="form-label" for="percentile-gender">Cinsiyet</label>
                                 <select id="percentile-gender" class="form-select">
                                     <option value="Erkek">Erkek 👦</option>
                                     <option value="Kadın">Kız 👧</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="formülübel" for="percentile-age-years">Yaş (Yıl)</label>
+                                <label class="form-label" for="percentile-age-years">Yaş (Yıl)</label>
                                 <input type="number" id="percentile-age-years" class="form-control" min="0" max="18" placeholder="Örn. 3">
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="formülübel" for="percentile-age-months">Ay (0-11)</label>
+                                <label class="form-label" for="percentile-age-months">Ay (0-11)</label>
                                 <input type="number" id="percentile-age-months" class="form-control" min="0" max="11" placeholder="Örn. 6">
                             </div>
                             <div class="form-group">
-                                <label class="formülübel" for="percentile-weight">Kilo (kg)</label>
+                                <label class="form-label" for="percentile-weight">Kilo (kg)</label>
                                 <input type="number" step="0.1" id="percentile-weight" class="form-control" placeholder="15.5">
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label class="formülübel" for="percentile-height">Boy (cm)</label>
+                            <label class="form-label" for="percentile-height">Boy (cm)</label>
                             <input type="number" step="0.5" id="percentile-height" class="form-control" placeholder="98">
                         </div>
 
@@ -1576,19 +1585,19 @@
                 
                 <div class="grid-4" style="margin-top: 16px;">
                     <div class="form-group">
-                        <label class="formülübel" for="nanda-search-input">Tanı veya Kod Ara</label>
+                        <label class="form-label" for="nanda-search-input">Tanı veya Kod Ara</label>
                         <input type="text" id="nanda-search-input" class="form-control" placeholder="Örn. Ağrı, Gaz Değişimi, 00030...">
                     </div>
                     <div class="form-group">
-                        <label class="formülübel" for="nanda-category-select">Kategoriye Göre Filtrele</label>
+                        <label class="form-label" for="nanda-category-select">Kategoriye Göre Filtrele</label>
                         <select id="nanda-category-select" class="form-select"></select>
                     </div>
                     <div class="form-group">
-                        <label class="formülübel" for="nanda-domain-select">NANDA Etki Alanı (Domain)</label>
+                        <label class="form-label" for="nanda-domain-select">NANDA Etki Alanı (Domain)</label>
                         <select id="nanda-domain-select" class="form-select"></select>
                     </div>
                     <div class="form-group">
-                        <label class="formülübel" for="nanda-sort-select">Sıralama Düzeni</label>
+                        <label class="form-label" for="nanda-sort-select">Sıralama Düzeni</label>
                         <select id="nanda-sort-select" class="form-select">
                             <option value="code">NANDA Koda Göre (00001 →)</option>
                             <option value="title">İsme Göre (A → Z)</option>
@@ -1737,7 +1746,7 @@
             </div>
 
             <div class="form-group">
-                <label class="formülübel" for="modal-etiology-input">Etiyoloji / İlişkili Faktörler (... bağlı olarak)</label>
+                <label class="form-label" for="modal-etiology-input">Etiyoloji / İlişkili Faktörler (... bağlı olarak)</label>
                 <input type="text" id="modal-etiology-input" class="form-control" placeholder="Örn. Cerrahi insizyona bağlı olarak">
                 <div class="suggestion-chips" id="etiology-chips">
                     <button type="button" class="chip-btn" data-target="modal-etiology-input" data-text="Cerrahi insizyona ve doku hasarına bağlı olarak">+ Cerrahi İnsizyona Bağlı</button>
@@ -1749,7 +1758,7 @@
             </div>
 
             <div class="form-group">
-                <label class="formülübel" for="modal-symptoms-input">Belirti ve Bulgular (... şeklinde gösterilen)</label>
+                <label class="form-label" for="modal-symptoms-input">Belirti ve Bulgular (... şeklinde gösterilen)</label>
                 <input type="text" id="modal-symptoms-input" class="form-control" placeholder="Örn. Ağrı skorunun 6/10 olması şeklinde gösterilen">
                 <div class="suggestion-chips" id="symptom-chips">
                     <button type="button" class="chip-btn" data-target="modal-symptoms-input" data-text="Ağrı skorunun 6/10 olması şeklinde gösterilen">+ Ağrı Skoru (6/10)</button>
@@ -1761,7 +1770,7 @@
             </div>
 
             <div class="form-group">
-                <label class="formülübel">Beklenen Hasta Çıktıları (NOC - Hedefler)</label>
+                <label class="form-label">Beklenen Hasta Çıktıları (NOC - Hedefler)</label>
                 <div id="modal-noc-checkboxes"></div>
                 <input type="text" id="modal-custom-noc" class="form-control" placeholder="+ Özel NOC Hedefi Ekle" style="margin-top: 6px;">
             </div>
@@ -1769,7 +1778,7 @@
             <!-- Academic Likert Scale (1-5 Scores) -->
             <div class="form-row">
                 <div class="form-group">
-                    <label class="formülübel" for="modal-score-before">Girişim Öncesi NOC Puanı (1-5)</label>
+                    <label class="form-label" for="modal-score-before">Girişim Öncesi NOC Puanı (1-5)</label>
                     <select id="modal-score-before" class="form-select">
                         <option value="1">1 - Şiddetli Derecede Bozulmuş / Kötü</option>
                         <option value="2" selected>2 - Belirgin Derecede Bozulmuş</option>
@@ -1779,7 +1788,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="formülübel" for="modal-score-target">Hedeflenen NOC Puanı (1-5)</label>
+                    <label class="form-label" for="modal-score-target">Hedeflenen NOC Puanı (1-5)</label>
                     <select id="modal-score-target" class="form-select">
                         <option value="1">1 - Şiddetli Derecede Bozulmuş</option>
                         <option value="2">2 - Belirgin Derecede Bozulmuş</option>
@@ -1791,18 +1800,18 @@
             </div>
 
             <div class="form-group">
-                <label class="formülübel">Hemşirelik Girişimleri (NIC - Uygulamalar)</label>
+                <label class="form-label">Hemşirelik Girişimleri (NIC - Uygulamalar)</label>
                 <div id="modal-nic-checkboxes"></div>
                 <input type="text" id="modal-custom-nic" class="form-control" placeholder="+ Özel NIC Girişimi Ekle" style="margin-top: 6px;">
             </div>
 
             <div class="form-group">
-                <label class="formülübel" for="modal-nic-frequency">Girişim Uygulama Sıklığı / Zamanı</label>
+                <label class="form-label" for="modal-nic-frequency">Girişim Uygulama Sıklığı / Zamanı</label>
                 <input type="text" id="modal-nic-frequency" class="form-control" placeholder="Örn. 2 saatte bir / Vardiya başlangıcında / İstem halinde">
             </div>
 
             <div class="form-group">
-                <label class="formülübel" for="modal-eval-status">Değerlendirme Durumu</label>
+                <label class="form-label" for="modal-eval-status">Değerlendirme Durumu</label>
 
                 <select id="modal-eval-status" class="form-select">
                     <option value="Hedefe Ulaşıldı">Hedefe Ulaşıldı</option>
@@ -1869,7 +1878,7 @@
                 <div class="footer-brand">
                     <h3>🏥 Hemşirelik Bakım Rehberim</h3>
                     <p>Hemşirelik öğrencileri, intörnleri ve klinik hemşireler için geliştirilmiş NANDA-I, NIC & NOC uyumlu dijital karar destek ve bakım planı oluşturma platformu.</p>
-                    <p style="color: var(--primary); font-weight: 700;">👨‍⚕️ Geliştirici & Tasarım: <strong>Hemşire Burak ÇETİN</strong></p>
+                    <p id="dev-brand-trigger" style="color: var(--primary); font-weight: 700; cursor: pointer;" title="Geliştirici Bilgi Paneli (3 Kez Tıklayın)">👨‍⚕️ Geliştirici & Tasarım: <strong>Hemşire Burak ÇETİN</strong></p>
                 </div>
                 <div class="footer-col">
                     <h4>Hızlı Bağlantılar</h4>
@@ -1912,7 +1921,7 @@
 
             <div class="footer-bottom">
                 <div>© 2026 <strong>Hemşirelik Bakım Rehberim</strong> | Kâr Amacı Gütmeyen Akademik Eğitim Platformu.</div>
-                <div>Sürüm <strong>v2.5 (Web Akademik Sürüm)</strong></div>
+                <div>Akademik &amp; Klinik Eğitim Sürümü</div>
             </div>
 
 
@@ -1949,17 +1958,17 @@
 
             <form id="contact-form">
                 <div class="form-group">
-                    <label class="formülübel" for="contact-name-input">Adınız Soyadınız</label>
+                    <label class="form-label" for="contact-name-input">Adınız Soyadınız</label>
                     <input type="text" id="contact-name-input" name="name" class="form-control" placeholder="Örn. Zeynep Yılmaz" required>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="formülübel" for="contact-email-input">E-posta Adresiniz</label>
+                        <label class="form-label" for="contact-email-input">E-posta Adresiniz</label>
                         <input type="email" id="contact-email-input" name="email" class="form-control" placeholder="Örn. zeynep@email.com" required>
                     </div>
                     <div class="form-group">
-                        <label class="formülübel" for="contact-subject-select">Konu</label>
+                        <label class="form-label" for="contact-subject-select">Konu</label>
                         <select id="contact-subject-select" name="_subject" class="form-select">
                             <option value="Geri Bildirim">💡 Geri Bildirim & Öneri</option>
                             <option value="Hata Bildirimi">⚠️ Hata / Sorun Bildirimi</option>
@@ -1970,7 +1979,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="formülübel" for="contact-message-input">Mesajınız</label>
+                    <label class="form-label" for="contact-message-input">Mesajınız</label>
                     <textarea id="contact-message-input" name="message" class="form-control" rows="4" placeholder="Mesajınızı veya önerinizi buraya yazabilirsiniz..." required style="resize: vertical;"></textarea>
                 </div>
 
@@ -2023,6 +2032,11 @@
                 <h4 style="color: var(--text-primary); margin-bottom: 6px;">3. Tıbbi & Klinik Sorumluluk Feragatnamesi</h4>
                 <p style="margin-bottom: 14px;">
                     Hemşirelik Bakım Rehberim bir akademik karar destek ve eğitim aracıdır. Üretilen bakım planları, öneriler ve hesaplamalar eğitim amaçlıdır; klinik ortamda uygulanacak nihai tedavi ve girişimler ilgili sağlık kuruluşunun protokollerine ve sorumlu hekim/hemşire onayına tabidir.
+                </p>
+
+                <h4 style="color: var(--text-primary); margin-bottom: 6px;">4. KVKK & Yerel Veri Gizliliği</h4>
+                <p style="margin-bottom: 14px;">
+                    Girdiğiniz hasta verileri ve bakım planları hiçbir harici sunucuya gönderilmez; tamamen kendi tarayıcınızın yerel depolama alanında (<code>localStorage</code>) saklanır. Klinik etik ve KVKK gereği gerçek hasta kimlik bilgileri yerine rumuz (ör. A.Y.) kullanmanız önerilir.
                 </p>
 
                 <div style="font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px;">
@@ -2187,7 +2201,7 @@
                     <div class="sheet-item-icon" style="background: #e0f2fe; color: #0284c7;">📋</div>
                     <div class="sheet-item-text">
                         <strong>Hazır Şablonlar</strong>
-                        <span>26+ Klinik Vaka Bakım Planı</span>
+                        <span>14 Klinik Vaka / 110+ Plan</span>
                     </div>
                     <span class="sheet-item-arrow">→</span>
                 </button>
@@ -2269,14 +2283,14 @@
 
     <!-- Script Sequence for 100% Cross-Platform / File:// compatibility -->
     <script src="js/html2pdf.bundle.min.js"></script>
-    <script src="js/nandaData.js?v=8.5"></script>
-    <script src="js/templatesData.js?v=8.5"></script>
-    <script src="js/calculators.js?v=8.5"></script>
-    <script src="js/carePlanBuilder.js?v=8.5"></script>
-    <script src="js/storage.js?v=8.5"></script>
-    <script src="js/blogData.js?v=8.5"></script>
-    <script src="js/blogApp.js?v=8.5"></script>
-    <script src="js/app.js?v=8.5"></script>
+    <script src="js/nandaData.js?v=9.0"></script>
+    <script src="js/templatesData.js?v=9.0"></script>
+    <script src="js/calculators.js?v=9.0"></script>
+    <script src="js/carePlanBuilder.js?v=9.0"></script>
+    <script src="js/storage.js?v=9.0"></script>
+    <script src="js/blogData.js?v=9.0"></script>
+    <script src="js/blogApp.js?v=9.0"></script>
+    <script src="js/app.js?v=9.0"></script>
 </body>
 </html>
 
