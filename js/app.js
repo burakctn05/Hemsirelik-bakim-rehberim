@@ -381,6 +381,11 @@ window.updateHomeRecentPlanBanner = function() {
     const hasActiveDraft = current && ((current.patientInfo && current.patientInfo.name) || (current.carePlans && current.carePlans.length > 0));
     const targetPlan = hasActiveDraft ? current : (saved.length > 0 ? saved[0] : null);
 
+    const clearPillBtn = document.getElementById('clear-draft-pill-btn');
+    if (clearPillBtn) {
+        clearPillBtn.style.display = hasActiveDraft ? 'inline-flex' : 'none';
+    }
+
     if (!targetPlan) {
         banner.style.display = 'none';
         return;
@@ -391,6 +396,10 @@ window.updateHomeRecentPlanBanner = function() {
     const diagCount = (targetPlan.carePlans || []).length;
     const diagText = pInfo.diagnosis ? ` • ${pInfo.diagnosis}` : '';
     const isDraftLabel = hasActiveDraft ? 'Aktif Çalışma Taslağı' : 'Son Kaydedilen Plan';
+
+    const deleteActionHtml = hasActiveDraft
+        ? `<button type="button" class="btn btn-sm btn-outline-danger recent-plan-delete-btn" onclick="window.clearActiveDraftHandler()" title="Aktif çalışma taslağını sil">🗑️ Taslağı Sil</button>`
+        : `<button type="button" class="btn btn-sm btn-outline-danger recent-plan-delete-btn" onclick="if(window.deleteSavedPlan && '${targetPlan.id || ''}'){ window.deleteSavedPlan('${targetPlan.id || ''}'); window.updateHomeRecentPlanBanner(); if(window.showToast) window.showToast('🗑️ Kayıtlı plan silindi.', 'info'); }" title="Son kaydedilen planı sil">🗑️ Sil</button>`;
 
     banner.style.display = 'flex';
     banner.innerHTML = `
@@ -403,6 +412,7 @@ window.updateHomeRecentPlanBanner = function() {
             <button type="button" class="btn btn-sm btn-primary" onclick="if(!window.carePlanBuilder.currentPlan.carePlans.length && window.getSavedPlans().length){ window.carePlanBuilder.loadFullPlan(window.getSavedPlans()[0]); } switchTab('builder'); goToWizardStep(${diagCount > 0 ? 4 : 1});">
                 Devam Et →
             </button>
+            ${deleteActionHtml}
         </div>
     `;
 };
@@ -652,6 +662,9 @@ function initCarePlanWizard() {
 
     window.goToWizardStep = function(stepNum, pushHistory = true) {
         if (stepNum < 1 || stepNum > 4) return;
+        if (stepNum >= 2 && typeof syncFormToState === 'function') {
+            syncFormToState();
+        }
         currentStep = stepNum;
 
         // Adım 2, 3 veya 4'e geçilirken plan dizisi boş ise otomatik 10+ bakım planı üret
@@ -866,6 +879,47 @@ function initCarePlanWizard() {
         });
 
         if (window.showToast) window.showToast('🧹 Form ve yaşam bulguları temizlendi.', 'info');
+    };
+
+    window.clearActiveDraftHandler = function() {
+        const form = document.getElementById('patient-info-form');
+        if (form) form.reset();
+
+        ['patient-name-input', 'patient-age-input', 'patient-diag-input', 'patient-room-input', 'patient-weight-input', 'patient-height-input', 'vital-ates-input', 'vital-tansys-input', 'vital-tandia-input', 'vital-nabiz-input', 'vital-solunum-input', 'vital-spo2-input', 'academic-university', 'academic-faculty', 'academic-course', 'academic-instructor', 'academic-hospital', 'academic-student', 'academic-date'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        const genderEl = document.getElementById('patient-gender-select');
+        if (genderEl) genderEl.value = 'Kadın';
+        const agriEl = document.getElementById('vital-agri-input');
+        if (agriEl) agriEl.value = '0';
+        const agriDisp = document.getElementById('agri-val-disp');
+        if (agriDisp) agriDisp.textContent = '0';
+        const bmiBadge = document.getElementById('step1-bmi-badge');
+        if (bmiBadge) { bmiBadge.style.display = 'none'; bmiBadge.innerHTML = ''; }
+        document.querySelectorAll('.wong-face-btn').forEach(btn => {
+            if (btn.getAttribute('data-score') === '0') btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+
+        carePlanBuilder.reset();
+        try {
+            localStorage.removeItem('bakimrehberim_active_draft');
+            localStorage.removeItem('nursiplan_active_draft');
+        } catch (e) {}
+
+        const draftEl = document.getElementById('draft-autosave-indicator');
+        if (draftEl) {
+            draftEl.classList.remove('is-saved');
+            draftEl.innerHTML = '💾 Verileriniz cihazınızda güvenle saklanır';
+        }
+
+        renderSelectedDiagnosesSummary();
+        if (currentStep >= 2) {
+            goToWizardStep(1, false);
+        }
+        if (window.updateHomeRecentPlanBanner) window.updateHomeRecentPlanBanner();
+        if (window.showToast) window.showToast('🗑️ Aktif çalışma taslağı tamamen silindi.', 'info');
     };
 
     const updateStep1BMI = () => {

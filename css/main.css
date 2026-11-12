@@ -3279,6 +3279,63 @@ body.dark-theme .recent-plan-badge {
 
 .recent-plan-actions {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.recent-plan-delete-btn {
+    color: #dc2626 !important;
+    border: 1.5px solid rgba(239, 68, 68, 0.4) !important;
+    background: rgba(254, 242, 242, 0.85) !important;
+    font-weight: 600;
+}
+
+.recent-plan-delete-btn:hover {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+}
+
+body.dark-theme .recent-plan-delete-btn {
+    color: #fca5a5 !important;
+    background: rgba(127, 29, 29, 0.4) !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+}
+
+.draft-autosave-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.draft-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.draft-clear-btn:hover {
+    background: #fee2e2;
+    border-color: #ef4444;
+    transform: translateY(-1px);
+}
+
+body.dark-theme .draft-clear-btn {
+    color: #fca5a5;
+    background: rgba(127, 29, 29, 0.45);
+    border-color: rgba(248, 113, 113, 0.45);
 }
 
 .draft-autosave-pill {
@@ -3314,8 +3371,12 @@ body.dark-theme .draft-autosave-pill.is-saved {
         padding: 12px 14px;
     }
 
-    .recent-plan-actions .btn {
+    .recent-plan-actions {
         width: 100%;
+    }
+
+    .recent-plan-actions .btn {
+        flex: 1;
         min-height: 44px;
         justify-content: center;
     }

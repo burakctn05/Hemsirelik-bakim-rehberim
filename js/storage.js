@@ -362,20 +362,12 @@ window.exportPlanAsPDF = function(planObject) {
 
     // Check if html2pdf is available
     if (typeof html2pdf !== 'undefined') {
-        let tableContainer = document.getElementById('care-plan-table-container');
-        if (!tableContainer || !tableContainer.innerHTML.trim()) {
-            if (typeof renderCarePlanPreviewTable === 'function') {
-                renderCarePlanPreviewTable();
-                tableContainer = document.getElementById('care-plan-table-container');
-            }
-        }
-
-        if (!tableContainer || !tableContainer.innerHTML.trim()) {
+        const currentPlan = plan || (window.carePlanBuilder && window.carePlanBuilder.currentPlan);
+        if (!currentPlan || !currentPlan.carePlans || currentPlan.carePlans.length === 0) {
             if (window.showToast) window.showToast('⚠️ İndirilecek bakım planı verisi bulunamadı. Lütfen önce plan oluşturun.', 'warning');
             return;
         }
 
-        // Build clean dedicated container for PDF generation (fits A4 landscape 281mm printable width = 1020px safely)
         const pdfBtn = document.getElementById('export-pdf-btn');
         const originalPdfBtnHtml = pdfBtn ? pdfBtn.innerHTML : '';
         if (pdfBtn) {
@@ -384,138 +376,199 @@ window.exportPlanAsPDF = function(planObject) {
             pdfBtn.innerHTML = '⏳ PDF Hazırlanıyor...';
         }
 
+        const pInfo = currentPlan.patientInfo || {};
+        const vInfo = pInfo.vitals || {};
+        const acInfo = currentPlan.academicInfo || {};
+        const hasAcademic = acInfo.university || acInfo.faculty || acInfo.course || acInfo.instructor || acInfo.hospital || acInfo.student;
+
+        const vitalsList = [];
+        if (vInfo.ates) vitalsList.push(`Ateş: ${vInfo.ates}°C`);
+        if (vInfo.tansiyonSystolic && vInfo.tansiyonDiastolic) vitalsList.push(`TA: ${vInfo.tansiyonSystolic}/${vInfo.tansiyonDiastolic} mmHg`);
+        if (vInfo.nabiz) vitalsList.push(`Nabız: ${vInfo.nabiz}/dk`);
+        if (vInfo.solunum) vitalsList.push(`Solunum: ${vInfo.solunum}/dk`);
+        if (vInfo.spo2) vitalsList.push(`SpO2: %${vInfo.spo2}`);
+        if (vInfo.agri && vInfo.agri !== '0') vitalsList.push(`Ağrı (VAS): ${vInfo.agri}/10`);
+        const vitalsStr = vitalsList.length > 0 ? vitalsList.join(' | ') : 'Normal Sınırlarda / Belirtilmedi';
+
+        let bmiPrintStr = '';
+        if (pInfo.weight && pInfo.height && window.calculateBMI) {
+            const bmiRes = window.calculateBMI(parseFloat(pInfo.weight), parseFloat(pInfo.height));
+            if (bmiRes) bmiPrintStr = ` | Boy/Kilo: ${pInfo.height}cm, ${pInfo.weight}kg (VKİ: ${bmiRes.bmi} - ${bmiRes.status})`;
+        }
+
+        const academicBannerHtml = hasAcademic ? `
+            <div style="border: 1.5px solid #0f172a; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; background: #f8fafc;">
+                <div style="text-align: center; border-bottom: 1.5px solid #0d9488; padding-bottom: 4px; margin-bottom: 6px;">
+                    <div style="font-size: 12px; font-weight: 800; color: #0f172a; text-transform: uppercase;">${acInfo.university || 'ÜNİVERSİTE / KURUM BELİRTİLMEDİ'}</div>
+                    <div style="font-size: 10.5px; font-weight: 700; color: #0d9488;">${acInfo.faculty || 'Sağlık Bilimleri Fakültesi - Hemşirelik Bölümü'}</div>
+                    ${acInfo.course ? `<div style="font-size: 10px; font-weight: 600; color: #334155;">📚 Ders / Klinik Staj: ${acInfo.course}</div>` : ''}
+                </div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 9.5px; color: #1e293b;">
+                    <tr>
+                        <td style="padding: 2px 4px; width: 50%;"><strong>👩‍🎓 Öğrenci Hemşire:</strong> ${acInfo.student || '................................'}</td>
+                        <td style="padding: 2px 4px; width: 50%;"><strong>👨‍🏫 Sorumlu Öğr. Elemanı:</strong> ${acInfo.instructor || '................................'}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 2px 4px;"><strong>🏥 Uygulama Kliniği:</strong> ${acInfo.hospital || pInfo.room || '................................'}</td>
+                        <td style="padding: 2px 4px;"><strong>📅 Bakım Tarihi:</strong> ${acInfo.date ? new Date(acInfo.date).toLocaleDateString('tr-TR') : dateStr}</td>
+                    </tr>
+                </table>
+            </div>
+        ` : '';
+
+        const colgroupHtml = `
+            <colgroup>
+                <col style="width: 20%;">
+                <col style="width: 20%;">
+                <col style="width: 21%;">
+                <col style="width: 29%;">
+                <col style="width: 10%;">
+            </colgroup>
+        `;
+
+        const tableHeadHtml = `
+            <thead>
+                <tr>
+                    <th style="background:#0d9488;color:#ffffff;font-weight:700;font-size:10px;padding:6px 7px;border:1px solid #0f766e;text-align:center;">Hemşirelik Tanısı<br><span style="font-weight:400;font-size:8.5px;">(NANDA-I 2024-2026)</span></th>
+                    <th style="background:#0d9488;color:#ffffff;font-weight:700;font-size:10px;padding:6px 7px;border:1px solid #0f766e;text-align:center;">Nedenler &amp; Belirtiler<br><span style="font-weight:400;font-size:8.5px;">(Etiyoloji &amp; Semptomlar)</span></th>
+                    <th style="background:#0d9488;color:#ffffff;font-weight:700;font-size:10px;padding:6px 7px;border:1px solid #0f766e;text-align:center;">Beklenen Sonuçlar<br><span style="font-weight:400;font-size:8.5px;">(NOC + Likert 1-5)</span></th>
+                    <th style="background:#0d9488;color:#ffffff;font-weight:700;font-size:10px;padding:6px 7px;border:1px solid #0f766e;text-align:center;">Hemşirelik Girişimleri<br><span style="font-weight:400;font-size:8.5px;">(NIC &amp; Bilimsel Gerekçe)</span></th>
+                    <th style="background:#0d9488;color:#ffffff;font-weight:700;font-size:10px;padding:6px 7px;border:1px solid #0f766e;text-align:center;">Değerlendirme<br><span style="font-weight:400;font-size:8.5px;">(Klinik Sonuç)</span></th>
+                </tr>
+            </thead>
+        `;
+
+        const rowsBlocksHtml = currentPlan.carePlans.map((item, idx) => {
+            const nocHtml = (item.noc || []).map(n => `<li style="margin-bottom:3px;">${n}</li>`).join('');
+            const nicHtml = (item.nic || []).map(n => {
+                const auto = window.getNicAutonomyInfo ? window.getNicAutonomyInfo(n) : { label: '[B] Bağımsız', rationale: 'Kanıta dayalı hemşirelik girişimi.' };
+                const badgeBg = auto.label.includes('Bağımsız') ? '#dcfce7' : (auto.label.includes('İşbirliği') ? '#e0f2fe' : '#fef3c7');
+                const badgeColor = auto.label.includes('Bağımsız') ? '#166534' : (auto.label.includes('İşbirliği') ? '#075985' : '#92400e');
+                return `<li style="margin-bottom:4px;"><span style="background:${badgeBg};color:${badgeColor};font-weight:700;font-size:8px;padding:1px 4px;border-radius:3px;">${auto.label}</span> ${n}<div style="font-size:8.2px;color:#475569;font-style:italic;margin-top:1px;">↳ Gerekçe: ${auto.rationale}</div></li>`;
+            }).join('');
+
+            const sBefore = item.scoreBefore || '2';
+            const sTarget = item.scoreTarget || '4';
+            const freq = item.frequency || '4 Saatte Bir (4x1)';
+
+            return `
+                <div class="pdf-row-block" style="page-break-inside: avoid; break-inside: avoid; margin-bottom: 0;">
+                    <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+                        ${colgroupHtml}
+                        ${idx === 0 ? tableHeadHtml : ''}
+                        <tbody>
+                            <tr>
+                                <td style="border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top;font-size:9.3px;background:#ffffff;color:#1e293b;overflow-wrap:anywhere;">
+                                    <div style="font-weight:700;color:#0f766e;margin-bottom:3px;">#${idx + 1} ${item.diagnosisTitle || ''}</div>
+                                    <span style="display:inline-block;background:#f0fdfa;color:#0d9488;border:1px solid #99f6e4;font-size:8px;padding:1px 5px;border-radius:4px;">${item.category || ''}</span>
+                                </td>
+                                <td style="border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top;font-size:9px;background:#ffffff;color:#1e293b;overflow-wrap:anywhere;">
+                                    <div style="margin-bottom:5px;"><strong style="color:#0369a1;">Nedenler (Etiyoloji):</strong><br>${item.etiology || 'Belirtilmedi'}</div>
+                                    <div style="border-top:1px dashed #cbd5e1;padding-top:4px;"><strong style="color:#b45309;">Belirtiler (Semptomlar):</strong><br>${item.symptoms || 'Belirtilmedi'}</div>
+                                </td>
+                                <td style="border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top;font-size:9px;background:#ffffff;color:#1e293b;overflow-wrap:anywhere;">
+                                    <ul style="margin:0 0 5px 0;padding-left:13px;">${nocHtml}</ul>
+                                    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:3px 5px;font-size:8.2px;">
+                                        <strong>📊 NOC Likert (1-5):</strong> Başlangıç: <strong style="color:#dc2626;">${sBefore}/5</strong> → Hedef: <strong style="color:#16a34a;">${sTarget}/5</strong>
+                                    </div>
+                                </td>
+                                <td style="border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top;font-size:8.9px;background:#ffffff;color:#1e293b;overflow-wrap:anywhere;">
+                                    <div style="margin-bottom:4px;font-size:8.2px;color:#0369a1;font-weight:700;">⏱️ Uygulama Sıklığı: ${freq}</div>
+                                    <ul style="margin:0;padding-left:13px;">${nicHtml}</ul>
+                                </td>
+                                <td style="border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top;font-size:8.8px;background:#ffffff;color:#1e293b;text-align:center;overflow-wrap:anywhere;">
+                                    <div style="display:inline-block;background:#dcfce7;color:#166534;font-weight:700;padding:3px 6px;border-radius:4px;margin-bottom:4px;font-size:8.3px;">${item.evaluationStatus || 'Hedefe Ulaşıldı'}</div>
+                                    <div style="font-size:8px;color:#475569;text-align:left;">NOC skoru <strong>${sBefore}/5</strong> düzeyinden <strong>${sTarget}/5</strong> hedef düzeyine ulaştı.</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }).join('');
+
         const pdfContainer = document.createElement('div');
         pdfContainer.className = 'pdf-render-root';
-        pdfContainer.style.width = '1020px';
-        pdfContainer.style.maxWidth = '1020px';
+        pdfContainer.style.width = '990px';
+        pdfContainer.style.maxWidth = '990px';
+        pdfContainer.style.margin = '0';
+        pdfContainer.style.padding = '6px 10px';
         pdfContainer.style.boxSizing = 'border-box';
-        pdfContainer.style.padding = '18px 20px';
         pdfContainer.style.background = '#ffffff';
         pdfContainer.style.color = '#1e293b';
         pdfContainer.style.fontFamily = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif";
-        pdfContainer.style.fontSize = '11px';
-        pdfContainer.style.lineHeight = '1.42';
+        pdfContainer.style.fontSize = '10px';
+        pdfContainer.style.lineHeight = '1.35';
 
         pdfContainer.innerHTML = `
-            <style>
-                .pdf-render-root * { box-sizing: border-box; }
-                .pdf-render-root .plan-table-wrapper { overflow: visible !important; width: 100% !important; max-width: 100% !important; border: none !important; margin: 0 !important; }
-                .pdf-render-root table.plan-table { width: 100% !important; min-width: 0 !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; margin-bottom: 14px !important; }
-                .pdf-render-root table.plan-table thead { display: table-header-group !important; }
-                .pdf-render-root table.plan-table tr { page-break-inside: avoid !important; break-inside: avoid !important; }
-                .pdf-render-root table.plan-table th,
-                .pdf-render-root table.plan-table td { overflow-wrap: anywhere !important; word-break: break-word !important; white-space: normal !important; }
-                .pdf-render-root .table-bullet-list { padding-left: 14px; margin: 4px 0; }
-                .pdf-render-root .table-bullet-list li { margin-bottom: 5px; overflow-wrap: anywhere !important; }
-                .pdf-render-root .badge, .pdf-render-root .nic-autonomy-badge { white-space: normal !important; max-width: 100% !important; display: inline-block !important; }
-            </style>
-            <div style="text-align: center; margin-bottom: 14px; border-bottom: 2.5px solid #0d9488; padding-bottom: 8px;">
-                <h1 style="color: #0d9488; font-size: 18px; font-weight: 800; margin: 0 0 3px 0; letter-spacing: 0.5px; text-transform: uppercase;">
+            <div style="text-align: center; margin-bottom: 8px; border-bottom: 2px solid #0d9488; padding-bottom: 5px;">
+                <h1 style="color: #0d9488; font-size: 16px; font-weight: 800; margin: 0 0 2px 0; letter-spacing: 0.4px; text-transform: uppercase;">
                     T.C. HEMŞİRELİK BAKIM PLANI
                 </h1>
-                <p style="color: #64748b; font-size: 10.5px; margin: 0; font-weight: 600;">
-                    Hemşirelik Bakım Rehberim - NANDA-I (2024-2026), NIC & NOC Standartlarında Dijital Akademik Form
+                <p style="color: #475569; font-size: 9.5px; margin: 0; font-weight: 600;">
+                    Hemşirelik Bakım Rehberim - NANDA-I (2024-2026), NIC &amp; NOC Standartlarında Dijital Akademik Form
                 </p>
             </div>
-            ${tableContainer.innerHTML}
+            ${academicBannerHtml}
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; background: #f8fafc; border: 1.5px solid #0d9488;">
+                <tr>
+                    <td style="padding: 5px 8px; border: 1px solid #cbd5e1; font-size: 9.5px; width: 34%;"><strong>Hasta Adı Soyadı:</strong> ${pInfo.name || 'Belirtilmedi'} (${pInfo.age ? pInfo.age + ' Yaş, ' : ''}${pInfo.gender || ''})</td>
+                    <td style="padding: 5px 8px; border: 1px solid #cbd5e1; font-size: 9.5px; width: 38%;"><strong>Tıbbi Tanı:</strong> ${pInfo.diagnosis || 'Belirtilmedi'}</td>
+                    <td style="padding: 5px 8px; border: 1px solid #cbd5e1; font-size: 9.5px; width: 28%;"><strong>Servis / Tarih:</strong> ${pInfo.room || 'Belirtilmedi'} (${dateStr})</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="padding: 5px 8px; border: 1px solid #cbd5e1; font-size: 9.2px;"><strong>Yaşam Bulguları (Vital):</strong> ${vitalsStr}${bmiPrintStr}</td>
+                </tr>
+            </table>
+            <div style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 8px; margin-bottom: 6px; font-size: 8.8px; color: #334155;">
+                <strong>📋 NIC Girişim Otonomi Sınıflaması:</strong>
+                <span style="margin-left:6px;color:#166534;font-weight:700;">[B] Bağımsız</span> (Hemşirenin kendi kararıyla uyguladığı) •
+                <span style="margin-left:6px;color:#075985;font-weight:700;">[İB] İşbirliği</span> (Multidisipliner ekip ile) •
+                <span style="margin-left:6px;color:#92400e;font-weight:700;">[BD] Bağımlı</span> (Hekim istemi/order gerektiren)
+            </div>
+            ${rowsBlocksHtml}
+            <div class="pdf-keep-together" style="page-break-inside: avoid; break-inside: avoid; margin-top: 10px;">
+                <table style="width: 100%; border-collapse: separate; border-spacing: 10px 0; margin-bottom: 6px;">
+                    <tr>
+                        <td style="width: 50%; border: 1px dashed #94a3b8; border-radius: 6px; padding: 8px 12px; background: #f8fafc; font-size: 9px; vertical-align: top;">
+                            <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">👩‍⚕️ Bakımı Planlayan &amp; Uygulayan Öğrenci / Hemşire</div>
+                            <div>Adı Soyadı: <strong>${acInfo.student || '....................................................'}</strong></div>
+                            <div style="margin-top: 10px; color: #64748b;">Tarih: ${dateStr} &nbsp;&nbsp;|&nbsp;&nbsp; İmza: ..............................</div>
+                        </td>
+                        <td style="width: 50%; border: 1px dashed #94a3b8; border-radius: 6px; padding: 8px 12px; background: #f8fafc; font-size: 9px; vertical-align: top;">
+                            <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">👨‍🏫 Değerlendiren Sorumlu Öğretim Elemanı / Klinik Sorumlu Hemşiresi</div>
+                            <div>Adı Soyadı: <strong>${acInfo.instructor || '....................................................'}</strong></div>
+                            <div style="margin-top: 10px; color: #64748b;">Değerlendirme Notu / Onay İmzası: ..............................</div>
+                        </td>
+                    </tr>
+                </table>
+                <div style="background: #ecfdf5; border: 1px solid #059669; border-radius: 5px; padding: 5px 10px; text-align: center; font-size: 8.5px; color: #064e3b;">
+                    <strong>📚 Akademik Kaynakça (NANDA-I 2024-2026 &amp; NIC &amp; NOC):</strong> Herdman, T. H., Kamitsuru, S., &amp; Lopes, C. T. (2024). <em>NANDA International Nursing Diagnoses: Definitions &amp; Classification, 2024-2026</em> (13th ed.). Thieme. • Wagner, C. M., Butcher, H. K., &amp; Clarke, M. F. (2024). <em>Nursing Interventions Classification (NIC)</em> (8th ed.). Elsevier. • Moorhead, S., Swanson, E., &amp; Johnson, M. (2024). <em>Nursing Outcomes Classification (NOC)</em> (7th ed.). Elsevier.
+                </div>
+            </div>
         `;
 
-        // Apply clean styling for print tables & badges in the clone
-        const pdfColWidths = ['20%', '20%', '21%', '29%', '10%'];
-        pdfContainer.querySelectorAll('table.plan-table thead th').forEach((th, idx) => {
-            th.style.width = pdfColWidths[idx] || 'auto';
-            th.style.backgroundColor = '#0d9488';
-            th.style.color = '#ffffff';
-            th.style.fontWeight = '700';
-            th.style.fontSize = '10.5px';
-            th.style.padding = '7px 8px';
-            th.style.border = '1px solid #0f766e';
-            th.style.textAlign = 'center';
-        });
-
-        pdfContainer.querySelectorAll('table.plan-table td').forEach(td => {
-            td.style.backgroundColor = '#ffffff';
-            td.style.color = '#1e293b';
-            td.style.fontSize = '9.8px';
-            td.style.padding = '7px 8px';
-            td.style.border = '1px solid #cbd5e1';
-            td.style.verticalAlign = 'top';
-        });
-
-        pdfContainer.querySelectorAll('.patient-print-summary').forEach(s => {
-            s.style.backgroundColor = '#f8fafc';
-            s.style.border = '1.5px solid #0d9488';
-            s.style.borderRadius = '8px';
-            s.style.padding = '12px 16px';
-            s.style.marginBottom = '14px';
-            s.style.color = '#1e293b';
-            s.style.display = 'grid';
-            s.style.gridTemplateColumns = 'repeat(2, 1fr)';
-            s.style.gap = '8px';
-        });
-
-        pdfContainer.querySelectorAll('.autonomy-legend-box').forEach(l => {
-            l.style.backgroundColor = '#f1f5f9';
-            l.style.border = '1px solid #cbd5e1';
-            l.style.borderRadius = '6px';
-            l.style.padding = '8px 12px';
-            l.style.marginBottom = '14px';
-            l.style.fontSize = '10px';
-            l.style.color = '#334155';
-            l.style.display = 'flex';
-            l.style.gap = '10px';
-            l.style.alignItems = 'center';
-            l.style.flexWrap = 'wrap';
-        });
-
-        pdfContainer.querySelectorAll('.academic-signature-block').forEach(sig => {
-            sig.style.display = 'flex';
-            sig.style.justifyContent = 'space-between';
-            sig.style.gap = '20px';
-            sig.style.marginTop = '18px';
-            sig.style.marginBottom = '14px';
-            sig.style.pageBreakInside = 'avoid';
-        });
-
-        pdfContainer.querySelectorAll('.signature-box').forEach(sb => {
-            sb.style.flex = '1';
-            sb.style.border = '1px dashed #94a3b8';
-            sb.style.borderRadius = '6px';
-            sb.style.padding = '10px 14px';
-            sb.style.backgroundColor = '#f8fafc';
-        });
-
-        pdfContainer.querySelectorAll('.academic-citation-box').forEach(c => {
-            c.style.pageBreakInside = 'avoid';
-            c.style.backgroundColor = '#ecfdf5';
-            c.style.border = '1.5px solid #059669';
-            c.style.borderRadius = '6px';
-            c.style.padding = '8px 12px';
-            c.style.marginTop = '14px';
-            c.style.textAlign = 'center';
-        });
-
-        // Remove non-printable buttons from the clone
-        pdfContainer.querySelectorAll('.no-print, button, input').forEach(el => el.remove());
+        const prevScrollY = window.scrollY || window.pageYOffset || 0;
+        window.scrollTo(0, 0);
 
         const opt = {
-            margin: [8, 8, 8, 8],
+            margin: [7, 7, 7, 7],
             filename: filename,
             image: { type: 'jpeg', quality: 0.96 },
             html2canvas: {
                 scale: 2,
-                width: 1020,
-                windowWidth: 1020,
                 useCORS: true,
                 logging: false,
-                letterRendering: true,
+                scrollX: 0,
+                scrollY: 0,
                 backgroundColor: '#ffffff'
             },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'], avoid: ['tr', '.signature-box', '.academic-signature-block', '.academic-citation-box'] }
+            pagebreak: { mode: ['css'], avoid: ['.pdf-row-block', '.pdf-keep-together'] }
         };
 
         const restorePdfBtn = () => {
+            window.scrollTo(0, prevScrollY);
             if (pdfBtn) {
                 pdfBtn.disabled = false;
                 pdfBtn.removeAttribute('aria-busy');

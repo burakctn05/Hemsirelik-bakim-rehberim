@@ -66,6 +66,12 @@ window.CarePlanBuilder = class CarePlanBuilder {
                 ind.textContent = `✓ Taslak kaydedildi (${hh}:${mm})`;
                 ind.classList.add('is-saved');
             }
+            const clearPillBtn = document.getElementById('clear-draft-pill-btn');
+            if (clearPillBtn) {
+                const hasData = Boolean((this.currentPlan.patientInfo && this.currentPlan.patientInfo.name) || (this.currentPlan.carePlans && this.currentPlan.carePlans.length > 0));
+                clearPillBtn.style.display = hasData ? 'inline-flex' : 'none';
+            }
+            if (window.updateHomeRecentPlanBanner) window.updateHomeRecentPlanBanner();
         } catch (e) {
             console.error('Draft autosave error:', e);
         }
