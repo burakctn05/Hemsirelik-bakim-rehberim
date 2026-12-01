@@ -135,8 +135,8 @@ window.resolveRouteFromPath = function(pathname) {
 
 window.ROUTE_METADATA = {
     '/': {
-        title: 'Hemşirelik Rehberi | Hemşirelik Bakım Planı ve Klinik Hesaplama',
-        description: 'Hemşirelik öğrencileri ve intörnler için hemşirelik bakım planları, NANDA hemşirelik tanıları, klinik hesaplayıcılar ve pratik hemşirelik araçları.',
+        title: 'Güncel NANDA Hemşirelik Tanıları Listesi ve Bakım Planı (PDF) | Hemşirelik Rehberi',
+        description: '2026 güncel NANDA hemşirelik tanıları listesi, NIC girişimleri ve PES formatında ücretsiz PDF/Word bakım planı oluşturucu. 14 hazır vaka şablonu ve klinik ölçekler.',
         canonical: 'https://hemsirelikrehberi.com.tr/'
     },
     '/blog/': {
@@ -626,6 +626,10 @@ function initCarePlanWizard() {
     const stepPanels = document.querySelectorAll('.wizard-step-panel');
 
     window.triggerAuto10PlansAndGoToStep = function(targetStep = 4) {
+        if (typeof window.validateStep1Vitals === 'function' && !window.validateStep1Vitals()) {
+            if (window.showToast) window.showToast('⚠️ Lütfen kırmızı ile işaretli yaşam bulgularına geçerli fizyolojik değerler giriniz.', 'danger');
+            return;
+        }
         const patientForm = document.getElementById('patient-info-form');
         if (patientForm) {
             const formData = new FormData(patientForm);
@@ -704,6 +708,87 @@ function initCarePlanWizard() {
             } catch (e) {}
         }
     };
+
+    // Step 1 Physiological Vital Signs Live Validation
+    const VITAL_LIMITS = {
+        'vital-ates-input': { min: 30, max: 43, errorId: 'vital-ates-error', hint: '30 - 43 °C' },
+        'vital-spo2-input': { min: 0, max: 100, errorId: 'vital-spo2-error', hint: '0 - 100 %' },
+        'vital-tansys-input': { min: 40, max: 300, errorId: 'vital-tansys-error', hint: '40 - 300 mmHg' },
+        'vital-tandia-input': { min: 20, max: 200, errorId: 'vital-tandia-error', hint: '20 - 200 mmHg' },
+        'vital-nabiz-input': { min: 20, max: 250, errorId: 'vital-nabiz-error', hint: '20 - 250 /dk' },
+        'vital-solunum-input': { min: 4, max: 80, errorId: 'vital-solunum-error', hint: '4 - 80 /dk' }
+    };
+
+    window.validateStep1Vitals = function() {
+        let allValid = true;
+        Object.keys(VITAL_LIMITS).forEach(inputId => {
+            const rule = VITAL_LIMITS[inputId];
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(rule.errorId);
+            if (!inputEl) return;
+
+            const raw = (inputEl.value || '').trim();
+            if (raw === '') {
+                inputEl.classList.remove('border-red-500', 'is-invalid');
+                inputEl.removeAttribute('aria-invalid');
+                if (errorEl) errorEl.classList.remove('visible');
+                return;
+            }
+
+            const num = parseFloat(raw.replace(',', '.'));
+            const isValid = !isNaN(num) && num >= rule.min && num <= rule.max;
+            if (!isValid) {
+                allValid = false;
+                inputEl.classList.add('border-red-500', 'is-invalid');
+                inputEl.setAttribute('aria-invalid', 'true');
+                if (errorEl) {
+                    errorEl.textContent = `Lütfen geçerli bir fizyolojik değer giriniz (${rule.hint})`;
+                    errorEl.classList.add('visible');
+                }
+            } else {
+                inputEl.classList.remove('border-red-500', 'is-invalid');
+                inputEl.removeAttribute('aria-invalid');
+                if (errorEl) errorEl.classList.remove('visible');
+            }
+        });
+
+        const autoGenBtn = document.getElementById('auto-generate-10-plans-btn');
+        if (autoGenBtn) {
+            autoGenBtn.disabled = !allValid;
+            autoGenBtn.setAttribute('aria-disabled', String(!allValid));
+        }
+        const stickyNextBtn = document.getElementById('wizard-sticky-next-btn');
+        if (stickyNextBtn && currentStep === 1) {
+            stickyNextBtn.disabled = !allValid;
+        }
+        return allValid;
+    };
+
+    Object.keys(VITAL_LIMITS).forEach(inputId => {
+        const el = document.getElementById(inputId);
+        if (el) {
+            el.addEventListener('input', window.validateStep1Vitals);
+            el.addEventListener('change', window.validateStep1Vitals);
+            el.addEventListener('blur', window.validateStep1Vitals);
+        }
+    });
+
+    // Global negative-sign guard for all min="0" numeric inputs across forms & calculators
+    document.addEventListener('keydown', (e) => {
+        const t = e.target;
+        if (t && t.tagName === 'INPUT' && t.type === 'number' && t.getAttribute('min') === '0') {
+            if (e.key === '-' || e.key === 'e' || e.key === 'E' || e.key === '+') {
+                e.preventDefault();
+            }
+        }
+    });
+
+    // Close open info tooltips when tapping/clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.info-tooltip-wrap')) {
+            document.querySelectorAll('.info-tooltip-wrap.is-open').forEach(w => w.classList.remove('is-open'));
+        }
+    });
 
     // Patient info form input change listeners (Debounced for zero-lag typing)
     const patientForm = document.getElementById('patient-info-form');
@@ -878,6 +963,7 @@ function initCarePlanWizard() {
             vitals: { ates: '', tansiyonSystolic: '', tansiyonDiastolic: '', nabiz: '', solunum: '', spo2: '', agri: '0' }
         });
 
+        if (typeof window.validateStep1Vitals === 'function') window.validateStep1Vitals();
         if (window.showToast) window.showToast('🧹 Form ve yaşam bulguları temizlendi.', 'info');
     };
 
@@ -918,6 +1004,7 @@ function initCarePlanWizard() {
         if (currentStep >= 2) {
             goToWizardStep(1, false);
         }
+        if (typeof window.validateStep1Vitals === 'function') window.validateStep1Vitals();
         if (window.updateHomeRecentPlanBanner) window.updateHomeRecentPlanBanner();
         if (window.showToast) window.showToast('🗑️ Aktif çalışma taslağı tamamen silindi.', 'info');
     };
@@ -1668,11 +1755,14 @@ function initCalculators() {
         itakiMinorCbs.forEach(cb => { if (cb.checked) minorsCount++; });
 
         const result = window.calculateItaki(majorsCount, minorsCount);
-        document.getElementById('itaki-score-display').textContent = `${result.total} Puan`;
+        const itakiScoreEl = document.getElementById('itaki-score-display');
+        if (itakiScoreEl) itakiScoreEl.textContent = `${result.total} Puan`;
 
         const interpEl = document.getElementById('itaki-interpretation');
-        interpEl.textContent = result.riskLabel;
-        interpEl.className = `alert ${result.alertClass}`;
+        if (interpEl) {
+            interpEl.textContent = result.riskLabel;
+            interpEl.className = `alert ${result.alertClass}`;
+        }
 
         const actionsList = document.getElementById('itaki-actions-list');
         if (actionsList) {
@@ -1686,6 +1776,93 @@ function initCalculators() {
         document.querySelectorAll('.itaki-major-cb').forEach(cb => cb.checked = false);
         document.querySelectorAll('.itaki-minor-cb').forEach(cb => cb.checked = false);
         updateItakiHandler();
+    });
+
+    // Fall Risk Scale Tab Switcher (İtaki <-> Morse)
+    window.switchFallScaleTab = function(scale) {
+        const itakiPanel = document.getElementById('fall-panel-itaki');
+        const morsePanel = document.getElementById('fall-panel-morse');
+        const itakiBtn = document.getElementById('fall-tab-itaki-btn');
+        const morseBtn = document.getElementById('fall-tab-morse-btn');
+        if (!itakiPanel || !morsePanel) return;
+
+        const isMorse = scale === 'morse';
+        itakiPanel.style.display = isMorse ? 'none' : 'block';
+        morsePanel.style.display = isMorse ? 'block' : 'none';
+
+        if (itakiBtn) {
+            itakiBtn.classList.toggle('active', !isMorse);
+            itakiBtn.setAttribute('aria-selected', String(!isMorse));
+        }
+        if (morseBtn) {
+            morseBtn.classList.toggle('active', isMorse);
+            morseBtn.setAttribute('aria-selected', String(isMorse));
+        }
+    };
+
+    // Morse Fall Scale (6 Parameters) Live Calculation
+    const morseInputs = document.querySelectorAll('.morse-input');
+    const updateMorseHandler = () => {
+        const history = document.getElementById('morse-history')?.value || 0;
+        const secondary = document.getElementById('morse-secondary')?.value || 0;
+        const aid = document.getElementById('morse-aid')?.value || 0;
+        const iv = document.getElementById('morse-iv')?.value || 0;
+        const gait = document.getElementById('morse-gait')?.value || 0;
+        const mental = document.getElementById('morse-mental')?.value || 0;
+
+        if (typeof window.calculateMorse !== 'function') return;
+        const res = window.calculateMorse(history, secondary, aid, iv, gait, mental);
+
+        const scoreEl = document.getElementById('morse-score-display');
+        if (scoreEl) scoreEl.textContent = `${res.total} / 125`;
+
+        const interpEl = document.getElementById('morse-interpretation');
+        if (interpEl) {
+            interpEl.textContent = res.riskLevel;
+            interpEl.className = `alert ${res.alertClass}`;
+        }
+
+        const recList = document.getElementById('morse-recommendations');
+        if (recList) {
+            recList.innerHTML = res.recommendations.map(r => `<li>${r}</li>`).join('');
+        }
+    };
+    morseInputs.forEach(input => input.addEventListener('change', updateMorseHandler));
+    updateMorseHandler();
+
+    document.getElementById('clear-morse-btn')?.addEventListener('click', () => {
+        morseInputs.forEach(sel => { sel.value = '0'; });
+        updateMorseHandler();
+    });
+
+    document.getElementById('transfer-morse-btn')?.addEventListener('click', () => {
+        const history = document.getElementById('morse-history')?.value || 0;
+        const secondary = document.getElementById('morse-secondary')?.value || 0;
+        const aid = document.getElementById('morse-aid')?.value || 0;
+        const iv = document.getElementById('morse-iv')?.value || 0;
+        const gait = document.getElementById('morse-gait')?.value || 0;
+        const mental = document.getElementById('morse-mental')?.value || 0;
+
+        const res = window.calculateMorse(history, secondary, aid, iv, gait, mental);
+        const nandaList = window.NANDA_DIAGNOSES || [];
+        const diag = nandaList.find(d => d.id === 'dusme_riski');
+
+        if (diag) {
+            carePlanBuilder.addCarePlanItem({
+                diagnosisId: diag.id,
+                diagnosisTitle: `${diag.code} - ${diag.title}`,
+                category: diag.category,
+                etiology: 'Düşme öyküsü, yürüme güçlüğü, İV tedavi veya mental durum değişikliğine bağlı olarak',
+                symptoms: `Morse Düşme Riski Skoru: ${res.total}/125 (${res.riskLevel})`,
+                noc: ['Hasta yatış süresince düşme ve fiziksel yaralanma yaşamayacaktır.'],
+                nic: res.recommendations,
+                evaluationStatus: 'Hedefe Ulaşıldı'
+            });
+
+            if (window.showToast) window.showToast(`✓ Morse Düşme Skoru (${res.total} Puan) Bakım Planına aktarıldı!`, 'success');
+            if (typeof window.switchTab === 'function') window.switchTab('builder');
+            if (typeof window.goToWizardStep === 'function') window.goToWizardStep(3);
+        }
     });
 
     // Transfer Braden score to Care Plan
@@ -3429,7 +3606,7 @@ window.filterCalculatorsCategory = function(category, btn) {
         if (category === 'noroloji' && (text.includes('glasgow') || text.includes('gks') || text.includes('nörolojik'))) matches = true;
         else if (category === 'basi-yarasi' && (text.includes('braden') || text.includes('norton') || text.includes('bası yarası'))) matches = true;
         else if (category === 'ilac-sivi' && (text.includes('damla') || text.includes('dozaj') || text.includes('infüzyon') || text.includes('iv sıvı'))) matches = true;
-        else if (category === 'dusme' && (text.includes('itaki') || text.includes('düşme'))) matches = true;
+        else if (category === 'dusme' && (text.includes('itaki') || text.includes('morse') || text.includes('düşme'))) matches = true;
         else if (category === 'vki' && (text.includes('vücut kitle') || text.includes('vki') || text.includes('bilanço') || text.includes('sıvı dengesi') || text.includes('persentil'))) matches = true;
 
         card.style.display = matches ? '' : 'none';

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bakimrehberim-v9.0';
+const CACHE_NAME = 'bakimrehberim-v9.2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',

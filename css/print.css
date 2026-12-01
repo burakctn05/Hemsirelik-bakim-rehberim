@@ -95,9 +95,17 @@
         display: table-header-group;
     }
 
-    .plan-table tr {
-        page-break-inside: avoid;
-        break-inside: avoid;
+    .plan-table tr,
+    .plan-table tbody tr,
+    .pdf-row-block,
+    .pdf-keep-together,
+    .nic-box,
+    .noc-box,
+    .table-bullet-list,
+    .academic-signature-block,
+    .signature-box {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
     }
 
     .plan-table th, .plan-table td {

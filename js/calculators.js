@@ -80,6 +80,52 @@ window.calculateItaki = function(selectedMajorCount, selectedMinorCount) {
     };
 };
 
+/**
+ * Morse Düşme Riski Ölçeği (Morse Fall Scale - 6 Parametre, 0 - 125 Puan)
+ */
+window.calculateMorse = function(fallHistory, secondaryDiag, ambAid, ivTherapy, gait, mentalStatus) {
+    const total = Number(fallHistory || 0) +
+        Number(secondaryDiag || 0) +
+        Number(ambAid || 0) +
+        Number(ivTherapy || 0) +
+        Number(gait || 0) +
+        Number(mentalStatus || 0);
+
+    let riskLevel = '';
+    let alertClass = '';
+    let recommendations = [];
+
+    if (total >= 45) {
+        riskLevel = 'YÜKSEK DÜŞME RİSKİ (≥ 45 Puan)';
+        alertClass = 'alert-danger';
+        recommendations = [
+            'Yüksek riskli düşme önleme protokolü derhal başlatılmalıdır.',
+            'Yatak başına Dört Yapraklı Yonca figürü / düşme riski uyarı etiketi asılmalıdır.',
+            'Yatak en alçak seviyede kilitli tutulmalı, yatak kenarlıkları değerlendirilmelidir.',
+            'Hasta tuvalet ve mobilizasyon sırasında kesinlikle yalnız bırakılmamalı, kaymaz terlik giydirilmelidir.',
+            'Sık vizit (saatlik kontrol) ve çağrı zilinin erişilebilirliği sağlanmalıdır.'
+        ];
+    } else if (total >= 25) {
+        riskLevel = 'ORTA DÜŞME RİSKİ (25 - 44 Puan)';
+        alertClass = 'alert-warning';
+        recommendations = [
+            'Standart düşme önleme protokolü uygulanmalıdır.',
+            'Hasta ve yakınına düşme riskleri ve yataktan kalkarken yardım isteme konusunda eğitim verilmelidir.',
+            'Oda aydınlatması yeterli olmalı, yerdeki kablo ve engeller kaldırılmalıdır.',
+            'Kullandığı yürüteç/baston yatağa yakın ve kolay ulaşılabilir konumda tutulmalıdır.'
+        ];
+    } else {
+        riskLevel = 'DÜŞÜK DÜŞME RİSKİ (0 - 24 Puan)';
+        alertClass = 'alert-success';
+        recommendations = [
+            'Standart temel hemşirelik bakımı ve çevre güvenliği yeterlidir.',
+            'Hastanın klinik durumunda değişiklik olduğunda ölçek yeniden değerlendirilmelidir.'
+        ];
+    }
+
+    return { total, riskLevel, alertClass, recommendations };
+};
+
 window.calculateDripRate = function(volumeMl, hours, dropFactor = 20) {
     const vol = parseFloat(volumeMl);
     const hrs = parseFloat(hours);
