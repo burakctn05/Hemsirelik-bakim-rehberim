@@ -1,5 +1,5 @@
 /**
- * Hemşirelik Bakım Rehberim - Main Application Controller & UI Handlers (Standard Global Script)
+ * Hemşirelik Rehberi - Main Application Controller & UI Handlers (Standard Global Script)
  */
 
 // Global Instances & State
@@ -2303,6 +2303,10 @@ function initTemplateLibrary() {
         if (!container) return;
 
         const templates = window.CLINICAL_TEMPLATES || [];
+        if (templates.length === 0) {
+            // Preserve pre-rendered static HTML cards if CLINICAL_TEMPLATES is unavailable
+            if (container.querySelectorAll('.feature-card').length > 0) return;
+        }
         const filtered = (categoryFilter === 'all') 
             ? templates 
             : templates.filter(t => t.category === categoryFilter || (t.tags && t.tags.some(tag => tag.toLowerCase().includes(categoryFilter))));
@@ -2353,6 +2357,12 @@ function initTemplateLibrary() {
         }
     }
 
+    // Ensure 'Tüm Branşlar' pill is active on initial load and render all 14 templates
+    const allPill = document.querySelector('#template-branch-pills .category-pill[data-template-cat="all"]');
+    if (allPill) {
+        document.querySelectorAll('#template-branch-pills .category-pill').forEach(p => p.classList.remove('active'));
+        allPill.classList.add('active');
+    }
     window.renderTemplates('all');
 
     window.loadTemplateIntoBuilder = function(templateId) {
@@ -3201,7 +3211,7 @@ function initContactModal() {
             const message = document.getElementById('contact-message-input')?.value.trim() || '';
 
             const targetEmail = 'burakctn05@gmail.com';
-            const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent('[Hemşirelik Bakım Rehberim] ' + subject + ' - ' + name)}&body=${encodeURIComponent('Gönderen: ' + name + ' (' + email + ')\n\n' + message)}`;
+            const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent('[Hemşirelik Rehberi] ' + subject + ' - ' + name)}&body=${encodeURIComponent('Gönderen: ' + name + ' (' + email + ')\n\n' + message)}`;
             window.location.href = mailtoUrl;
 
             if (form) form.reset();
@@ -3241,14 +3251,14 @@ function initContactModal() {
             const targetEmail = 'burakctn05@gmail.com';
 
             // Direct Mail Client launcher (100% direct to burakctn05@gmail.com without any third party activation requirement)
-            const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent('[Hemşirelik Bakım Rehberim] ' + subject + ' - ' + name)}&body=${encodeURIComponent('Gönderen: ' + name + ' (' + email + ')\n\n' + message)}`;
+            const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent('[Hemşirelik Rehberi] ' + subject + ' - ' + name)}&body=${encodeURIComponent('Gönderen: ' + name + ' (' + email + ')\n\n' + message)}`;
             
             // Also attempt background ping to FormSubmit so FormSubmit re-sends activation email to burakctn05@gmail.com
             try {
                 fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({ name: name, email: email, _subject: `[Hemşirelik Bakım Rehberim] ${subject} - ${name}`, message: message })
+                    body: JSON.stringify({ name: name, email: email, _subject: `[Hemşirelik Rehberi] ${subject} - ${name}`, message: message })
                 }).catch(() => {});
             } catch (err) {}
 

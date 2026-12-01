@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Hemşirelik Bakım Rehberim - NANDA-I Bakım Planı Asistanı",
-  "short_name": "BakımRehberim",
+  "name": "Hemşirelik Rehberi - NANDA-I Bakım Planı Asistanı",
+  "short_name": "Hemşirelik Rehberi",
   "description": "NANDA-I uyumlu dijital Bakım Planı Oluşturucu, Klinik Ölçek Hesaplayıcıları ve Hazır Vaka Şablonları.",
   "lang": "tr",
   "start_url": "./index.html",

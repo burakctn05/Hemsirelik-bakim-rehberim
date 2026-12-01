@@ -1,5 +1,5 @@
 /**
- * Hemşirelik Bakım Rehberim - LocalStorage & Export Utilities
+ * Hemşirelik Rehberi - LocalStorage & Export Utilities
  */
 
 const STORAGE_KEY = 'bakimrehberim_saved_plans';
@@ -45,7 +45,7 @@ window.deletePlanFromStorage = function(planId) {
 window.generatePlanFormattedText = function(planObject) {
     const academic = planObject.academicInfo || {};
     let text = `====================================================\n`;
-    text += `       HEMŞİRELİK BAKIM PLANI - HEMŞİRELİK BAKIM REHBERİM\n`;
+    text += `       HEMŞİRELİK BAKIM PLANI - HEMŞİRELİK REHBERİ\n`;
     text += `====================================================\n\n`;
 
     if (academic.university || academic.faculty || academic.course || academic.instructor || academic.hospital || academic.student || academic.date) {
@@ -255,7 +255,7 @@ window.exportPlanAsWord = function(planObject) {
         ${academicTableHtml}
 
         <h1>T.C. HEMŞİRELİK BAKIM PLANI</h1>
-        <p class="sub">Hemşirelik Bakım Rehberim - NANDA-I, NIC & NOC Klinik Karar Destek Formu</p>
+        <p class="sub">Hemşirelik Rehberi - NANDA-I, NIC & NOC Klinik Karar Destek Formu</p>
 
         <table class="info-table">
             <tr>
@@ -506,7 +506,7 @@ window.exportPlanAsPDF = function(planObject) {
                     T.C. HEMŞİRELİK BAKIM PLANI
                 </h1>
                 <p style="color: #475569; font-size: 9.5px; margin: 0; font-weight: 600;">
-                    Hemşirelik Bakım Rehberim - NANDA-I (2024-2026), NIC &amp; NOC Standartlarında Dijital Akademik Form
+                    Hemşirelik Rehberi - NANDA-I (2024-2026), NIC &amp; NOC Standartlarında Dijital Akademik Form
                 </p>
             </div>
             ${academicBannerHtml}
@@ -597,7 +597,7 @@ window.printCarePlan = function() {
 
 window.exportFullSystemBackupJSON = function() {
     const backupData = {
-        app: 'Hemşirelik Bakım Rehberim',
+        app: 'Hemşirelik Rehberi',
         timestamp: new Date().toISOString(),
         version: '1.0.0',
         savedPlans: window.getSavedPlans(),
