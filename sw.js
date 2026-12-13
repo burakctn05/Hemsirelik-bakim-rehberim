@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hemsirelikrehberi-v10.0';
+const CACHE_NAME = 'hemsirelikrehberi-v10.1';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',

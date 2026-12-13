@@ -135,8 +135,8 @@ window.resolveRouteFromPath = function(pathname) {
 
 window.ROUTE_METADATA = {
     '/': {
-        title: 'Güncel NANDA Hemşirelik Tanıları Listesi ve Bakım Planı (PDF) | Hemşirelik Rehberi',
-        description: '2026 güncel NANDA hemşirelik tanıları listesi, NIC girişimleri ve PES formatında ücretsiz PDF/Word bakım planı oluşturucu. 14 hazır vaka şablonu ve klinik ölçekler.',
+        title: 'Hemşirelik Bakım Planı Oluşturucu & NANDA Tanıları (PDF) | Hemşirelik Rehberi',
+        description: 'Ücretsiz hemşirelik bakım planı oluşturucu, 2026 güncel NANDA-I hemşirelik tanıları, NIC/NOC girişimleri ve 14 hazır hemşirelik bakım planı örneği (PDF/Word indir).',
         canonical: 'https://hemsirelikrehberi.com.tr/'
     },
     '/blog/': {
