@@ -208,7 +208,7 @@ window.NANDA_DIAGNOSES = [
     {
         id: 'ventilator_ayrilma_tepki',
         code: '00034',
-        title: 'Mekanik Ventilatörden Ayrılmaya Dysfonksiyonel Tepki',
+        title: 'Mekanik Ventilatörden Ayrılmaya Disfonksiyonel Tepki',
         category: 'solunum',
         domain: 'domain4',
         domainName: 'Domain 4: Aktivite / Dinlenme',
@@ -407,7 +407,7 @@ window.NANDA_DIAGNOSES = [
     {
         id: 'kanamaya_bagli_hipovolemi_riski',
         code: '00206',
-        title: 'Kanamaya Bağlı Hipovolemi Riski',
+        title: 'Kanama Riski',
         category: 'dolasim',
         domain: 'domain11',
         domainName: 'Domain 11: Güvenlik / Koruma',
@@ -557,7 +557,7 @@ window.NANDA_DIAGNOSES = [
     },
     {
         id: 'bulanti',
-        code: '00178',
+        code: '00134',
         title: 'Bulantı',
         category: 'beslenme',
         domain: 'domain12',
@@ -594,7 +594,7 @@ window.NANDA_DIAGNOSES = [
     {
         id: 'glikoz_unstabilite_riski',
         code: '00179',
-        title: 'Kan Glikoz Düzeyinde Unstabilite Riski',
+        title: 'Kan Glukoz Düzeyinde Dengesizlik Riski',
         category: 'beslenme',
         domain: 'domain2',
         domainName: 'Domain 2: Beslenme',
@@ -1100,8 +1100,8 @@ window.NANDA_DIAGNOSES = [
     },
     {
         id: 'uyku_biciminde_bozulma',
-        code: '00096',
-        title: 'Uyku Biçiminde Bozulma (İnsomnia)',
+        code: '00095',
+        title: 'İnsomnia (Uyku Biçiminde Bozulma)',
         category: 'hareket',
         domain: 'domain4',
         domainName: 'Domain 4: Aktivite / Dinlenme',
@@ -1164,7 +1164,7 @@ window.NANDA_DIAGNOSES = [
     },
     {
         id: 'bilgi_eksikligi',
-        code: '00120',
+        code: '00126',
         title: 'Bilgi Eksikliği',
         category: 'psikososyal',
         domain: 'domain5',
@@ -1208,7 +1208,7 @@ window.NANDA_DIAGNOSES = [
     },
     {
         id: 'umutsuzluk',
-        code: '00126',
+        code: '00124',
         title: 'Umutsuzluk',
         category: 'psikososyal',
         domain: 'domain6',

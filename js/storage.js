@@ -267,7 +267,14 @@ window.exportPlanAsWord = function(planObject) {
                 <td><strong>Klinik / Oda No:</strong> ${info.room || '-'}</td>
             </tr>
             <tr>
-                <td colspan="2"><strong>Yaşam Bulguları:</strong> Ateş: ${vitals.ates || '-'}°C | SpO2: %${vitals.spo2 || '-'} | Tansiyon: ${vitals.tansiyonSystolic || '-'}/${vitals.tansiyonDiastolic || '-'} mmHg | Nabız: ${vitals.nabiz || '-'}/dk | Solunum: ${vitals.solunum || '-'}/dk | Ağrı Skoru: ${vitals.agri || '0'}/10</td>
+                <td colspan="2"><strong>Yaşam Bulguları:</strong> ${[
+                    vitals.ates ? `Ateş: ${vitals.ates}°C` : '',
+                    vitals.spo2 ? `SpO2: %${vitals.spo2}` : '',
+                    (vitals.tansiyonSystolic && vitals.tansiyonDiastolic) ? `Tansiyon: ${vitals.tansiyonSystolic}/${vitals.tansiyonDiastolic} mmHg` : '',
+                    vitals.nabiz ? `Nabız: ${vitals.nabiz}/dk` : '',
+                    vitals.solunum ? `Solunum: ${vitals.solunum}/dk` : '',
+                    (vitals.agri && vitals.agri !== '0') ? `Ağrı Skoru: ${vitals.agri}/10` : ''
+                ].filter(Boolean).join(' | ') || 'Belirtilmedi'}</td>
             </tr>
         </table>
 
@@ -352,17 +359,47 @@ window.exportPlanAsWord = function(planObject) {
     }
 };
 
+window._ensureHtml2PdfLoaded = function() {
+    if (typeof html2pdf !== 'undefined') return Promise.resolve();
+    if (window._html2pdfPromise) return window._html2pdfPromise;
+    window._html2pdfPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'js/html2pdf.bundle.min.js';
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('html2pdf yüklenemedi'));
+        document.head.appendChild(s);
+    });
+    return window._html2pdfPromise;
+};
+
 window.exportPlanAsPDF = function(planObject) {
+    if (typeof html2pdf === 'undefined') {
+        const pdfBtn = document.getElementById('export-pdf-btn');
+        const prevHtml = pdfBtn ? pdfBtn.innerHTML : '';
+        if (pdfBtn) { pdfBtn.disabled = true; pdfBtn.innerHTML = '⏳ PDF Motoru Yükleniyor...'; }
+        window._ensureHtml2PdfLoaded().then(() => {
+            if (pdfBtn) { pdfBtn.disabled = false; pdfBtn.innerHTML = prevHtml; }
+            window.exportPlanAsPDF(planObject);
+        }).catch(() => {
+            if (pdfBtn) { pdfBtn.disabled = false; pdfBtn.innerHTML = prevHtml; }
+            if (window.showToast) window.showToast('ℹ️ Yazdırma penceresinden "PDF olarak kaydet" seçebilirsiniz.', 'info');
+            window.print();
+        });
+        return;
+    }
+
     const p = planObject || (window.carePlanBuilder ? window.carePlanBuilder.currentPlan : {});
     const info = p.patientInfo || {};
     const safeName = (info.name || 'Hasta').replace(/[/\\?%*:|"<>]/g, '_').trim() || 'Hasta';
     const filename = `Bakim_Plani_${safeName}.pdf`;
+    const dateStr = new Date().toLocaleDateString('tr-TR');
 
     if (window.showToast) window.showToast('⏳ Renkli PDF belgesi hazırlanıyor, lütfen bekleyin...', 'info');
 
     // Check if html2pdf is available
     if (typeof html2pdf !== 'undefined') {
-        const currentPlan = plan || (window.carePlanBuilder && window.carePlanBuilder.currentPlan);
+        const currentPlan = p;
         if (!currentPlan || !currentPlan.carePlans || currentPlan.carePlans.length === 0) {
             if (window.showToast) window.showToast('⚠️ İndirilecek bakım planı verisi bulunamadı. Lütfen önce plan oluşturun.', 'warning');
             return;

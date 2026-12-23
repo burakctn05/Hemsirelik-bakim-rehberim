@@ -66,7 +66,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'goz_yaralanmasi_riski',
-                diagnosisTitle: '00035 - Göz Yaralanması Riski (Yan Tanı)',
+                diagnosisTitle: '00245 - Kornea Yaralanması Riski (Yan Tanı)',
                 etiology: 'Fototerapi ünitesinin yüksek yoğunluklu mavi ışık fotonlarına bağlı olarak',
                 symptoms: 'Fototerapi ışığı altında bulunma ile tanımlanan (Risk Tanısı)',
                 noc: ['Retina ve korneal yaralanma gelişmeyecek.', 'Göz pedleri kaymayacak.'],
@@ -104,7 +104,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'ebeveyn_anksiyetesi',
-                diagnosisTitle: '00063 - Ebeveyn Anksiyetesi (Yan Tanı)',
+                diagnosisTitle: '00146 - Anksiyete (Ebeveyn Anksiyetesi) (Yan Tanı)',
                 etiology: 'Yenidoğanın hastaneye yatışı, ışık tedavisi ve bebeğin gözlerinin kapalı olmasına bağlı olarak',
                 symptoms: 'Annenin sürekli ağlaması ve "bebeğimin beynine zarar verir mi?" şeklinde endişeli sorular sorması ile gösterilen',
                 noc: ['Ebeveynler sarılık sürecini ve fototerapinin amacını anladıklarını ifade edecek.'],
@@ -116,7 +116,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'uyku_oruntusu_bozulma',
-                diagnosisTitle: '00161 - Uyku Örüntüsünde Bozulma (Yan Tanı)',
+                diagnosisTitle: '00198 - Uyku Örüntüsünde Bozulma (Yan Tanı)',
                 etiology: 'Sık kan alma, kan bilirubin takipleri ve fototerapi ışığına bağlı olarak',
                 symptoms: 'Bebeğin sık sıçraması ve huzursuz ağlamaları ile gösterilen',
                 noc: ['Bebek beslenme aralarında dinlendirici uyku uyuyacak.'],
@@ -365,7 +365,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'uyku_oruntusu_bozulma',
-                diagnosisTitle: '00161 - Uyku Örüntüsünde Bozulma (Yan Tanı)',
+                diagnosisTitle: '00198 - Uyku Örüntüsünde Bozulma (Yan Tanı)',
                 etiology: 'Öksürük krizleri ve solunum güçlüğüne bağlı olarak',
                 symptoms: 'Gece boyu sık uyanma ve huzursuz ağlama ile gösterilen',
                 noc: ['Bebek beslenme aralarında kesintisiz uyuyacak.'],
@@ -398,7 +398,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'ebeveyn_anksiyetesi',
-                diagnosisTitle: '00063 - Ebeveyn Anksiyetesi (Yan Tanı)',
+                diagnosisTitle: '00146 - Anksiyete (Ebeveyn Anksiyetesi) (Yan Tanı)',
                 etiology: 'Bebeğin hırıldaması ve tıkanmasından korkmaya bağlı olarak',
                 symptoms: 'Annenin tedirginliği ile gösterilen',
                 noc: ['Anne sakin kalıp bebeğe destek olabilecek.'],
@@ -476,7 +476,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'gaz_degisimi_riski',
-                diagnosisTitle: '00030 - Gaz Değişiminde Bozulma Riski (Yan Tanı)',
+                diagnosisTitle: '00030 - Gaz Değişiminde Bozulma (Yan Tanı)',
                 etiology: 'Nöbet esnasındaki olası apne ve solunum durmasına bağlı olarak',
                 symptoms: 'Nöbet riski varlığı ile tanımlanan (Risk Tanısı)',
                 noc: ['SpO2 > %95 tutulacak.'],
@@ -520,7 +520,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'yorgunluk',
-                diagnosisTitle: '00155 - Yorgunluk (Yan Tanı)',
+                diagnosisTitle: '00093 - Yorgunluk (Yan Tanı)',
                 etiology: 'Yüksek ateş ve kas titremelerine bağlı olarak',
                 symptoms: 'Ateş düştükten sonra halsizlik ile gösterilen',
                 noc: ['Çocuğun enerjisi toparlanacak.'],
@@ -623,7 +623,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'kabizlik_riski',
-                diagnosisTitle: '00016 - Kabızlık Riski (Yan Tanı)',
+                diagnosisTitle: '00015 - Kabızlık Riski (Yan Tanı)',
                 etiology: 'Karın kaslarının gevşemesi, analjezikler ve insizyon ağrısı korkusuna bağlı olarak',
                 symptoms: 'Ameliyat sonrası 2 gündür gaita çıkaramama ile tanımlanan (Risk Tanısı)',
                 noc: ['Lohusa 3. günde ağrısız gaita yapacak.'],
@@ -667,7 +667,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'rol_performansi',
-                diagnosisTitle: '00125 - Annelik Rolüne Uyumda Güçlük (Yan Tanı)',
+                diagnosisTitle: '00055 - Etkisiz Rol Performansı (Annelik Rolüne Uyum) (Yan Tanı)',
                 etiology: 'Yeni ebeveynlik sorumluluğu ve kaygıya bağlı olarak',
                 symptoms: 'Bebeği tutarken korkma ile gösterilen',
                 noc: ['Anne güvenle bebek bakımını üstlenecek.'],
@@ -797,7 +797,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'ebeveynlik_catismasi',
-                diagnosisTitle: '00153 - Ebeveynlik Rolünde Çatışma (Yan Tanı)',
+                diagnosisTitle: '00064 - Ebeveyn Rol Çatışması (Yan Tanı)',
                 etiology: 'Çevreden gelen karmaşık emzirme tavsiyelerine bağlı olarak',
                 symptoms: 'Kafa karışıklığı ile gösterilen',
                 noc: ['Anne bilimsel laktasyon rehberliğini benimseyecek.'],
@@ -1063,7 +1063,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'kabizlik',
-                diagnosisTitle: '00016 - Kabızlık (Yan Tanı)',
+                diagnosisTitle: '00011 - Kabızlık (Yan Tanı)',
                 etiology: 'Hareketsizlik ve antidepresan ilaç yan etkilerine bağlı olarak',
                 symptoms: '3 günde bir dışkılama ile gösterilen',
                 noc: ['Bağırsak boşaltımı normale dönecek.'],
@@ -1279,7 +1279,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'dusunce_surecleri_bozulma',
-                diagnosisTitle: '00201 - Düşünce Süreçlerinde Bozulma (Yan Tanı)',
+                diagnosisTitle: '00279 - Düşünce Süreçlerinde Bozulma (Yan Tanı)',
                 etiology: 'Fikir uçuşması ve büyüklük (grandiöz) hezeyanlarına bağlı olarak',
                 symptoms: '"Ben cumhurbaşkanıyım, milyon dolarlarım var" şeklinde beyanlar ile gösterilen',
                 noc: ['Hasta gerçeklikle bağını koruyacak.'],
@@ -1426,7 +1426,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'kabizlik_riski',
-                diagnosisTitle: '00016 - Kabızlık / Paralitik İleus Riski (Yan Tanı)',
+                diagnosisTitle: '00015 - Kabızlık / Paralitik İleus Riski (Yan Tanı)',
                 etiology: 'Anestezi maddeleri, opioid analjezikler ve bağırsak manipülasyonuna bağlı olarak',
                 symptoms: 'Bağırsak seslerinin yavaşlaması ile tanımlanan (Risk Tanısı)',
                 noc: ['Gaz ve gaita çıkışı gerçekleşecek.'],
@@ -1437,7 +1437,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'etkisiz_solunum_temizligi_riski',
-                diagnosisTitle: '00031 - Etkisiz Solunum Yolu Temizliği Riski (Yan Tanı)',
+                diagnosisTitle: '00031 - Etkisiz Solunum Yolu Temizliği (Yan Tanı)',
                 etiology: 'Genel anesteziye bağlı sekresyon birikimi ve öksürürken ağrı hissetmeye bağlı olarak',
                 symptoms: 'Yüzeysel soluma ile tanımlanan (Risk Tanısı)',
                 noc: ['Akciğer sesleri açık olacak, atelektazi gelişmeyecek.'],
@@ -1448,7 +1448,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'bulanti',
-                diagnosisTitle: '00134 - Bulanti (Yan Tanı)',
+                diagnosisTitle: '00134 - Bulantı (Yan Tanı)',
                 etiology: 'Anestezi gazları ve cerrahi strese bağlı olarak',
                 symptoms: 'Mide bulantısı beyanı ile gösterilen',
                 noc: ['Bulantı hissi geçecek, kusma olmayacak.'],
@@ -1658,7 +1658,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'elektrolit_dengesizligi_riski',
-                diagnosisTitle: '00198 - Elektrolit Dengesinde Bozulma Riski (Yan Tanı)',
+                diagnosisTitle: '00195 - Elektrolit Dengesizliği Riski (Yan Tanı)',
                 etiology: 'İnsülin infüzyonu ile Potasyumun hücre içine kaymasına bağlı olarak',
                 symptoms: 'Hipokalemi riski ile tanımlanan (Risk Tanısı)',
                 noc: ['Serum potasyumu (K) 3.5 - 5.0 mEq/L aralığında kalacak.'],
@@ -1725,7 +1725,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'etkisiz_saglik_yonetimi',
-                diagnosisTitle: '00069 - Etkisiz Sağlık Yönetimi (Yan Tanı)',
+                diagnosisTitle: '00276 - Etkisiz Sağlık Öz-Yönetimi (Yan Tanı)',
                 etiology: 'İnsülin saatlerini aksatma ve diyet ihlallerine bağlı olarak',
                 symptoms: 'HbA1c oranının %9.2 çıkması ile gösterilen',
                 noc: ['Hasta HbA1c hedefini < %7.0 yapacak.'],
@@ -1849,7 +1849,7 @@ window.CLINICAL_TEMPLATES = [
             },
             {
                 diagnosisId: 'kabizlik',
-                diagnosisTitle: '00016 - Kabızlık (Yan Tanı)',
+                diagnosisTitle: '00011 - Kabızlık (Yan Tanı)',
                 etiology: 'İmmobilizasyon ve bağırsak peristaltizm yavaşlamasına bağlı olarak',
                 symptoms: 'Defekasyon olmaması ile gösterilen',
                 noc: ['Düzenli bağırsak boşaltımı olacak.'],

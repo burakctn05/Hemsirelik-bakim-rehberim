@@ -1315,7 +1315,14 @@ body.dark-theme .accordion-trigger {
 
 /* Clinical Calculators Collapsible Accordion Card Styles (Desktop & Mobile) */
 .calc-accordion-card {
+    padding: 16px 20px;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.calc-accordion-card:not(.open) .calc-accordion-header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
 }
 
 .calc-accordion-card.open {

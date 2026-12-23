@@ -480,12 +480,188 @@ window.BLOG_DATA = [
             <div class="blog-cta-card">
                 <div class="cta-content">
                     <h3>🎓 Staj Yükünüzü Hafifletin!</h3>
-                    <p>Hemşirelik Bakım Rehberim akıllı sistemi ile akademik formatta renkli PDF çıktılarınızı anında hazırlayın.</p>
+                    <p>Hemşirelik Rehberi akıllı sistemi ile akademik formatta renkli PDF çıktılarınızı anında hazırlayın.</p>
                     <button class="btn btn-primary btn-lg" onclick="switchTab('builder')">
                         Hemen Bakım Planı Başlat →
                     </button>
                 </div>
             </div>
+        `
+    },
+    {
+        id: 'ameliyat-sonrasi-post-op-hemsirelik-bakim-plani',
+        slug: 'ameliyat-sonrasi-post-op-hemsirelik-bakim-plani',
+        title: 'Ameliyat Sonrası (Post-op) Hemşirelik Bakım Planı Örneği',
+        category: 'Vaka Örnekleri',
+        readTime: '7 dk',
+        date: '23 Aralık 2026',
+        author: 'Hemşire Burak ÇETİN',
+        authorTitle: 'Klinik Karar Destek Uzmanı',
+        authorAvatar: '👨‍⚕️',
+        summary: 'Genel anestezi ve cerrahi girişim sonrası ilk 24-48 saatte kritik NANDA-I tanıları (00132 Akut Ağrı, 00004 Enfeksiyon Riski, 00206 Kanama Riski), NOC hedefleri ve NIC hemşirelik girişimleri.',
+        coverBadge: '🏥 Cerrahi Vaka',
+        content: `
+            <div class="blog-article-intro">
+                <p class="lead-text"><strong>Ameliyat sonrası (post-op) hemşirelik bakım planı</strong>, hastanın anesteziden güvenli şekilde uyanmasını, erken dönem komplikasyonların (kanama, enfeksiyon, atelektazi, tromboemboli) önlenmesini ve ağrı kontrolünü hedefler.</p>
+            </div>
+            <h2>Post-op İlk 24 Saatte Öncelikli Hemşirelik Tanıları (NANDA-I)</h2>
+            <table class="blog-table">
+                <thead><tr><th>NANDA-I Tanısı</th><th>Etiyoloji &amp; Belirtiler (PES)</th><th>NOC Hedefleri</th><th>NIC Girişimleri</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>00132 - Akut Ağrı</strong></td><td>Cerrahi insizyon ve doku travması ile ilişkili; VAS ≥ 5/10, yüz buruşturma ve taşikardi ile kanıtlanan.</td><td>Ağrı skoru 1 saat içinde VAS ≤ 3/10 düzeyine inecek.</td><td>Saatlik VAS takibi yapılır; insizyon öksürürken yastıkla desteklenir; hekim istemiyle analjezik uygulanıp yanıt değerlendirilir.</td></tr>
+                    <tr><td><strong>00206 - Kanama Riski</strong></td><td>Cerrahi vasküler travma ve antikoagülan kullanımı ile ilişkili risk.</td><td>Vital bulgular stabil kalacak, dren ve pansumanda aktif hemoraji gözlenmeyecek.</td><td>İlk 4 saat 15-30 dk aralıklarla TA ve nabız izlenir; dren miktarı ve rengi saatlik kaydedilir; Hgb/Hct değerleri takip edilir.</td></tr>
+                    <tr><td><strong>00004 - Enfeksiyon Riski</strong></td><td>Deri bütünlüğünün bozulması, invaziv kateterler ve dren varlığı ile ilişkili.</td><td>İnsizyon bölgesinde kızarıklık, ısı artışı ve pürülan akıntı gelişmeyecek; ateş 36.5-37.2°C kalacak.</td><td>Aseptik teknikle pansuman yapılır; el hijyenine uyulur; 4 saatte bir ateş ve WBC/CRP takibi yapılır.</td></tr>
+                    <tr><td><strong>00031 - Etkisiz Solunum Yolu Temizliği</strong></td><td>Genel anestezi, insizyon ağrısı ve immobiliteye bağlı sekresyon birikimi.</td><td>Akciğer sesleri berrak, SpO2 ≥ %95 olacak.</td><td>Triflo ile derin solunum ve etkili öksürme egzersizleri yaptırılır; erken mobilizasyon sağlanır.</td></tr>
+                </tbody>
+            </table>
+            <h3>Klinik Değerlendirme ve Taburculuk Eğitimi</h3>
+            <p>Post-op bakım planında erken mobilizasyon (ilk 6-8 saatte hekim onayıyla ayağa kaldırma), bağırsak seslerinin dinlenmesi ve gaz/gaita çıkışının izlenmesi paralitik ileus ve derin ven trombozu (DVT) riskini belirgin şekilde azaltır.</p>
+            <div class="blog-cta-card"><div class="cta-content"><h3>⚡ Post-op Bakım Planını PDF Olarak İndirin</h3><p>Hazır cerrahi şablonu seçip hastanıza göre düzenleyerek 1 dakikada renkli PDF veya Word çıktısı alın.</p><button class="btn btn-primary btn-lg" onclick="switchTab('templates')">Hazır Şablonları Aç →</button></div></div>
+        `
+    },
+    {
+        id: 'hipertansiyon-hastasinda-hemsirelik-bakim-plani',
+        slug: 'hipertansiyon-hastasinda-hemsirelik-bakim-plani',
+        title: 'Hipertansiyon Hastasında Hemşirelik Bakım Planı',
+        category: 'Vaka Örnekleri',
+        readTime: '6 dk',
+        date: '23 Aralık 2026',
+        author: 'Hemşire Burak ÇETİN',
+        authorTitle: 'Klinik Karar Destek Uzmanı',
+        authorAvatar: '👨‍⚕️',
+        summary: 'Hipertansiyon hastalarında kan basıncı yönetimi, hedef organ hasarının önlenmesi, DASH diyeti eğitimi ve NANDA-I (00029, 00132, 00126, 00276) bakım planı örneği.',
+        coverBadge: '❤️ Dahiliye Vaka',
+        content: `
+            <div class="blog-article-intro">
+                <p class="lead-text"><strong>Hipertansiyon hastasında hemşirelik bakım planı</strong>, kan basıncını güvenli sınırlarda (&lt;140/90 mmHg) tutmayı, hipertansif kriz ve inme gibi hedef organ hasarlarını önlemeyi ve hastanın ilaç/diyet uyumunu güçlendirmeyi amaçlar.</p>
+            </div>
+            <h2>Hipertansiyon İçin Temel NANDA-I Tanıları ve Girişimleri</h2>
+            <table class="blog-table">
+                <thead><tr><th>NANDA-I Tanısı</th><th>Etiyoloji &amp; Belirtiler</th><th>NOC Hedefleri</th><th>NIC Girişimleri</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>00029 - Kardiyak Debide Azalma Riski</strong></td><td>Artmış sistemik vasküler direnç (afterload) ve miyokard iş yükü artışı.</td><td>TA 120-135 / 75-85 mmHg aralığında, MAP 70-100 mmHg seyredecek.</td><td>Her iki koldan düzenli TA ve nabız ölçülür; antihipertansif ilaçlar tam saatinde uygulanır; ortostatik hipotansiyon izlenir.</td></tr>
+                    <tr><td><strong>00132 - Akut Ağrı (Ense/Baş Ağrısı)</strong></td><td>Serebral vasküler basınç artışı ile ilişkili; zonklayıcı oksipital baş ağrısı ile kanıtlanan.</td><td>Hasta baş ağrısının VAS ≤ 2/10 düzeyine indiğini ifade edecek.</td><td>Sessiz ve loş ortam sağlanır; yatak başı 30° yükseltilir; kan basıncı düşürüldükçe ağrı tekrar değerlendirilir.</td></tr>
+                    <tr><td><strong>00276 - Etkisiz Sağlık Öz-Yönetimi</strong></td><td>Tuzsuz diyet ve düzenli ilaç kullanımına ilişkin uyumsuzluk.</td><td>Hasta günlük sodyum alımını &lt;5 g/gün düzeyinde tutacağını ve ilaçlarını aksatmayacağını ifade edecek.</td><td>DASH diyeti, evde doğru tansiyon ölçümü ve ilaç bırakmama eğitimi verilir.</td></tr>
+                </tbody>
+            </table>
+            <div class="blog-cta-card"><div class="cta-content"><h3>🫀 Ortalama Arter Basıncı (MAP) Hesaplayın</h3><p>Hipertansiyon hastanızın sistolik ve diyastolik tansiyonunu girerek MAP değerini ve bakım planını hemen oluşturun.</p><button class="btn btn-primary btn-lg" onclick="switchTab('calculators')">Klinik Ölçeklere Git →</button></div></div>
+        `
+    },
+    {
+        id: 'koah-hastasinda-hemsirelik-bakim-plani',
+        slug: 'koah-hastasinda-hemsirelik-bakim-plani',
+        title: 'KOAH Hastasında Hemşirelik Bakım Planı',
+        category: 'Vaka Örnekleri',
+        readTime: '7 dk',
+        date: '23 Aralık 2026',
+        author: 'Hemşire Burak ÇETİN',
+        authorTitle: 'Klinik Karar Destek Uzmanı',
+        authorAvatar: '👨‍⚕️',
+        summary: 'KOAH alevlenmesinde 00030 Gaz Değişiminde Bozulma, 00031 Etkisiz Solunum Yolu Temizliği, kontrollü O2 tedavisi (SpO2 %88-92 hedefi) ve büzük dudak solunumu rehberi.',
+        coverBadge: '🫁 Göğüs Hastalıkları',
+        content: `
+            <div class="blog-article-intro">
+                <p class="lead-text"><strong>KOAH hastasında hemşirelik bakım planı</strong>, hava yolu açıklığını korumayı, hipoksemi ve hiperkapniyi yönetmeyi, solunum iş yükünü azaltmayı ve alevlenmeleri önlemeyi merkeze alır.</p>
+            </div>
+            <div class="blog-callout blog-callout-info">
+                <h4>⚠️ KOAH'ta Kritik Oksijen Kuralı</h4>
+                <p>Kronik CO2 retansiyonu olan KOAH hastalarında yüksek akımlı oksijen solunum merkezini baskılayabilir. Hekim istemi doğrultusunda kontrollü O2 (genellikle 1-2 L/dk nazal kanül, hedef SpO2 %88-92) uygulanmalı ve arteriyel kan gazı (AKG) izlenmelidir.</p>
+            </div>
+            <h2>KOAH İçin Öncelikli NANDA-I Tanıları</h2>
+            <table class="blog-table">
+                <thead><tr><th>NANDA-I Tanısı</th><th>Belirtiler</th><th>NOC Hedefi</th><th>NIC Girişimleri</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>00030 - Gaz Değişiminde Bozulma</strong></td><td>SpO2 &lt; %88, dispne, takipne, siyanoz, hiperkapni.</td><td>SpO2 %88-92 hedef aralığında stabil kalacak.</td><td>High-Fowler (60-90°) pozisyonu verilir; kontrollü O2 ve AKG takibi yapılır; büzük dudak solunumu öğretilir.</td></tr>
+                    <tr><td><strong>00031 - Etkisiz Solunum Yolu Temizliği</strong></td><td>Koyu balgam, ronküs, etkisiz öksürük.</td><td>Sekresyonlar rahat çıkarılacak, akciğer sesleri açılacak.</td><td>Kontrendikasyon yoksa 2-2.5 L/gün sıvı alımı desteklenir; bronkodilatör/nebülizatör sonrası göğüs fizyoterapisi uygulanır.</td></tr>
+                    <tr><td><strong>00092 - Aktivite İntoleransı</strong></td><td>Minimal eforda nefes darlığı ve yorgunluk.</td><td>Hasta öz bakım aktivitelerini dispne yaşamadan sürdürecek.</td><td>Enerji koruma teknikleri planlanır; aktiviteler arasına dinlenme periyotları eklenir.</td></tr>
+                </tbody>
+            </table>
+            <div class="blog-cta-card"><div class="cta-content"><h3>🫁 Hazır KOAH Bakım Planını Yükleyin</h3><p>10 NANDA tanılı hazır KOAH bakım planı şablonunu tek tıkla açıp PDF/Word olarak indirebilirsiniz.</p><button class="btn btn-primary btn-lg" onclick="switchTab('templates')">KOAH Şablonunu Aç →</button></div></div>
+        `
+    },
+    {
+        id: 'dogum-sonu-postpartum-hemsirelik-bakim-plani',
+        slug: 'dogum-sonu-postpartum-hemsirelik-bakim-plani',
+        title: 'Doğum Sonu (Postpartum) Hemşirelik Bakım Planı',
+        category: 'Vaka Örnekleri',
+        readTime: '6 dk',
+        date: '23 Aralık 2026',
+        author: 'Hemşire Burak ÇETİN',
+        authorTitle: 'Klinik Karar Destek Uzmanı',
+        authorAvatar: '👨‍⚕️',
+        summary: 'Lohusalık döneminde uterus involüsyonu, loşia takibi, kanama riski (00206), etkisiz emzirme (00104) ve anne-bebek bağlanmasına yönelik NANDA-I bakım planı örneği.',
+        coverBadge: '🤰 Kadın Doğum',
+        content: `
+            <div class="blog-article-intro">
+                <p class="lead-text"><strong>Doğum sonu (postpartum) hemşirelik bakım planı</strong>, annenin fizyolojik iyileşmesini (uterus involüsyonu, perine/sezaryen bakımı), postpartum kanamanın erken tespitini ve başarılı emzirme sürecini güvence altına alır.</p>
+            </div>
+            <h2>Postpartum Dönemde Temel NANDA-I Tanıları</h2>
+            <table class="blog-table">
+                <thead><tr><th>NANDA-I Tanısı</th><th>Klinik İzlem Bulguları</th><th>NOC Hedefi</th><th>NIC Girişimleri</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>00206 - Kanama Riski</strong></td><td>Uterus atonisi, yumuşak fundus, saatte 1'den fazla ped dolması.</td><td>Uterus sert ve orta hatta olacak; loşia normal miktarda seyredecek.</td><td>İlk 2 saat 15 dk aralıklarla fundus masajı/palpasyonu, loşia rengi ve vital bulgular izlenir; mesane boşaltımı sağlanır.</td></tr>
+                    <tr><td><strong>00104 - Etkisiz Emzirme</strong></td><td>Bebeğin memeyi yanlış kavraması, meme ucu hassasiyeti, yetersiz süt kaygısı.</td><td>Anne doğru emzirme pozisyonunu uygulayacak, bebek etkin emecek.</td><td>İlk 30-60 dk içinde ten tene temas sağlanır; doğru kavrama (areola dahil) ve günde 8-12 kez emzirme eğitimi verilir.</td></tr>
+                    <tr><td><strong>00132 - Akut Ağrı</strong></td><td>Epizyotomi, sezaryen insizyonu veya uterus kasılmaları (afterpains).</td><td>Annenin ağrı skoru VAS ≤ 3/10 düzeyine gerileyecek.</td><td>Epizyotomi bölgesine ilk 24 saat soğuk uygulama yapılır; emzirme ile uyumlu analjezikler uygulanır.</td></tr>
+                </tbody>
+            </table>
+            <div class="blog-cta-card"><div class="cta-content"><h3>🤰 Kadın Doğum &amp; Lohusalık Şablonları</h3><p>Preeklampsi, sezaryen ve normal doğum sonrası hazır bakım planı şablonlarını hemen inceleyin.</p><button class="btn btn-primary btn-lg" onclick="switchTab('templates')">Kadın Doğum Şablonları →</button></div></div>
+        `
+    },
+    {
+        id: 'nic-ve-noc-nedir-farklari-ve-ornekleri',
+        slug: 'nic-ve-noc-nedir-farklari-ve-ornekleri',
+        title: 'NIC ve NOC Nedir? Farkları ve Örnekleri',
+        category: 'Temel Bilgiler',
+        readTime: '5 dk',
+        date: '23 Aralık 2026',
+        author: 'Hemşire Burak ÇETİN',
+        authorTitle: 'Klinik Karar Destek Uzmanı',
+        authorAvatar: '👨‍⚕️',
+        summary: 'Hemşirelik bakım planlarında NANDA-I, NIC (Hemşirelik Girişimleri Sınıflaması) ve NOC (Hemşirelik Çıktıları Sınıflaması) arasındaki farklar, 1-5 Likert puanlama ve örnek tablo.',
+        coverBadge: '📘 Temel Rehber',
+        content: `
+            <div class="blog-article-intro">
+                <p class="lead-text"><strong>NANDA-I, NIC ve NOC (NNN Taksonomisi)</strong>, hemşirelik bakımının ortak bilimsel dilidir. NANDA-I <em>sorunu (tanıyı)</em>, NOC <em>hastada ulaşmak istediğimiz hedefi</em>, NIC ise <em>bu hedefe ulaşmak için hemşirenin yaptığı girişimleri</em> tanımlar.</p>
+            </div>
+            <h2>NIC ve NOC Arasındaki Temel Farklar</h2>
+            <table class="blog-table">
+                <thead><tr><th>Özellik</th><th>NOC (Hemşirelik Çıktıları / Hedef)</th><th>NIC (Hemşirelik Girişimleri)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Kime Odaklanır?</strong></td><td>Doğrudan <strong>hastanın durumuna</strong> odaklanır.</td><td><strong>Hemşirenin uyguladığı eylemlere</strong> odaklanır.</td></tr>
+                    <tr><td><strong>Ölçüm Şekli</strong></td><td>1 (Çok bozulmuş) – 5 (Bozulmamış) Likert skalası ile ölçülür.</td><td>Uygulama sıklığı ve otonomi ([B] Bağımsız, [İB] İşbirliği, [BD] Bağımlı) ile belirtilir.</td></tr>
+                    <tr><td><strong>Örnek (00132 Akut Ağrı)</strong></td><td>"Ağrı Düzeyi (2102): Başlangıç 2/5 → Hedef 4/5 (VAS ≤ 3/10)"</td><td>"Ağrı Yönetimi (1400): 2 saatte bir VAS izlemi, pozisyon değişimi ve analjezik uygulaması."</td></tr>
+                </tbody>
+            </table>
+            <h3>Stajda En Sık Yapılan Hata</h3>
+            <p>Öğrencilerin en sık yaptığı hata, NOC sütununa hemşirenin yapacağı işi yazmaktır. Unutmayın: <strong>"Hemşire yapacak"</strong> diyorsanız bu <strong>NIC</strong>'tir; <strong>"Hasta ulaşacak / düzelecek"</strong> diyorsanız bu <strong>NOC</strong>'tur.</p>
+            <div class="blog-cta-card"><div class="cta-content"><h3>📝 NNN Standartlarında Plan Oluşturun</h3><p>1-5 Likert NOC skorları ve otonomi etiketli NIC girişimleriyle bakım planınızı otomatik hazırlayın.</p><button class="btn btn-primary btn-lg" onclick="switchTab('builder')">Sihirbazı Başlat →</button></div></div>
+        `
+    },
+    {
+        id: 'akut-agrida-hemsirelik-bakim-plani-ve-agri-olcekleri',
+        slug: 'akut-agrida-hemsirelik-bakim-plani-ve-agri-olcekleri',
+        title: 'Akut Ağrıda Hemşirelik Bakım Planı ve Ağrı Ölçekleri',
+        category: 'Staj & Eğitim',
+        readTime: '6 dk',
+        date: '23 Aralık 2026',
+        author: 'Hemşire Burak ÇETİN',
+        authorTitle: 'Klinik Karar Destek Uzmanı',
+        authorAvatar: '👨‍⚕️',
+        summary: '00132 Akut Ağrı NANDA-I bakım planı örneği, VAS/NRS, Wong-Baker Yüzler Skalası ve pediatrik FLACC ağrı ölçeğinin klinik kullanımı ile farmakolojik/non-farmakolojik girişimler.',
+        coverBadge: '⚡ Ağrı Yönetimi',
+        content: `
+            <div class="blog-article-intro">
+                <p class="lead-text">Ağrı, klinik hemşirelikte <strong>"5. yaşam bulgusu"</strong> olarak kabul edilir. <strong>00132 Akut Ağrı</strong>, hemşirelik stajlarında en sık kullanılan NANDA-I tanısıdır ve objektif ağrı ölçekleriyle desteklendiğinde yüksek klinik kalite sağlar.</p>
+            </div>
+            <h2>Klinikte Kullanılan Temel Ağrı Ölçekleri</h2>
+            <ul>
+                <li><strong>NRS / VAS (0–10 Sayısal/Görsel Skala):</strong> Bilinci açık yetişkin hastalarda 0 (ağrı yok) ile 10 (dayanılmaz ağrı) arasında değerlendirme sağlar.</li>
+                <li><strong>Wong-Baker Yüz Ağrı Skalası:</strong> 3 yaş üzeri çocuklar ve okuryazarlık/dil engeli olan hastalar için 6 yüz ifadesiyle (0-2-4-6-8-10) kullanılır.</li>
+                <li><strong>FLACC Skalası (0–10):</strong> Bebekler, küçük çocuklar ve konuşamayan yoğun bakım hastalarında yüz ifadesi, bacaklar, aktivite, ağlama ve sakinleştirilebilirlik üzerinden değerlendirme yapar.</li>
+            </ul>
+            <h2>00132 Akut Ağrı Hemşirelik Girişimleri (NIC)</h2>
+            <p>Etkili ağrı yönetiminde yalnızca analjezik uygulaması yeterli değildir; <strong>non-farmakolojik girişimler</strong> (terapötik pozisyon, sıcak/soğuk uygulama, derin nefes ve dikkati başka yöne çekme) ile <strong>farmakolojik tedavi</strong> birlikte yürütülmeli ve ilaçtan 30-60 dakika sonra ağrı skoru mutlaka yeniden ölçülmelidir.</p>
+            <div class="blog-cta-card"><div class="cta-content"><h3>👶 FLACC &amp; Wong-Baker Ölçeklerini Kullanın</h3><p>Bakım Planı Sihirbazı ve Klinik Ölçekler bölümünde hem Wong-Baker hem FLACC skalasını ücretsiz kullanabilirsiniz.</p><button class="btn btn-primary btn-lg" onclick="switchTab('calculators')">Ağrı Ölçeklerine Git →</button></div></div>
         `
     }
 ];

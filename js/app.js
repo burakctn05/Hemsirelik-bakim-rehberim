@@ -292,9 +292,10 @@ window.switchTab = function(targetTab, pushHistory = true) {
     currentActiveTab = targetTab;
     
     // 1. Update Navigation Buttons (Both Desktop Header Nav & Mobile Bottom Nav)
-    const navButtons = document.querySelectorAll('.nav-tab[data-tab], .mobile-nav-btn[data-tab]');
+    const navButtons = document.querySelectorAll('.nav-tab, .mobile-nav-btn');
     navButtons.forEach(btn => {
-        if (btn.getAttribute('data-tab') === targetTab) {
+        const btnTab = btn.getAttribute('data-tab');
+        if (btnTab && btnTab === targetTab) {
             btn.classList.add('active');
             if (btn.scrollIntoView && window.innerWidth <= 900 && btn.classList.contains('nav-tab')) {
                 btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -1333,8 +1334,9 @@ function updateMobileSelectedDockUI() {
     if (drawerCount) drawerCount.textContent = count;
 
     if (dock) {
-        // Yüzen dock ikonu SADECE Bakım Planı Oluşturma modunda (tab-builder) VE Step 2 veya Step 3'teyken gösterilir!
-        if (typeof currentActiveTab !== 'undefined' && currentActiveTab === 'builder' && count > 0 && (currentStep === 2 || currentStep === 3)) {
+        // Yüzen dock barı mobilde çift alt bar oluşturmaması için gizlenir; tek yapışkan sihirbaz barı kullanılır
+        const isMobileView = window.innerWidth <= 900;
+        if (!isMobileView && typeof currentActiveTab !== 'undefined' && currentActiveTab === 'builder' && count > 0 && (currentStep === 2 || currentStep === 3)) {
             dock.classList.add('active');
             dock.style.setProperty('display', 'flex', 'important');
 
@@ -1442,15 +1444,15 @@ function renderStep3CustomizationList() {
 
         return `
         <div class="card step3-accordion-card ${isOpen ? 'open' : ''}" style="margin-bottom: 14px; border-left: 5px solid ${isMain ? '#ef4444' : '#3b82f6'}; padding: 0; overflow: hidden;">
-            <div class="step3-accordion-header" onclick="toggleStep3Accordion(this)" style="padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; background: var(--bg-surface); transition: background 0.2s ease;">
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <span class="badge" style="background: ${isMain ? '#ef4444' : '#3b82f6'}; color: #fff; font-weight: 700; font-size: 0.78rem;">
+            <div class="step3-accordion-header" onclick="toggleStep3Accordion(this)" style="padding: 12px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; user-select: none; background: var(--bg-surface); transition: background 0.2s ease;">
+                <div class="step3-header-main" style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; flex-wrap: wrap;">
+                    <span class="badge" style="background: ${isMain ? '#ef4444' : '#3b82f6'}; color: #fff; font-weight: 700; font-size: 0.72rem; white-space: nowrap; flex-shrink: 0;">
                         ${isMain ? '🔴 Ana Plan #' + (index + 1) : '🔵 Yan Plan #' + (index + 1)}
                     </span>
-                    <h3 style="color: var(--primary-dark); font-weight: 700; margin: 0; font-size: 1.05rem;">${getDiagnosisTitle(cp)}</h3>
+                    <h3 class="step3-diag-title" style="color: var(--primary-dark); font-weight: 700; margin: 0; font-size: 0.96rem; line-height: 1.3;">${getDiagnosisTitle(cp)}</h3>
                 </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <button class="btn btn-sm btn-outline" onclick="event.stopPropagation(); openAddDiagnosisModal('${cp.diagnosisId}')" style="font-size: 0.8rem; padding: 4px 10px;">✏️ Düzenle</button>
+                <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                    <button class="btn btn-sm btn-outline" onclick="event.stopPropagation(); openAddDiagnosisModal('${cp.diagnosisId}')" style="font-size: 0.78rem; padding: 4px 10px; white-space: nowrap;">✏️ Düzenle</button>
                     <span class="calc-accordion-chevron" style="width: 28px; height: 28px; font-size: 0.8rem;">▼</span>
                 </div>
             </div>
@@ -1562,14 +1564,23 @@ function renderCarePlanPreviewTable() {
         }
     }
 
+    const vitalParts = [];
+    if (v.ates) vitalParts.push(`Ateş: ${v.ates}°C`);
+    if (v.tansiyonSystolic && v.tansiyonDiastolic) vitalParts.push(`TA: ${v.tansiyonSystolic}/${v.tansiyonDiastolic} mmHg`);
+    if (v.nabiz) vitalParts.push(`Nabız: ${v.nabiz}/dk`);
+    if (v.solunum) vitalParts.push(`Solunum: ${v.solunum}/dk`);
+    if (v.spo2) vitalParts.push(`SpO2: %${v.spo2}`);
+    if (v.agri && v.agri !== '0') vitalParts.push(`Ağrı: ${v.agri}/10`);
+    const vitalsDisplayText = vitalParts.length > 0 ? vitalParts.join(' | ') : 'Belirtilmedi';
+
     html += `
         <div class="patient-print-summary">
-            <div><strong>Hasta Adı Soyadı:</strong> ${info.name || 'Girilmedi'}</div>
-            <div><strong>Yaş / Cinsiyet:</strong> ${info.age || '-'} / ${info.gender || '-'}${bmiSnippet}</div>
-            <div><strong>Tıbbi Tanı:</strong> ${info.diagnosis || 'Girilmedi'}</div>
-            <div><strong>Oda / Servis:</strong> ${info.room || 'Girilmedi'}</div>
+            <div><strong>Hasta Adı Soyadı:</strong> ${info.name || 'Belirtilmedi'}</div>
+            <div><strong>Yaş / Cinsiyet:</strong> ${info.age ? info.age + ' / ' : ''}${info.gender || 'Belirtilmedi'}${bmiSnippet}</div>
+            <div><strong>Tıbbi Tanı:</strong> ${info.diagnosis || 'Belirtilmedi'}</div>
+            <div><strong>Oda / Servis:</strong> ${info.room || 'Belirtilmedi'}</div>
             <div style="grid-column: 1 / -1;">
-                <strong>Yaşam Bulguları:</strong> Ateş: ${v.ates || '-'}°C | TA: ${v.tansiyonSystolic || '-'}/${v.tansiyonDiastolic || '-'} mmHg | Nabız: ${v.nabiz || '-'}/dk | Solunum: ${v.solunum || '-'}/dk | SpO2: %${v.spo2 || '-'} | Ağrı: ${v.agri || '0'}/10
+                <strong>Yaşam Bulguları:</strong> ${vitalsDisplayText}
             </div>
             <div style="grid-column: 1 / -1; background: rgba(13,148,136,0.1); color: var(--primary-dark); font-weight: 700; padding: 6px 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                 <span>📋 Bakım Planı Özeti: Toplam ${items.length} Adet Hemşirelik Bakım Planı (${mainCount} Ana Bakım Planı + ${secCount} Yan Bakım Planı)</span>
