@@ -35,8 +35,15 @@ window.CarePlanBuilder = class CarePlanBuilder {
                 date: '',
                 student: ''
             },
+            gordonFSO: {},
             carePlans: []
         };
+    }
+
+    setGordonFSO(fso) {
+        if (!this.currentPlan.gordonFSO) this.currentPlan.gordonFSO = {};
+        this.currentPlan.gordonFSO = { ...this.currentPlan.gordonFSO, ...fso };
+        this.saveDraft();
     }
 
     setPatientInfo(info) {

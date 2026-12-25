@@ -4,7 +4,7 @@
 
 const STORAGE_KEY = 'bakimrehberim_saved_plans';
 
-window.getSavedPlans = function() {
+window.getSavedPlans = function () {
     try {
         let data = localStorage.getItem(STORAGE_KEY);
         if (!data) data = localStorage.getItem('nursiplan_saved_plans');
@@ -15,7 +15,7 @@ window.getSavedPlans = function() {
     }
 };
 
-window.savePlanToStorage = function(planObject) {
+window.savePlanToStorage = function (planObject) {
     const plans = window.getSavedPlans();
     if (!planObject.id) {
         planObject.id = 'plan_' + Date.now();
@@ -35,14 +35,14 @@ window.savePlanToStorage = function(planObject) {
     return planObject;
 };
 
-window.deletePlanFromStorage = function(planId) {
+window.deletePlanFromStorage = function (planId) {
     let plans = window.getSavedPlans();
     plans = plans.filter(p => p.id !== planId);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
     return plans;
 };
 
-window.generatePlanFormattedText = function(planObject) {
+window.generatePlanFormattedText = function (planObject) {
     const academic = planObject.academicInfo || {};
     let text = `====================================================\n`;
     text += `       HEMŞİRELİK BAKIM PLANI - HEMŞİRELİK REHBERİ\n`;
@@ -87,7 +87,7 @@ window.generatePlanFormattedText = function(planObject) {
 /**
  * Toast Notification Popup Helper
  */
-window.showToast = function(message, type = 'success') {
+window.showToast = function (message, type = 'success') {
     let container = document.getElementById('toast-container');
     if (!container) {
         container = document.createElement('div');
@@ -110,7 +110,7 @@ window.showToast = function(message, type = 'success') {
     }, 3500);
 };
 
-window.copyPlanToClipboard = function(planObject) {
+window.copyPlanToClipboard = function (planObject) {
     const text = window.generatePlanFormattedText(planObject);
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => {
@@ -123,7 +123,7 @@ window.copyPlanToClipboard = function(planObject) {
     }
 };
 
-window.fallbackCopyText = function(text) {
+window.fallbackCopyText = function (text) {
     const textArea = document.createElement("textarea");
     textArea.value = text;
     textArea.style.position = "fixed";
@@ -139,7 +139,7 @@ window.fallbackCopyText = function(text) {
     document.body.removeChild(textArea);
 };
 
-window.exportPlanAsText = function(planObject) {
+window.exportPlanAsText = function (planObject) {
     const text = window.generatePlanFormattedText(planObject);
     const dataStr = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
     const downloadAnchor = document.createElement('a');
@@ -151,7 +151,7 @@ window.exportPlanAsText = function(planObject) {
     window.showToast('📄 Metin dosyası (.txt) indirildi.', 'info');
 };
 
-window.exportPlanAsJSON = function(planObject) {
+window.exportPlanAsJSON = function (planObject) {
     const jsonStr = JSON.stringify(planObject, null, 2);
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(jsonStr);
     const downloadAnchor = document.createElement('a');
@@ -164,7 +164,7 @@ window.exportPlanAsJSON = function(planObject) {
     window.showToast('📤 JSON yedek dosyası indirildi.', 'success');
 };
 
-window.importPlanFromJSON = function(jsonString) {
+window.importPlanFromJSON = function (jsonString) {
     try {
         const parsed = JSON.parse(jsonString);
         if (parsed && (parsed.patientInfo || parsed.carePlans)) {
@@ -180,7 +180,7 @@ window.importPlanFromJSON = function(jsonString) {
     }
 };
 
-window.exportPlanAsWord = function(planObject) {
+window.exportPlanAsWord = function (planObject) {
     const p = planObject || (window.carePlanBuilder ? window.carePlanBuilder.currentPlan : {});
     const info = p.patientInfo || {};
     const vitals = info.vitals || {};
@@ -268,15 +268,23 @@ window.exportPlanAsWord = function(planObject) {
             </tr>
             <tr>
                 <td colspan="2"><strong>Yaşam Bulguları:</strong> ${[
-                    vitals.ates ? `Ateş: ${vitals.ates}°C` : '',
-                    vitals.spo2 ? `SpO2: %${vitals.spo2}` : '',
-                    (vitals.tansiyonSystolic && vitals.tansiyonDiastolic) ? `Tansiyon: ${vitals.tansiyonSystolic}/${vitals.tansiyonDiastolic} mmHg` : '',
-                    vitals.nabiz ? `Nabız: ${vitals.nabiz}/dk` : '',
-                    vitals.solunum ? `Solunum: ${vitals.solunum}/dk` : '',
-                    (vitals.agri && vitals.agri !== '0') ? `Ağrı Skoru: ${vitals.agri}/10` : ''
-                ].filter(Boolean).join(' | ') || 'Belirtilmedi'}</td>
+            vitals.ates ? `Ateş: ${vitals.ates}°C` : '',
+            vitals.spo2 ? `SpO2: %${vitals.spo2}` : '',
+            (vitals.tansiyonSystolic && vitals.tansiyonDiastolic) ? `Tansiyon: ${vitals.tansiyonSystolic}/${vitals.tansiyonDiastolic} mmHg` : '',
+            vitals.nabiz ? `Nabız: ${vitals.nabiz}/dk` : '',
+            vitals.solunum ? `Solunum: ${vitals.solunum}/dk` : '',
+            (vitals.agri && vitals.agri !== '0') ? `Ağrı Skoru: ${vitals.agri}/10` : ''
+        ].filter(Boolean).join(' | ') || 'Belirtilmedi'}</td>
             </tr>
         </table>
+        ${(() => {
+            const gEntries = Object.entries(plan.gordonFSO || {}).filter(([, val]) => val && String(val).trim());
+            if (!gEntries.length) return '';
+            return `<table class="info-table" style="margin-top: 6pt;">
+                <tr><td colspan="2" style="background-color:#0d9488; color:#ffffff; font-weight:bold;">📋 Gordon'un Fonksiyonel Sağlık Örüntüleri (FSÖ) Değerlendirmesi</td></tr>
+                ${gEntries.map(([k, val]) => `<tr><td style="width:35%;"><strong>${k}</strong></td><td style="width:65%;">${val}</td></tr>`).join('')}
+            </table>`;
+        })()}
 
         <table>
             <thead>
@@ -359,7 +367,7 @@ window.exportPlanAsWord = function(planObject) {
     }
 };
 
-window._ensureHtml2PdfLoaded = function() {
+window._ensureHtml2PdfLoaded = function () {
     if (typeof html2pdf !== 'undefined') return Promise.resolve();
     if (window._html2pdfPromise) return window._html2pdfPromise;
     window._html2pdfPromise = new Promise((resolve, reject) => {
@@ -373,7 +381,7 @@ window._ensureHtml2PdfLoaded = function() {
     return window._html2pdfPromise;
 };
 
-window.exportPlanAsPDF = function(planObject) {
+window.exportPlanAsPDF = function (planObject) {
     if (typeof html2pdf === 'undefined') {
         const pdfBtn = document.getElementById('export-pdf-btn');
         const prevHtml = pdfBtn ? pdfBtn.innerHTML : '';
@@ -563,6 +571,16 @@ window.exportPlanAsPDF = function(planObject) {
                 <span style="margin-left:6px;color:#075985;font-weight:700;">[İB] İşbirliği</span> (Multidisipliner ekip ile) •
                 <span style="margin-left:6px;color:#92400e;font-weight:700;">[BD] Bağımlı</span> (Hekim istemi/order gerektiren)
             </div>
+            ${(() => {
+                const gEntries = Object.entries(currentPlan.gordonFSO || {}).filter(([, val]) => val && String(val).trim());
+                if (!gEntries.length) return '';
+                return `<div style="border:1px solid #0d9488; border-radius:5px; padding:6px 8px; margin-bottom:6px; background:#f8fafc; font-size:8.6px;">
+                    <div style="font-weight:800; color:#0f766e; margin-bottom:3px;">📋 Gordon'un Fonksiyonel Sağlık Örüntüleri (FSÖ)</div>
+                    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:2px 10px;">
+                        ${gEntries.map(([k, val]) => `<div><strong>${k}:</strong> ${val}</div>`).join('')}
+                    </div>
+                </div>`;
+            })()}
             ${rowsBlocksHtml}
             <div class="pdf-keep-together" style="page-break-inside: avoid; break-inside: avoid; margin-top: 10px;">
                 <table style="width: 100%; border-collapse: separate; border-spacing: 10px 0; margin-bottom: 6px;">
@@ -628,11 +646,11 @@ window.exportPlanAsPDF = function(planObject) {
     }
 };
 
-window.printCarePlan = function() {
+window.printCarePlan = function () {
     window.print();
 };
 
-window.exportFullSystemBackupJSON = function() {
+window.exportFullSystemBackupJSON = function () {
     const backupData = {
         app: 'Hemşirelik Rehberi',
         timestamp: new Date().toISOString(),
@@ -653,7 +671,7 @@ window.exportFullSystemBackupJSON = function() {
     if (window.showToast) window.showToast('📦 Tüm sistem verileri başarıyla yedeklendi!', 'success');
 };
 
-window.importFullSystemBackupJSON = function(jsonString) {
+window.importFullSystemBackupJSON = function (jsonString) {
     try {
         const parsed = JSON.parse(jsonString);
         if (parsed.savedPlans && Array.isArray(parsed.savedPlans)) {

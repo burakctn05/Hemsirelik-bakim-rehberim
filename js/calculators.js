@@ -464,5 +464,66 @@ window.calculatePediatricPercentile = function(ageYears, ageMonths, gender, weig
     };
 };
 
+/**
+ * 14. APGAR Yenidoğan Değerlendirme Skoru (0 - 10 Puan)
+ */
+window.calculateAPGAR = function(appearance, pulse, grimace, activity, respiration) {
+    const total = Number(appearance || 0) + Number(pulse || 0) + Number(grimace || 0) + Number(activity || 0) + Number(respiration || 0);
+    let status = '';
+    let alertClass = '';
+    let actions = [];
+
+    if (total >= 7) {
+        status = 'NORMAL / İYİ DURUM (7 - 10 Puan)';
+        alertClass = 'alert-success';
+        actions = [
+            'Rutin yenidoğan bakımı uygulanır (kurulama, ısıtma, ten tene temas).',
+            '1. ve 5. dakika APGAR puanları kaydedilir.'
+        ];
+    } else if (total >= 4) {
+        status = 'ORTA DERECEDE DEPRESYON (4 - 6 Puan)';
+        alertClass = 'alert-warning';
+        actions = [
+            'Hava yolu açıklığı sağlanır, gerekirse nazofarengeal aspirasyon yapılır.',
+            'Taktil uyaran ve serbest akışlı oksijen / balon-maske ventilasyon hazırlığı yapılır.',
+            '5., 10., 15. ve 20. dakikalarda APGAR skoru tekrarlanır.'
+        ];
+    } else {
+        status = 'AĞIR DEPRESYON / ACİL RESÜSİTASYON (0 - 3 Puan)';
+        alertClass = 'alert-danger';
+        actions = [
+            'Derhal Yenidoğan Resüsitasyon Protokolü (NRP) başlatılır!',
+            'Pozitif basınçlı ventilasyon (PBV), göğüs kompresyonu ve pediatri/neonatoloji ekibi çağrısı yapılır.'
+        ];
+    }
+
+    return { total, status, alertClass, actions };
+};
+
+/**
+ * 15. Kilo Bazlı Pediatrik İlaç Doz Hesaplayıcı (mg/kg/gün)
+ */
+window.calculatePediatricDose = function(weightKg, mgPerKgDay, dosesPerDay = 2, concMgPerMl = 0) {
+    const kg = parseFloat(weightKg);
+    const doseRate = parseFloat(mgPerKgDay);
+    const freq = parseInt(dosesPerDay, 10) || 1;
+    const conc = parseFloat(concMgPerMl);
+
+    if (isNaN(kg) || isNaN(doseRate) || kg <= 0 || kg > 150 || doseRate <= 0 || doseRate > 2000) {
+        return { error: 'Lütfen geçerli kilo (0.5 - 150 kg) ve günlük doz (mg/kg/gün) giriniz.' };
+    }
+
+    const totalDailyMg = kg * doseRate;
+    const singleDoseMg = totalDailyMg / freq;
+    const singleDoseMl = (!isNaN(conc) && conc > 0) ? (singleDoseMg / conc).toFixed(2) : null;
+
+    return {
+        totalDailyMg: totalDailyMg.toFixed(1),
+        singleDoseMg: singleDoseMg.toFixed(1),
+        singleDoseMl,
+        freq
+    };
+};
+
 
 

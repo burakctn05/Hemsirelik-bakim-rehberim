@@ -29,7 +29,9 @@
         content="Ücretsiz hemşirelik bakım planı oluşturucu, 2026 güncel NANDA-I hemşirelik tanıları, NIC/NOC girişimleri ve 14 hazır hemşirelik bakım planı örneği (PDF/Word indir).">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:site_name" content="Hemşirelik Rehberi">
-    <meta property="og:image" content="https://hemsirelikrehberi.com.tr/assets/logo.png">
+    <meta property="og:image" content="https://hemsirelikrehberi.com.tr/assets/og-card.png?v=12.0">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +40,7 @@
         content="Hemşirelik Bakım Planı Oluşturucu &amp; NANDA Tanıları (PDF) | Hemşirelik Rehberi">
     <meta name="twitter:description"
         content="Ücretsiz hemşirelik bakım planı oluşturucu, 2026 güncel NANDA-I hemşirelik tanıları, NIC/NOC girişimleri ve 14 hazır hemşirelik bakım planı örneği (PDF/Word indir).">
-    <meta name="twitter:image" content="https://hemsirelikrehberi.com.tr/assets/logo.png">
+    <meta name="twitter:image" content="https://hemsirelikrehberi.com.tr/assets/og-card.png?v=12.0">
 
     <!-- Google Fonts Preconnect & Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,14 +51,14 @@
 
     <!-- Manifest & Favicon -->
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=11.2">
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/logo.png?v=11.2">
-    <link rel="apple-touch-icon" href="assets/logo.png?v=11.2">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=12.0">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/logo.png?v=12.0">
+    <link rel="apple-touch-icon" href="assets/logo.png?v=12.0">
 
     <!-- CSS Stylesheets -->
-    <link rel="stylesheet" href="css/main.css?v=11.0">
-    <link rel="stylesheet" href="css/components.css?v=11.0">
-    <link rel="stylesheet" href="css/print.css?v=11.0">
+    <link rel="stylesheet" href="css/main.css?v=12.0">
+    <link rel="stylesheet" href="css/components.css?v=12.0">
+    <link rel="stylesheet" href="css/print.css?v=12.0">
 
     <!-- JSON-LD Structured Data for Google Rich Snippets & Top Rankings -->
         <script type="application/ld+json" id="jsonld-schema">
@@ -96,7 +98,7 @@
                     ← Geri
                 </button>
                 <div class="logo-main-group" onclick="switchTab('home')" style="cursor: pointer;">
-                    <img src="assets/logo.png?v=11.2" alt="Hemşirelik Rehberi Logo" class="app-logo-img">
+                    <img src="assets/logo.png?v=12.0" alt="Hemşirelik Rehberi Logo" class="app-logo-img">
                     <div class="brand-text">
                         <div class="brand-title">Hemşirelik Rehberi</div>
                         <p class="brand-subtext">
@@ -294,6 +296,10 @@
                         </svg>
                         Hızlı Arama<span class="desktop-only-hint"> (Ctrl + K)</span>
                     </button>
+                    <button type="button" class="btn btn-lg btn-outline" onclick="window.shareSiteOnWhatsApp()"
+                        style="flex: 0 1 auto; min-width: 165px; justify-content: center; border-color: #10b981; color: #047857;">
+                        📲 WhatsApp'ta Paylaş
+                    </button>
                 </div>
             </div>
 
@@ -335,8 +341,8 @@
                         </svg>
                     </div>
                     <div>
-                        <div class="stat-number">13</div>
-                        <div class="stat-label">Klinik Ölçek & Persentil</div>
+                        <div class="stat-number">16</div>
+                        <div class="stat-label">Klinik Ölçek &amp; Lab Referans</div>
                     </div>
                 </div>
                 <div class="stat-card">
@@ -400,7 +406,7 @@
                             </div>
                             <div class="portal-card-title">Klinik Ölçekler & Dozaj</div>
                             <div class="portal-card-desc">
-                                GKS, Braden, Norton, İtaki &amp; Morse Düşme, MAP, Sıvı Dengesi (24s), IV Damla Hızı, Doz Hesaplayıcı, Parkland Yanık ve Pediatrik Persentil.
+                                GKS, APGAR, Braden, Norton, İtaki &amp; Morse Düşme, MAP, Sıvı Dengesi, IV Damla Hızı, Pediatrik Doz (mg/kg), Parkland Yanık ve Normal Lab Değerleri.
                             </div>
                         </div>
                         <button class="btn btn-sm btn-secondary portal-card-btn" data-goto-tab="calculators">
@@ -1921,6 +1927,36 @@
                             </div>
                         </div>
 
+                        <!-- Gordon's 11 Functional Health Patterns (FSÖ) Collapsible Assessment -->
+                        <details class="gordon-fso-accordion" id="gordon-fso-accordion" style="margin-top: 20px; border: 1.5px solid rgba(13, 148, 136, 0.3); border-radius: 12px; background: var(--bg-surface); overflow: hidden;">
+                            <summary style="padding: 12px 16px; cursor: pointer; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; user-select: none;">
+                                <span>📋 Gordon'un 11 Fonksiyonel Sağlık Örüntüleri (FSÖ) Değerlendirmesi <small style="font-weight: 500; color: var(--text-secondary);">(İsteğe Bağlı — PDF/Word'e Eklenir)</small></span>
+                                <span style="font-size: 0.85rem; color: var(--primary);">Aç / Kapat ▾</span>
+                            </summary>
+                            <div style="padding: 14px 16px 16px; border-top: 1px dashed var(--border);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Yalnızca doldurduğunuz başlıklar akademik bakım planı önizlemesine, Word ve PDF çıktısına otomatik eklenir.</span>
+                                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                        <button type="button" class="btn btn-sm btn-outline" id="fill-sample-gordon-btn">🎲 Örnek FSÖ Doldur</button>
+                                        <button type="button" class="btn btn-sm btn-secondary" id="clear-gordon-btn">🧹 FSÖ Temizle</button>
+                                    </div>
+                                </div>
+                                <div class="grid-2" style="gap: 10px;">
+                                    <div class="form-group"><label class="form-label" for="fso-saglik">1. Sağlığı Algılama – Sağlığın Yönetimi</label><input type="text" id="fso-saglik" class="form-control gordon-fso-input" data-fso-key="1. Sağlığı Algılama &amp; Yönetimi" placeholder="Örn. Hastalığının farkında, ilaçlarına uyumlu"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-beslenme">2. Beslenme – Metabolik Durum</label><input type="text" id="fso-beslenme" class="form-control gordon-fso-input" data-fso-key="2. Beslenme – Metabolik Durum" placeholder="Örn. İştahsızlık mevcut, oral alımı azalmış"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-bosaltim">3. Boşaltım</label><input type="text" id="fso-bosaltim" class="form-control gordon-fso-input" data-fso-key="3. Boşaltım" placeholder="Örn. 3 gündür defekasyon yok, idrar normal"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-aktivite">4. Aktivite – Egzersiz</label><input type="text" id="fso-aktivite" class="form-control gordon-fso-input" data-fso-key="4. Aktivite – Egzersiz" placeholder="Örn. Dispne nedeniyle efor intoleransı"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-uyku">5. Uyku – Dinlenme</label><input type="text" id="fso-uyku" class="form-control gordon-fso-input" data-fso-key="5. Uyku – Dinlenme" placeholder="Örn. Gece ağrı nedeniyle sık uyanıyor"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-bilissel">6. Bilişsel – Algısal Durum</label><input type="text" id="fso-bilissel" class="form-control gordon-fso-input" data-fso-key="6. Bilişsel – Algısal Durum" placeholder="Örn. Bilinç açık, oryante ve koopere"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-benlik">7. Kendini Algılama – Benlik Kavramı</label><input type="text" id="fso-benlik" class="form-control gordon-fso-input" data-fso-key="7. Kendini Algılama – Benlik" placeholder="Örn. Hastanede yatmaya bağlı kaygı ifade ediyor"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-rol">8. Rol – İlişki</label><input type="text" id="fso-rol" class="form-control gordon-fso-input" data-fso-key="8. Rol – İlişki" placeholder="Örn. Aile desteği güçlü, eşi refakatçi"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-cinsellik">9. Cinsellik – Üreme</label><input type="text" id="fso-cinsellik" class="form-control gordon-fso-input" data-fso-key="9. Cinsellik – Üreme" placeholder="Örn. Menopoz / normal üreme öyküsü"></div>
+                                    <div class="form-group"><label class="form-label" for="fso-stres">10. Başa Çıkma – Stres Toleransı</label><input type="text" id="fso-stres" class="form-control gordon-fso-input" data-fso-key="10. Başa Çıkma – Stres Toleransı" placeholder="Örn. Derin nefes ve aile desteği ile baş ediyor"></div>
+                                    <div class="form-group" style="grid-column: 1 / -1;"><label class="form-label" for="fso-deger">11. Değer – İnanç</label><input type="text" id="fso-deger" class="form-control gordon-fso-input" data-fso-key="11. Değer – İnanç" placeholder="Örn. Manevi değerleri güçlü, tedaviye saygılı"></div>
+                                </div>
+                            </div>
+                        </details>
+
                         <div
                             style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                             <button type="button" class="btn btn-secondary" id="clear-patient-form-btn-bottom">
@@ -2129,6 +2165,10 @@
                                     sonra devam etmek için planınızı dosya olarak kaydedin</span>
                             </span>
                         </div>
+                        <button type="button" class="btn btn-outline" onclick="window.shareSiteOnWhatsApp()"
+                            title="Sınıf arkadaşlarınla WhatsApp üzerinden paylaş">
+                            📲 WhatsApp'ta Paylaş
+                        </button>
                         <button type="button" class="btn btn-outline" onclick="goToWizardStep(1)"
                             style="margin-left: auto;">
                             ➕ Yeni Hasta / Plan Başlat
@@ -3689,6 +3729,190 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Row 7: APGAR Score & Pediatric Weight-Based Dose -->
+            <div class="grid-2" style="margin-top: 24px;">
+                <!-- 14. APGAR Yenidoğan Skoru -->
+                <div class="card calc-accordion-card" id="calc-card-apgar" style="background: linear-gradient(135deg, rgba(236,72,153,0.06), #ffffff); border: 2px solid #ec4899; border-radius: var(--radius-md);">
+                    <div class="card-header calc-accordion-header" onclick="toggleCalcAccordion(this)">
+                        <div class="card-title">
+                            <span class="card-icon" style="background: #fce7f3; color: #db2777;">🍼</span>
+                            <div>
+                                <h3 style="margin: 0; font-size: 1.1rem;">APGAR Yenidoğan Skoru (0 - 10)</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 2px 0 0 0;">1. ve 5. Dakika Yenidoğan Değerlendirmesi</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="badge" style="background: #ec4899; color: #ffffff; font-weight: 700;">Yenidoğan</span>
+                            <span class="calc-accordion-chevron">▼</span>
+                        </div>
+                    </div>
+                    <div class="calc-accordion-body">
+                        <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">Doğum sonrası 1. ve 5. dakikada bebeğin klinik durumunu 5 kriter üzerinden puanlar.</p>
+                        <div class="form-group">
+                            <label class="form-label" for="apgar-appearance">A - Görünüm / Cilt Rengi (Appearance)</label>
+                            <select id="apgar-appearance" class="form-select apgar-input">
+                                <option value="2">2 - Tamamen pembe</option>
+                                <option value="1">1 - Gövde pembe, ekstremiteler mor (Akrosiyanoz)</option>
+                                <option value="0">0 - Tamamen soluk veya siyanotik</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apgar-pulse">P - Kalp Tepe Atımı / Nabız (Pulse)</label>
+                            <select id="apgar-pulse" class="form-select apgar-input">
+                                <option value="2">2 - ≥ 100 atım/dk</option>
+                                <option value="1">1 - &lt; 100 atım/dk</option>
+                                <option value="0">0 - Nabız yok</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apgar-grimace">G - Refleks Yanıtı (Grimace)</label>
+                            <select id="apgar-grimace" class="form-select apgar-input">
+                                <option value="2">2 - Kuvvetli ağlama / öksürme / hapşırma</option>
+                                <option value="1">1 - Yüz buruşturma / zayıf tepki</option>
+                                <option value="0">0 - Yanıt yok</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apgar-activity">A - Kas Tonusu (Activity)</label>
+                            <select id="apgar-activity" class="form-select apgar-input">
+                                <option value="2">2 - Aktif hareket / iyi fleksiyon</option>
+                                <option value="1">1 - Ekstremitelerde hafif fleksiyon</option>
+                                <option value="0">0 - Gevşek / hipotonik</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apgar-respiration">R - Solunum Çabası (Respiration)</label>
+                            <select id="apgar-respiration" class="form-select apgar-input">
+                                <option value="2">2 - Düzenli solunum, kuvvetli ağlama</option>
+                                <option value="1">1 - Yavaş, düzensiz solunum / zayıf inleme</option>
+                                <option value="0">0 - Solunum yok</option>
+                            </select>
+                        </div>
+                        <div style="margin-top: 12px; text-align: center; background: #fdf2f8; padding: 10px; border-radius: var(--radius-sm); border: 1px solid #fbcfe8;">
+                            <h4 style="color: #be185d; margin-bottom: 2px;">Toplam APGAR Puanı</h4>
+                            <div id="apgar-score-display" style="font-size: 2rem; font-weight: 800; color: #db2777;">10 / 10</div>
+                        </div>
+                        <div id="apgar-interpretation" class="alert alert-success" style="margin-top: 10px;">NORMAL / İYİ DURUM (7 - 10 Puan)</div>
+                        <ul id="apgar-actions-list" style="padding-left: 18px; font-size: 0.84rem; color: var(--text-secondary); margin-top: 6px;"></ul>
+                        <div style="margin-top: 12px; text-align: center;">
+                            <button type="button" class="btn btn-sm btn-secondary" id="clear-apgar-btn">🧹 Formu Temizle</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. Kilo Bazlı Pediatrik Doz Hesaplayıcı -->
+                <div class="card calc-accordion-card" id="calc-card-peddose" style="background: linear-gradient(135deg, rgba(59,130,246,0.06), #ffffff); border: 2px solid #3b82f6; border-radius: var(--radius-md);">
+                    <div class="card-header calc-accordion-header" onclick="toggleCalcAccordion(this)">
+                        <div class="card-title">
+                            <span class="card-icon" style="background: #dbeafe; color: #2563eb;">⚖️</span>
+                            <div>
+                                <h3 style="margin: 0; font-size: 1.1rem;">Kilo Bazlı Pediatrik Doz (mg/kg/gün)</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 2px 0 0 0;">Günlük &amp; Tek Seferlik Doz / mL Hesabı</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="badge" style="background: #3b82f6; color: #ffffff; font-weight: 700;">Pediatri Doz</span>
+                            <span class="calc-accordion-chevron">▼</span>
+                        </div>
+                    </div>
+                    <div class="calc-accordion-body">
+                        <p style="font-size: 0.86rem; margin-bottom: 14px; color: var(--text-secondary);">Çocuğun kilosu ve günlük mg/kg dozuna göre tek seferde verilecek mg ve şurup/flakon mL miktarını hesaplar.</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="peddose-weight">Çocuk Kilosu (kg)</label>
+                                <input type="number" inputmode="decimal" min="0" max="150" step="0.1" id="peddose-weight" class="form-control" placeholder="Örn. 14">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="peddose-rate">Günlük Doz (mg/kg/gün)</label>
+                                <input type="number" inputmode="decimal" min="0" max="2000" step="0.1" id="peddose-rate" class="form-control" placeholder="Örn. 50">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="peddose-freq">Günlük Bölünmüş Doz</label>
+                                <select id="peddose-freq" class="form-select">
+                                    <option value="1">1x1 (24 saatte bir)</option>
+                                    <option value="2" selected>2x1 (12 saatte bir)</option>
+                                    <option value="3">3x1 (8 saatte bir)</option>
+                                    <option value="4">4x1 (6 saatte bir)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="peddose-conc">Konsantrasyon (mg/mL - İsteğe Bağlı)</label>
+                                <input type="number" inputmode="decimal" min="0" max="5000" step="0.1" id="peddose-conc" class="form-control" placeholder="Örn. 50 (250mg/5mL)">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px; margin-top: 12px;">
+                            <button type="button" class="btn btn-primary btn-sm" id="calc-peddose-btn">🧮 Pediatrik Doz Hesapla</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="clear-peddose-btn">🧹 Formu Temizle</button>
+                        </div>
+                        <div id="peddose-result-output" style="margin-top: 12px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 16. Normal Laboratuvar Değerleri Hızlı Referans Kartı -->
+            <div class="card calc-accordion-card" id="calc-card-labref" style="margin-top: 24px; background: linear-gradient(135deg, rgba(16,185,129,0.05), #ffffff); border: 2px solid #0d9488; border-radius: var(--radius-md);">
+                <div class="card-header calc-accordion-header" onclick="toggleCalcAccordion(this)">
+                    <div class="card-title">
+                        <span class="card-icon" style="background: #ccfbf1; color: #0f766e;">🧪</span>
+                        <div>
+                            <h3 style="margin: 0; font-size: 1.1rem;">Normal Laboratuvar Değerleri &amp; Hemşirelik Referansı</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 2px 0 0 0;">Hemogram, Elektrolit, Biyokimya, Koagülasyon &amp; Kan Gazı</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="badge badge-primary">Lab Referans</span>
+                        <span class="calc-accordion-chevron">▼</span>
+                    </div>
+                </div>
+                <div class="calc-accordion-body">
+                    <div class="form-row" style="margin-bottom: 12px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="lab-ref-search">Parametre Ara</label>
+                            <input type="text" id="lab-ref-search" class="form-control" placeholder="Örn. Potasyum, Hgb, Kreatinin, INR...">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="lab-ref-cat">Panel Filtresi</label>
+                            <select id="lab-ref-cat" class="form-select">
+                                <option value="all">Tüm Lab Panelleri</option>
+                                <option value="hemogram">Hemogram (Tam Kan)</option>
+                                <option value="elektrolit">Elektrolit &amp; Böbrek</option>
+                                <option value="biyokimya">Karaciğer &amp; Metabolik</option>
+                                <option value="koagulasyon">Koagülasyon &amp; Kan Gazı</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="seo-sample-table" id="lab-ref-table" style="min-width: 600px;">
+                            <thead>
+                                <tr>
+                                    <th>Parametre</th>
+                                    <th>Normal Referans Aralığı</th>
+                                    <th>Hemşirelik Kritik Uyarı Noktası</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-lab-cat="hemogram"><td><strong>Hemoglobin (Hgb)</strong></td><td>Erkek: 13.5–17.5 g/dL • Kadın: 12.0–15.5 g/dL</td><td>&lt; 7 g/dL kritik anemi / eritrosit süspansiyonu hazırlığı; taşikardi ve solukluk izlemi.</td></tr>
+                                <tr data-lab-cat="hemogram"><td><strong>Hematokrit (Hct)</strong></td><td>Erkek: %41–50 • Kadın: %36–44</td><td>Düşüklük kanama/anemi, yükseklik hemokonsantrasyon (dehidratasyon) göstergesi.</td></tr>
+                                <tr data-lab-cat="hemogram"><td><strong>Lökosit (WBC)</strong></td><td>4.000 – 10.500 /mm³ (4.0–10.5 ×10³/µL)</td><td>&gt; 11.000 enfeksiyon/inflamasyon; &lt; 1.000 (nötropeni) ters izolasyon ve ateş takibi.</td></tr>
+                                <tr data-lab-cat="hemogram"><td><strong>Trombosit (PLT)</strong></td><td>150.000 – 450.000 /mm³</td><td>&lt; 50.000 kanama riski (IM enjeksiyon, sert diş fırçası ve supozituvardan kaçınılır).</td></tr>
+                                <tr data-lab-cat="elektrolit"><td><strong>Sodyum (Na⁺)</strong></td><td>135 – 145 mEq/L</td><td>&lt; 135 hiponatremi (nöbet/konfüzyon riski); &gt; 145 hipernatremi (nörolojik takip, hızlı düzeltilmez).</td></tr>
+                                <tr data-lab-cat="elektrolit"><td><strong>Potasyum (K⁺)</strong></td><td>3.5 – 5.0 mEq/L</td><td>&lt; 3.5 veya &gt; 5.5 ölümcül EKG/aritmi riski! K⁺ IV kesinlikle puşe yapılmaz, yavaş infüze edilir.</td></tr>
+                                <tr data-lab-cat="elektrolit"><td><strong>Kalsiyum (Ca⁺⁺)</strong></td><td>8.5 – 10.5 mg/dL</td><td>&lt; 8.5 tetani, Chvostek/Trousseau bulgusu, laringospazm riski.</td></tr>
+                                <tr data-lab-cat="elektrolit"><td><strong>Üre / BUN</strong></td><td>Üre: 10–50 mg/dL • BUN: 7–20 mg/dL</td><td>Böbrek fonksiyonu ve dehidratasyon takibi; saatlik idrar çıkışı (≥0.5 mL/kg/saat) izlenir.</td></tr>
+                                <tr data-lab-cat="elektrolit"><td><strong>Kreatinin</strong></td><td>0.6 – 1.3 mg/dL</td><td>Böbrek hasarının en özgül göstergesi; nefrotoksik ilaç ve kontrast öncesi mutlaka bakılır.</td></tr>
+                                <tr data-lab-cat="biyokimya"><td><strong>Açlık Kan Glukozu</strong></td><td>70 – 100 mg/dL</td><td>&lt; 70 hipoglisemi (terleme, tremor, bilinç bulanıklığı); &gt; 250 keton/DKA riski.</td></tr>
+                                <tr data-lab-cat="biyokimya"><td><strong>AST / ALT</strong></td><td>AST: 10–40 U/L • ALT: 7–56 U/L</td><td>Hepatoselüler hasar belirteci; hepatotoksik ilaçlarda (parasetamol, statin vb.) izlenir.</td></tr>
+                                <tr data-lab-cat="biyokimya"><td><strong>CRP (C-Reaktif Protein)</strong></td><td>&lt; 5 mg/L (0–0.5 mg/dL)</td><td>Akut inflamasyon ve enfeksiyon takibinde WBC ile birlikte değerlendirilir.</td></tr>
+                                <tr data-lab-cat="koagulasyon"><td><strong>INR</strong></td><td>Normal: 0.8–1.2 • Varfarin Hedef: 2.0–3.0</td><td>&gt; 4.0 ciddi kanama riski; diş eti/idrar/gaita kanaması ve ekimoz izlemi yapılır.</td></tr>
+                                <tr data-lab-cat="koagulasyon"><td><strong>Arteriyel pH / PaCO₂ / HCO₃⁻</strong></td><td>pH: 7.35–7.45 • PaCO₂: 35–45 • HCO₃⁻: 22–26</td><td>Asit-baz dengesi (solunumsal vs metabolik asidoz/alkaloz) analizi için AKG ile izlenir.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </section>
 
 
@@ -4710,14 +4934,14 @@
     </nav>
 
     <!-- Script Sequence (html2pdf is lazy-loaded on demand when user clicks PDF Export) -->
-    <script src="js/nandaData.js?v=11.0"></script>
-    <script src="js/templatesData.js?v=11.0"></script>
-    <script src="js/calculators.js?v=11.0"></script>
-    <script src="js/carePlanBuilder.js?v=11.0"></script>
-    <script src="js/storage.js?v=11.0"></script>
-    <script src="js/blogData.js?v=11.0"></script>
-    <script src="js/blogApp.js?v=11.0"></script>
-    <script src="js/app.js?v=11.0"></script>
+    <script src="js/nandaData.js?v=12.0"></script>
+    <script src="js/templatesData.js?v=12.0"></script>
+    <script src="js/calculators.js?v=12.0"></script>
+    <script src="js/carePlanBuilder.js?v=12.0"></script>
+    <script src="js/storage.js?v=12.0"></script>
+    <script src="js/blogData.js?v=12.0"></script>
+    <script src="js/blogApp.js?v=12.0"></script>
+    <script src="js/app.js?v=12.0"></script>
 </body>
 
 </html>

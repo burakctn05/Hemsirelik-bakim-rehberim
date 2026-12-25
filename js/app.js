@@ -21,9 +21,9 @@ function debounce(func, wait = 150) {
 }
 
 // NIC Autonomy Helper Function (🟢 Bağımsız, 🟡 İşbirlikli, 🔴 Bağımlı)
-window.getNicAutonomyInfo = function(nicText) {
+window.getNicAutonomyInfo = function (nicText) {
     if (!nicText) return { cleanText: '', type: 'independent', badgeHtml: '<span class="nic-autonomy-badge nic-badge-independent">🟢 Bağımsız Girişim</span>' };
-    
+
     let text = String(nicText).trim();
     let type = '';
 
@@ -61,10 +61,10 @@ window.getNicAutonomyInfo = function(nicText) {
 };
 
 // 2026-2027 Academic Year Splash Dismiss Function
-window.dismissWelcomeSplash = function() {
+window.dismissWelcomeSplash = function () {
     const splash = document.getElementById('welcome-splash-overlay');
     if (!splash) return;
-    
+
     splash.classList.add('fade-out');
     splash.style.opacity = '0';
     splash.style.pointerEvents = 'none';
@@ -92,7 +92,7 @@ window.APP_ROUTES = [
     { path: '/klinik-hesaplayicilar', tab: 'calculators' },
     { path: '/nanda-hemsirelik-tanilari', tab: 'dictionary' },
     { path: '/kayitli-bakim-planlari', tab: 'saved' },
-    
+
     // Blog & Rehber Rotaları
     { path: '/blog', tab: 'blog' },
     { path: '/blog/hemsirelik-bakim-plani-nedir', tab: 'blog', articleSlug: 'hemsirelik-bakim-plani-nedir' },
@@ -112,7 +112,7 @@ window.APP_ROUTES = [
     { path: '/kan-gazi-analizi', tab: 'calculators', calcId: 'kan-gazlari' }
 ];
 
-window.getPathForTab = function(targetTab, articleSlug) {
+window.getPathForTab = function (targetTab, articleSlug) {
     if (targetTab === 'builder') return '/hemsirelik-bakim-plani-olustur/';
     if (targetTab === 'templates') return '/klinik-vaka-bakim-planlari/';
     if (targetTab === 'calculators') return '/klinik-hesaplayicilar/';
@@ -125,7 +125,7 @@ window.getPathForTab = function(targetTab, articleSlug) {
     return '/';
 };
 
-window.resolveRouteFromPath = function(pathname) {
+window.resolveRouteFromPath = function (pathname) {
     if (!pathname) return { path: '/', tab: 'home' };
     const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
     const match = window.APP_ROUTES.find(r => r.path === cleanPath || r.path === pathname || (r.path + '/') === pathname);
@@ -246,7 +246,7 @@ window.ROUTE_METADATA = {
     }
 };
 
-window.updateLiveSEOMetadata = function(pathOrTab) {
+window.updateLiveSEOMetadata = function (pathOrTab) {
     let targetPath = typeof pathOrTab === 'string' && pathOrTab.startsWith('/') ? pathOrTab : window.getPathForTab(pathOrTab);
     const cleanPath = targetPath ? targetPath.replace(/\/$/, '') || '/' : '/';
     const slashPath = cleanPath === '/' ? '/' : cleanPath + '/';
@@ -287,10 +287,10 @@ window.updateLiveSEOMetadata = function(pathOrTab) {
 };
 
 // Global Tab Switcher Function - SPA History API Integrated (Clean Paths)
-window.switchTab = function(targetTab, pushHistory = true) {
+window.switchTab = function (targetTab, pushHistory = true) {
     if (!targetTab) return;
     currentActiveTab = targetTab;
-    
+
     // 1. Update Navigation Buttons (Both Desktop Header Nav & Mobile Bottom Nav)
     const navButtons = document.querySelectorAll('.nav-tab, .mobile-nav-btn');
     navButtons.forEach(btn => {
@@ -345,7 +345,7 @@ window.switchTab = function(targetTab, pushHistory = true) {
                 if (location.pathname !== targetPath) {
                     history.pushState({ tab: targetTab, step: currentStep }, '', targetPath);
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     }
 
@@ -357,7 +357,7 @@ window.switchTab = function(targetTab, pushHistory = true) {
 /**
  * Akıllı Geri Yönlendirme (Sol üst geri butonu veya tarayıcı geri okuna basıldığında siteden çıkışı önler!)
  */
-window.handleSmartAppBack = function(fromPopState = false) {
+window.handleSmartAppBack = function (fromPopState = false) {
     if (currentActiveTab === 'builder') {
         if (currentStep > 1) {
             window.goToWizardStep(currentStep - 1, !fromPopState);
@@ -373,7 +373,7 @@ window.handleSmartAppBack = function(fromPopState = false) {
     }
 };
 
-window.updateHomeRecentPlanBanner = function() {
+window.updateHomeRecentPlanBanner = function () {
     const banner = document.getElementById('home-recent-plan-banner');
     if (!banner) return;
 
@@ -418,7 +418,7 @@ window.updateHomeRecentPlanBanner = function() {
     `;
 };
 
-window.updateTopLeftBackButtonUI = function() {
+window.updateTopLeftBackButtonUI = function () {
     const btn = document.getElementById('global-top-left-back-btn');
     if (!btn) return;
     if (currentActiveTab === 'home') {
@@ -434,7 +434,7 @@ window.updateTopLeftBackButtonUI = function() {
 };
 
 // Tarayıcı Geri/İleri (Popstate) Etkinliğini Dinleme - Siteden Çıkışı Engeller
-window.addEventListener('popstate', function(event) {
+window.addEventListener('popstate', function (event) {
     if (event.state && event.state.tab) {
         const targetTab = event.state.tab;
         const targetStep = event.state.step || 1;
@@ -455,7 +455,7 @@ window.addEventListener('popstate', function(event) {
 try {
     const initRoute = window.resolveRouteFromPath(location.pathname);
     history.replaceState({ tab: initRoute.tab || 'home', step: 1 }, '', location.pathname);
-} catch (e) {}
+} catch (e) { }
 
 function runAppInitialization() {
     const safeExec = (fn, name) => {
@@ -501,12 +501,12 @@ function initServiceWorker() {
     }
 }
 
-window.openPWAHelpModal = function() {
+window.openPWAHelpModal = function () {
     const modal = document.getElementById('pwa-help-modal');
     if (modal) modal.classList.add('active');
 };
 
-window.closePWAHelpModal = function() {
+window.closePWAHelpModal = function () {
     const modal = document.getElementById('pwa-help-modal');
     if (modal) modal.classList.remove('active');
 };
@@ -520,7 +520,7 @@ function getDiagnosisTitle(cp) {
 
 function initAcademicAndChipsHandlers() {
     const academicInputs = ['academic-university', 'academic-faculty', 'academic-course', 'academic-instructor', 'academic-hospital', 'academic-student', 'academic-date'];
-    
+
     const updateAcademicState = () => {
         const info = {
             university: document.getElementById('academic-university')?.value || '',
@@ -626,7 +626,7 @@ function initCarePlanWizard() {
     const stepItems = document.querySelectorAll('.step-item');
     const stepPanels = document.querySelectorAll('.wizard-step-panel');
 
-    window.triggerAuto10PlansAndGoToStep = function(targetStep = 4) {
+    window.triggerAuto10PlansAndGoToStep = function (targetStep = 4) {
         if (typeof window.validateStep1Vitals === 'function' && !window.validateStep1Vitals()) {
             if (window.showToast) window.showToast('⚠️ Lütfen kırmızı ile işaretli yaşam bulgularına geçerli fizyolojik değerler giriniz.', 'danger');
             return;
@@ -665,7 +665,7 @@ function initCarePlanWizard() {
         window.goToWizardStep(targetStep);
     };
 
-    window.goToWizardStep = function(stepNum, pushHistory = true) {
+    window.goToWizardStep = function (stepNum, pushHistory = true) {
         if (stepNum < 1 || stepNum > 4) return;
         if (stepNum >= 2 && typeof syncFormToState === 'function') {
             syncFormToState();
@@ -706,7 +706,7 @@ function initCarePlanWizard() {
                 if (location.pathname !== targetPath) {
                     history.pushState({ tab: 'builder', step: currentStep }, '', targetPath);
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     };
 
@@ -720,7 +720,7 @@ function initCarePlanWizard() {
         'vital-solunum-input': { min: 4, max: 80, errorId: 'vital-solunum-error', hint: '4 - 80 /dk' }
     };
 
-    window.validateStep1Vitals = function() {
+    window.validateStep1Vitals = function () {
         let allValid = true;
         Object.keys(VITAL_LIMITS).forEach(inputId => {
             const rule = VITAL_LIMITS[inputId];
@@ -847,7 +847,7 @@ function initCarePlanWizard() {
 
     // Modal Add Diagnosis Handlers
     const addDiagModal = document.getElementById('add-diagnosis-modal');
-    window.closeModal = function() {
+    window.closeModal = function () {
         if (addDiagModal) addDiagModal.classList.remove('active');
     };
 
@@ -968,7 +968,7 @@ function initCarePlanWizard() {
         if (window.showToast) window.showToast('🧹 Form ve yaşam bulguları temizlendi.', 'info');
     };
 
-    window.clearActiveDraftHandler = function() {
+    window.clearActiveDraftHandler = function () {
         const form = document.getElementById('patient-info-form');
         if (form) form.reset();
 
@@ -993,7 +993,7 @@ function initCarePlanWizard() {
         try {
             localStorage.removeItem('bakimrehberim_active_draft');
             localStorage.removeItem('nursiplan_active_draft');
-        } catch (e) {}
+        } catch (e) { }
 
         const draftEl = document.getElementById('draft-autosave-indicator');
         if (draftEl) {
@@ -1066,32 +1066,74 @@ function initCarePlanWizard() {
             date: document.getElementById('academic-date')?.value || ''
         };
         carePlanBuilder.setAcademicInfo(academic);
+
+        const gordonData = {};
+        document.querySelectorAll('.gordon-fso-input').forEach(inp => {
+            const key = inp.getAttribute('data-fso-key');
+            const val = (inp.value || '').trim();
+            if (key && val) gordonData[key] = val;
+        });
+        if (typeof carePlanBuilder.setGordonFSO === 'function') {
+            carePlanBuilder.currentPlan.gordonFSO = gordonData;
+            carePlanBuilder.saveDraft();
+        }
     }
 
+    document.getElementById('fill-sample-gordon-btn')?.addEventListener('click', () => {
+        const samples = {
+            'fso-saglik': 'Hastalığının farkında, düzenli ilaç kullanımına uyumlu',
+            'fso-beslenme': 'İştahsızlık mevcut, günlük oral sıvı alımı 1200 mL civarında',
+            'fso-bosaltim': 'Son 2 gündür defekasyon yok, idrar çıkışı yeterli',
+            'fso-aktivite': 'Eforla birlikte dispne ve çabuk yorulma mevcut',
+            'fso-uyku': 'Gece ağrı ve öksürük nedeniyle kesintili uyku',
+            'fso-bilissel': 'Bilinç açık, yer-zaman-kişi oryantasyonu tam',
+            'fso-benlik': 'Hastalığına bağlı hafif düzeyde kaygı ifade ediyor',
+            'fso-rol': 'Aile içi iletişim güçlü, eşi aktif refakatçi',
+            'fso-cinsellik': 'Yaşına uygun normal üreme öyküsü',
+            'fso-stres': 'Aile desteği ve solunum egzersizleri ile baş ediyor',
+            'fso-deger': 'Manevi inançları güçlü, bakım sürecine işbirlikçi'
+        };
+        Object.keys(samples).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = samples[id];
+        });
+        syncFormToState();
+        if (window.showToast) window.showToast('📋 Örnek Gordon FSÖ verileri dolduruldu.', 'success');
+    });
+
+    document.getElementById('clear-gordon-btn')?.addEventListener('click', () => {
+        document.querySelectorAll('.gordon-fso-input').forEach(el => { el.value = ''; });
+        if (carePlanBuilder.currentPlan) {
+            carePlanBuilder.currentPlan.gordonFSO = {};
+            carePlanBuilder.saveDraft();
+        }
+        if (window.showToast) window.showToast('🧹 Gordon FSÖ alanları temizlendi.', 'info');
+    });
+
     // Final Save / Export / Copy / JSON Backup Buttons & Handlers
-    window.saveCurrentPlanHandler = function() {
+    window.saveCurrentPlanHandler = function () {
         syncFormToState();
         const saved = window.savePlanToStorage(carePlanBuilder.currentPlan);
         const name = saved?.patientInfo?.name || 'Hasta';
         if (window.showToast) window.showToast(`💾 "${name}" bakım planı başarıyla kaydedildi!`, 'success');
     };
 
-    window.copyCurrentPlanHandler = function() {
+    window.copyCurrentPlanHandler = function () {
         syncFormToState();
         window.copyPlanToClipboard(carePlanBuilder.currentPlan);
     };
 
-    window.exportCurrentPlanAsWord = function() {
+    window.exportCurrentPlanAsWord = function () {
         syncFormToState();
         window.exportPlanAsWord(carePlanBuilder.currentPlan);
     };
 
-    window.exportCurrentPlanAsPDF = function() {
+    window.exportCurrentPlanAsPDF = function () {
         syncFormToState();
         window.exportPlanAsPDF(carePlanBuilder.currentPlan);
     };
 
-    window.exportCurrentPlanAsJSON = function() {
+    window.exportCurrentPlanAsJSON = function () {
         syncFormToState();
         window.exportPlanAsJSON(carePlanBuilder.currentPlan);
     };
@@ -1167,7 +1209,7 @@ function updateSmartSuggestionsUI() {
 
 let currentStep2CategoryFilter = 'all';
 
-window.filterStep2Category = function(catId) {
+window.filterStep2Category = function (catId) {
     currentStep2CategoryFilter = catId;
     renderDiagnosisSelectionGrid();
 };
@@ -1188,9 +1230,9 @@ function renderDiagnosisSelectionGrid() {
             <button class="category-pill ${currentStep2CategoryFilter === 'favorites' ? 'active' : ''}" onclick="filterStep2Category('favorites')">⭐ Favorilerim (${favorites.length})</button>
             <button class="category-pill ${currentStep2CategoryFilter === 'common' ? 'active' : ''}" onclick="filterStep2Category('common')">🔥 En Çok Kullanılanlar</button>
             ${categories.map(cat => {
-                const count = diagnoses.filter(d => d.category === cat.id).length;
-                return `<button class="category-pill ${currentStep2CategoryFilter === cat.id ? 'active' : ''}" onclick="filterStep2Category('${cat.id}')">${cat.name} (${count})</button>`;
-            }).join('')}
+        const count = diagnoses.filter(d => d.category === cat.id).length;
+        return `<button class="category-pill ${currentStep2CategoryFilter === cat.id ? 'active' : ''}" onclick="filterStep2Category('${cat.id}')">${cat.name} (${count})</button>`;
+    }).join('')}
         </div>`;
 
     // Filter Diagnoses
@@ -1253,7 +1295,7 @@ function renderDiagnosisSelectionGrid() {
     renderSelectedDiagnosesSummary();
 }
 
-window.openAddDiagnosisModal = function(diagId) {
+window.openAddDiagnosisModal = function (diagId) {
     const nandaList = window.NANDA_DIAGNOSES || [];
     const diag = nandaList.find(d => d.id === diagId);
     if (!diag) return;
@@ -1308,13 +1350,13 @@ window.openAddDiagnosisModal = function(diagId) {
     if (modal) modal.classList.add('active');
 };
 
-window.openSelectedDiagnosesDrawer = function() {
+window.openSelectedDiagnosesDrawer = function () {
     const backdrop = document.getElementById('selected-diagnoses-drawer-backdrop');
     if (backdrop) backdrop.classList.add('active');
     updateMobileSelectedDockUI();
 };
 
-window.closeSelectedDiagnosesDrawer = function() {
+window.closeSelectedDiagnosesDrawer = function () {
     const backdrop = document.getElementById('selected-diagnoses-drawer-backdrop');
     if (backdrop) backdrop.classList.remove('active');
 };
@@ -1343,20 +1385,20 @@ function updateMobileSelectedDockUI() {
             if (currentStep === 2) {
                 if (dockBtn) {
                     dockBtn.innerHTML = 'İleri: Özelleştir (Adım 3) →';
-                    dockBtn.onclick = function() { window.goToWizardStep(3); };
+                    dockBtn.onclick = function () { window.goToWizardStep(3); };
                 }
                 if (drawerBtn) {
                     drawerBtn.innerHTML = 'İleri: Detayları Özelleştir (Adım 3) →';
-                    drawerBtn.onclick = function() { window.closeSelectedDiagnosesDrawer(); window.goToWizardStep(3); };
+                    drawerBtn.onclick = function () { window.closeSelectedDiagnosesDrawer(); window.goToWizardStep(3); };
                 }
             } else if (currentStep === 3) {
                 if (dockBtn) {
                     dockBtn.innerHTML = 'İleri: Önizleme & PDF (Adım 4) →';
-                    dockBtn.onclick = function() { window.goToWizardStep(4); };
+                    dockBtn.onclick = function () { window.goToWizardStep(4); };
                 }
                 if (drawerBtn) {
                     drawerBtn.innerHTML = 'İleri: Önizleme & PDF (Adım 4) →';
-                    drawerBtn.onclick = function() { window.closeSelectedDiagnosesDrawer(); window.goToWizardStep(4); };
+                    drawerBtn.onclick = function () { window.closeSelectedDiagnosesDrawer(); window.goToWizardStep(4); };
                 }
             }
         } else {
@@ -1411,13 +1453,13 @@ function renderSelectedDiagnosesSummary() {
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
                 ${items.map(cp => {
-                    const isMain = cp.isMainPlan !== false;
-                    return `
+        const isMain = cp.isMainPlan !== false;
+        return `
                     <span class="badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: ${isMain ? 'rgba(239, 68, 68, 0.15)' : 'rgba(59, 130, 246, 0.15)'}; color: ${isMain ? '#ef4444' : '#3b82f6'}; border: 1px solid ${isMain ? '#ef4444' : '#3b82f6'};">
                         ${isMain ? '🔴 Ana Plan:' : '🔵 Yan Plan:'} ${getDiagnosisTitle(cp)}
                         <span style="cursor: pointer; font-weight: bold; margin-left: 4px;" onclick="removeDiagnosisItem('${cp.diagnosisId}')" title="Kaldır">✕</span>
                     </span>`;
-                }).join('')}
+    }).join('')}
             </div>
         </div>`;
 }
@@ -1485,9 +1527,9 @@ function renderStep3CustomizationList() {
                         <strong style="color: var(--info);">NIC Girişimleri (${(cp.nic || []).length}):</strong>
                         <ul style="padding-left: 0; list-style: none; margin-top: 6px;">
                             ${(cp.nic || []).map(n => {
-                                const autonomy = window.getNicAutonomyInfo(n);
-                                return `<li style="margin-bottom: 6px;">${autonomy.badgeHtml} <span style="font-size: 0.86rem; color: var(--text-primary);">${autonomy.cleanText}</span></li>`;
-                            }).join('')}
+            const autonomy = window.getNicAutonomyInfo(n);
+            return `<li style="margin-bottom: 6px;">${autonomy.badgeHtml} <span style="font-size: 0.86rem; color: var(--text-primary);">${autonomy.cleanText}</span></li>`;
+        }).join('')}
                         </ul>
                     </div>
                 </div>
@@ -1502,7 +1544,7 @@ function renderStep3CustomizationList() {
     }).join('');
 }
 
-window.toggleStep3Accordion = function(headerEl) {
+window.toggleStep3Accordion = function (headerEl) {
     if (!headerEl) return;
     const card = headerEl.closest('.step3-accordion-card');
     if (!card) return;
@@ -1519,7 +1561,7 @@ window.toggleStep3Accordion = function(headerEl) {
     }
 };
 
-window.removeDiagnosisItem = function(diagId) {
+window.removeDiagnosisItem = function (diagId) {
     carePlanBuilder.removeCarePlanItem(diagId);
     renderDiagnosisSelectionGrid();
 };
@@ -1573,6 +1615,16 @@ function renderCarePlanPreviewTable() {
     if (v.agri && v.agri !== '0') vitalParts.push(`Ağrı: ${v.agri}/10`);
     const vitalsDisplayText = vitalParts.length > 0 ? vitalParts.join(' | ') : 'Belirtilmedi';
 
+    const gordonEntries = Object.entries(carePlanBuilder.currentPlan.gordonFSO || {}).filter(([, val]) => val && String(val).trim());
+    const gordonSummaryHtml = gordonEntries.length > 0 ? `
+        <div class="gordon-fso-summary-box" style="background: var(--bg-card); border: 1.5px solid rgba(13, 148, 136, 0.35); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;">
+            <div style="font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; font-size: 0.94rem;">📋 Gordon'un Fonksiyonel Sağlık Örüntüleri (FSÖ) Değerlendirmesi</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 14px; font-size: 0.84rem;">
+                ${gordonEntries.map(([k, val]) => `<div><strong>${k}:</strong> ${val}</div>`).join('')}
+            </div>
+        </div>
+    ` : '';
+
     html += `
         <div class="patient-print-summary">
             <div><strong>Hasta Adı Soyadı:</strong> ${info.name || 'Belirtilmedi'}</div>
@@ -1587,6 +1639,7 @@ function renderCarePlanPreviewTable() {
                 <span style="font-size: 0.8rem; font-weight: 600; color: var(--secondary);">NANDA-I • NIC • NOC Uyumlu</span>
             </div>
         </div>
+        ${gordonSummaryHtml}
 
         <div class="autonomy-legend-box">
             <strong style="color: var(--primary-dark);"> Hemşirelik Girişimleri (NIC) Otonomi Sınıflandırması:</strong>
@@ -1647,16 +1700,16 @@ function renderCarePlanPreviewTable() {
                     <td>
                         <ul class="table-bullet-list">
                             ${(cp.nic || []).map((n, idxNic) => {
-                                const autonomy = window.getNicAutonomyInfo(n);
-                                const r = rationalesList.length > 1 ? rationalesList[idxNic] : null;
-                                return `
+                const autonomy = window.getNicAutonomyInfo(n);
+                const r = rationalesList.length > 1 ? rationalesList[idxNic] : null;
+                return `
                                     <li style="margin-bottom: 8px;">
                                         <div style="margin-bottom: 3px;">${autonomy.badgeHtml}</div>
                                         <div style="font-size: 0.86rem; line-height: 1.45;">${autonomy.cleanText}</div>
                                         ${r ? `<div style="font-size: 0.75rem; color: #0284c7; font-style: italic; margin-top: 2px;">🔬 Gerekçe: ${r}</div>` : ''}
                                     </li>
                                 `;
-                            }).join('')}
+            }).join('')}
                         </ul>
                         ${rationalesList.length === 1 ? `<div style="margin-top: 6px; font-size: 0.76rem; color: #0284c7; font-style: italic; background: rgba(2,132,199,0.08); padding: 5px 8px; border-radius: 6px;">🔬 <strong>Bilimsel Gerekçe:</strong> ${rationalesList[0]}</div>` : ''}
                         ${cp.frequency ? `<div style="margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--secondary); background: rgba(59,130,246,0.15); padding: 4px 8px; border-radius: 6px;">⏱️ Sıklık/Zaman: <strong>${cp.frequency}</strong></div>` : ''}
@@ -1790,7 +1843,7 @@ function initCalculators() {
     });
 
     // Fall Risk Scale Tab Switcher (İtaki <-> Morse)
-    window.switchFallScaleTab = function(scale) {
+    window.switchFallScaleTab = function (scale) {
         const itakiPanel = document.getElementById('fall-panel-itaki');
         const morsePanel = document.getElementById('fall-panel-morse');
         const itakiBtn = document.getElementById('fall-tab-itaki-btn');
@@ -1846,6 +1899,77 @@ function initCalculators() {
         updateMorseHandler();
     });
 
+    // 3b. APGAR Yenidoğan Skoru (0 - 10 Puan)
+    const apgarInputs = document.querySelectorAll('.apgar-input');
+    const updateApgarHandler = () => {
+        const a = document.getElementById('apgar-appearance')?.value || 2;
+        const p = document.getElementById('apgar-pulse')?.value || 2;
+        const g = document.getElementById('apgar-grimace')?.value || 2;
+        const act = document.getElementById('apgar-activity')?.value || 2;
+        const r = document.getElementById('apgar-respiration')?.value || 2;
+        if (typeof window.calculateAPGAR !== 'function') return;
+        const res = window.calculateAPGAR(a, p, g, act, r);
+        const scoreEl = document.getElementById('apgar-score-display');
+        if (scoreEl) scoreEl.textContent = `${res.total} / 10`;
+        const interpEl = document.getElementById('apgar-interpretation');
+        if (interpEl) {
+            interpEl.textContent = res.status;
+            interpEl.className = `alert ${res.alertClass}`;
+        }
+        const actionsList = document.getElementById('apgar-actions-list');
+        if (actionsList) actionsList.innerHTML = res.actions.map(x => `<li>${x}</li>`).join('');
+    };
+    apgarInputs.forEach(sel => sel.addEventListener('change', updateApgarHandler));
+    updateApgarHandler();
+    document.getElementById('clear-apgar-btn')?.addEventListener('click', () => {
+        apgarInputs.forEach(sel => { sel.value = '2'; });
+        updateApgarHandler();
+    });
+
+    // 3c. Kilo Bazlı Pediatrik Doz Hesaplayıcı (mg/kg/gün)
+    document.getElementById('calc-peddose-btn')?.addEventListener('click', () => {
+        const w = document.getElementById('peddose-weight')?.value;
+        const rate = document.getElementById('peddose-rate')?.value;
+        const freq = document.getElementById('peddose-freq')?.value || 2;
+        const conc = document.getElementById('peddose-conc')?.value || 0;
+        const res = window.calculatePediatricDose ? window.calculatePediatricDose(w, rate, freq, conc) : null;
+        const out = document.getElementById('peddose-result-output');
+        if (!out) return;
+        if (res && !res.error) {
+            out.innerHTML = `
+                <div class="alert alert-success">
+                    <strong>💊 Günlük Toplam Doz:</strong> ${res.totalDailyMg} mg/gün<br>
+                    <strong>💉 Tek Seferlik Doz (${res.freq}x1):</strong> ${res.singleDoseMg} mg
+                    ${res.singleDoseMl ? `<br><strong>💧 Çekilecek/Verilecek Hacim:</strong> ${res.singleDoseMl} mL` : ''}
+                </div>`;
+        } else {
+            out.innerHTML = `<div class="alert alert-danger">⚠️ ${res?.error || 'Lütfen geçerli değerler giriniz.'}</div>`;
+        }
+    });
+    document.getElementById('clear-peddose-btn')?.addEventListener('click', () => {
+        ['peddose-weight', 'peddose-rate', 'peddose-conc'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        const f = document.getElementById('peddose-freq');
+        if (f) f.value = '2';
+        const out = document.getElementById('peddose-result-output');
+        if (out) out.innerHTML = '';
+    });
+
+    // 3d. Normal Laboratuvar Değerleri Arama & Filtre
+    const filterLabRefTable = () => {
+        const q = (document.getElementById('lab-ref-search')?.value || '').toLowerCase().trim();
+        const cat = document.getElementById('lab-ref-cat')?.value || 'all';
+        document.querySelectorAll('#lab-ref-table tbody tr').forEach(tr => {
+            const textMatch = !q || tr.textContent.toLowerCase().includes(q);
+            const catMatch = cat === 'all' || tr.getAttribute('data-lab-cat') === cat;
+            tr.style.display = (textMatch && catMatch) ? '' : 'none';
+        });
+    };
+    document.getElementById('lab-ref-search')?.addEventListener('input', filterLabRefTable);
+    document.getElementById('lab-ref-cat')?.addEventListener('change', filterLabRefTable);
+
     document.getElementById('transfer-morse-btn')?.addEventListener('click', () => {
         const history = document.getElementById('morse-history')?.value || 0;
         const secondary = document.getElementById('morse-secondary')?.value || 0;
@@ -1896,7 +2020,7 @@ function initCalculators() {
                 category: diag.category,
                 etiology: 'Yatağa bağımlılık, nem ve doku basıncına bağlı olarak',
                 symptoms: `Braden Skoru: ${res.total}/23 (${res.riskLevel})`,
-                noc: res.recommendations || [ 'Doku bütünlüğü korunacak.' ],
+                noc: res.recommendations || ['Doku bütünlüğü korunacak.'],
                 nic: [
                     '2 saatte bir pozisyon verilecek.',
                     'Havalı yatak kurulacak.',
@@ -1930,7 +2054,7 @@ function initCalculators() {
                 category: diag.category,
                 etiology: 'İleri yaş, fiziksel immobilite ve denge kaybına bağlı olarak',
                 symptoms: `İtaki Düşme Skoru: ${res.total} Puan (${res.riskLabel})`,
-                noc: [ 'Düşme olayı ve fiziksel yaralanma yaşanmayacak.' ],
+                noc: ['Düşme olayı ve fiziksel yaralanma yaşanmayacak.'],
                 nic: res.actions || [
                     'Yatak kenarlıkları kaldırılacak.',
                     'Yatak en düşük seviyede kilitlenecek.',
@@ -2309,7 +2433,7 @@ function initCalculators() {
    4. Clinical Templates Library
    ========================================================================== */
 function initTemplateLibrary() {
-    window.renderTemplates = function(categoryFilter = 'all') {
+    window.renderTemplates = function (categoryFilter = 'all') {
         const container = document.getElementById('templates-list-container');
         if (!container) return;
 
@@ -2318,8 +2442,8 @@ function initTemplateLibrary() {
             // Preserve pre-rendered static HTML cards if CLINICAL_TEMPLATES is unavailable
             if (container.querySelectorAll('.feature-card').length > 0) return;
         }
-        const filtered = (categoryFilter === 'all') 
-            ? templates 
+        const filtered = (categoryFilter === 'all')
+            ? templates
             : templates.filter(t => t.category === categoryFilter || (t.tags && t.tags.some(tag => tag.toLowerCase().includes(categoryFilter))));
 
         if (filtered.length === 0) {
@@ -2348,7 +2472,7 @@ function initTemplateLibrary() {
         }).join('');
     };
 
-    window.filterTemplatesCategory = function(cat, btn) {
+    window.filterTemplatesCategory = function (cat, btn) {
         const pills = document.querySelectorAll('#template-branch-pills .category-pill');
         pills.forEach(p => p.classList.remove('active'));
         if (btn) btn.classList.add('active');
@@ -2357,7 +2481,7 @@ function initTemplateLibrary() {
     };
 
     function getCategoryLabel(cat) {
-        switch(cat) {
+        switch (cat) {
             case 'pediatri': return '👶 Pediatri & Çocuk';
             case 'kadin_dogum': return '🤰 Kadın Doğum & Lohusalık';
             case 'psikiatri': return '🧘 Psikiyatri & Ruh Sağlığı';
@@ -2376,7 +2500,7 @@ function initTemplateLibrary() {
     }
     window.renderTemplates('all');
 
-    window.loadTemplateIntoBuilder = function(templateId) {
+    window.loadTemplateIntoBuilder = function (templateId) {
         const templatesList = window.CLINICAL_TEMPLATES || [];
         const tmpl = templatesList.find(t => t.id === templateId);
         if (!tmpl) return;
@@ -2413,17 +2537,17 @@ function initTemplateLibrary() {
 /* ==========================================================================
    5. NANDA Dictionary View & Favorites Logic
    ========================================================================== */
-window.getFavoriteDiagnoses = function() {
+window.getFavoriteDiagnoses = function () {
     try {
         let data = localStorage.getItem('bakimrehberim_favorites');
         if (!data) data = localStorage.getItem('nursiplan_favorites');
         return data ? JSON.parse(data) : [];
-    } catch(e) {
+    } catch (e) {
         return [];
     }
 };
 
-window.toggleFavoriteDiagnosis = function(diagId) {
+window.toggleFavoriteDiagnosis = function (diagId) {
     let favorites = window.getFavoriteDiagnoses();
     if (favorites.includes(diagId)) {
         favorites = favorites.filter(id => id !== diagId);
@@ -2476,7 +2600,7 @@ function initNandaDictionary() {
                 d.definition.toLowerCase().includes(query) ||
                 (d.etiology || []).some(e => e.toLowerCase().includes(query)) ||
                 (d.symptoms || []).some(s => s.toLowerCase().includes(query));
-            
+
             let matchesCat = true;
             if (catFilter === 'favorites') {
                 matchesCat = favorites.includes(d.id);
@@ -2572,7 +2696,7 @@ function initNandaDictionary() {
     renderDictionary();
 }
 
-window.openDiagnosisDetailModal = function(diagId) {
+window.openDiagnosisDetailModal = function (diagId) {
     const nandaList = window.NANDA_DIAGNOSES || [];
     const diag = nandaList.find(d => d.id === diagId);
     if (!diag) return;
@@ -2582,7 +2706,7 @@ window.openDiagnosisDetailModal = function(diagId) {
 
     document.getElementById('detail-diag-code').textContent = diag.code;
     document.getElementById('detail-diag-title').textContent = diag.title;
-    
+
     const catObj = (window.NANDA_CATEGORIES || []).find(c => c.id === diag.category);
     const catEl = document.getElementById('detail-diag-category');
     if (catEl) {
@@ -2663,16 +2787,16 @@ window.openDiagnosisDetailModal = function(diagId) {
                     <div class="accordion-body">
                         <div style="display: flex; flex-direction: column; gap: 8px;">
                             ${(diag.nic || []).map((n, idx) => {
-                                const autonomy = window.getNicAutonomyInfo(n);
-                                const r = (diag.rationales || [])[idx] || (diag.rationales || [])[0];
-                                return `
+            const autonomy = window.getNicAutonomyInfo(n);
+            const r = (diag.rationales || [])[idx] || (diag.rationales || [])[0];
+            return `
                                     <div style="background: var(--bg-card-hover); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);">
                                         <div style="margin-bottom: 4px;">${autonomy.badgeHtml}</div>
                                         <div style="font-size: 0.88rem; font-weight: 600; color: var(--text-primary);">${autonomy.cleanText}</div>
                                         ${r ? `<div style="font-size: 0.82rem; color: #0284c7; margin-top: 4px; padding-left: 10px;">🔬 <em>Bilimsel Gerekçe: ${r}</em></div>` : ''}
                                     </div>
                                 `;
-                            }).join('')}
+        }).join('')}
                         </div>
                     </div>
                 </div>
@@ -2707,7 +2831,7 @@ window.openDiagnosisDetailModal = function(diagId) {
     modal.classList.add('active');
 };
 
-window.closeDetailModal = function() {
+window.closeDetailModal = function () {
     const modal = document.getElementById('nanda-detail-modal');
     if (modal) modal.classList.remove('active');
 };
@@ -2755,7 +2879,7 @@ function renderSavedPlansList() {
         </div>
     `).join('');
 
-    window.loadSavedPlanToBuilder = function(planId) {
+    window.loadSavedPlanToBuilder = function (planId) {
         const plans = window.getSavedPlans();
         const p = plans.find(item => item.id === planId);
         if (!p) return;
@@ -2788,7 +2912,7 @@ function renderSavedPlansList() {
         window.goToWizardStep(4);
     };
 
-    window.exportSavedPlanAsPDF = function(planId) {
+    window.exportSavedPlanAsPDF = function (planId) {
         const plans = window.getSavedPlans();
         const p = plans.find(item => item.id === planId);
         if (p) {
@@ -2798,19 +2922,19 @@ function renderSavedPlansList() {
         }
     };
 
-    window.exportSavedPlanAsWord = function(planId) {
+    window.exportSavedPlanAsWord = function (planId) {
         const plans = window.getSavedPlans();
         const p = plans.find(item => item.id === planId);
         if (p) window.exportPlanAsWord(p);
     };
 
-    window.exportSavedPlanAsText = function(planId) {
+    window.exportSavedPlanAsText = function (planId) {
         const plans = window.getSavedPlans();
         const p = plans.find(item => item.id === planId);
         if (p) window.exportPlanAsText(p);
     };
 
-    window.deleteSavedPlanItem = function(planId) {
+    window.deleteSavedPlanItem = function (planId) {
         if (confirm('Bu bakım planını silmek istediğinize emin misiniz?')) {
             window.deletePlanFromStorage(planId);
             renderSavedPlansList();
@@ -2853,7 +2977,7 @@ function initCommandPalette() {
 
     if (!backdrop || !searchInput || !resultsContainer) return;
 
-    window.openCommandPalette = function() {
+    window.openCommandPalette = function () {
         backdrop.classList.add('active');
         document.body.classList.add('modal-open');
         searchInput.value = '';
@@ -2861,7 +2985,7 @@ function initCommandPalette() {
         renderCmdResults('');
     };
 
-    window.closeCommandPalette = function() {
+    window.closeCommandPalette = function () {
         backdrop.classList.remove('active');
         document.body.classList.remove('modal-open');
     };
@@ -2993,7 +3117,7 @@ function initCommandPalette() {
         `).join('');
 
         window._activeCmdActions = results;
-        window.cmdExecAction = function(index) {
+        window.cmdExecAction = function (index) {
             if (window._activeCmdActions && window._activeCmdActions[index]) {
                 window._activeCmdActions[index].action();
             }
@@ -3045,10 +3169,10 @@ function initFluidBalanceCalculator() {
     if (clearBtn) {
         clearBtn.addEventListener('click', () => {
             ['fluid-in-oral', 'fluid-in-iv', 'fluid-in-blood', 'fluid-in-other',
-             'fluid-out-urine', 'fluid-out-drain', 'fluid-out-vomit', 'fluid-out-stool', 'fluid-out-other'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.value = '';
-            });
+                'fluid-out-urine', 'fluid-out-drain', 'fluid-out-vomit', 'fluid-out-stool', 'fluid-out-other'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
             outputContainer.innerHTML = '';
         });
     }
@@ -3199,12 +3323,12 @@ function initContactModal() {
 
     if (!modal) return;
 
-    window.openContactModal = function() {
+    window.openContactModal = function () {
         if (drawer) drawer.classList.remove('expanded');
         modal.classList.add('active');
     };
 
-    window.closeContactModal = function() {
+    window.closeContactModal = function () {
         modal.classList.remove('active');
     };
 
@@ -3263,15 +3387,15 @@ function initContactModal() {
 
             // Direct Mail Client launcher (100% direct to burakctn05@gmail.com without any third party activation requirement)
             const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent('[Hemşirelik Rehberi] ' + subject + ' - ' + name)}&body=${encodeURIComponent('Gönderen: ' + name + ' (' + email + ')\n\n' + message)}`;
-            
+
             // Also attempt background ping to FormSubmit so FormSubmit re-sends activation email to burakctn05@gmail.com
             try {
                 fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({ name: name, email: email, _subject: `[Hemşirelik Rehberi] ${subject} - ${name}`, message: message })
-                }).catch(() => {});
-            } catch (err) {}
+                }).catch(() => { });
+            } catch (err) { }
 
             // Launch native mail app
             window.location.href = mailtoUrl;
@@ -3296,11 +3420,11 @@ function initLegalModal() {
 
     if (!modal) return;
 
-    window.openLegalModal = function() {
+    window.openLegalModal = function () {
         modal.classList.add('active');
     };
 
-    window.closeLegalModal = function() {
+    window.closeLegalModal = function () {
         modal.classList.remove('active');
     };
 
@@ -3361,7 +3485,7 @@ function initDevAdminModal() {
 
     if (!modal) return;
 
-    window.openDevAdminModal = function() {
+    window.openDevAdminModal = function () {
         // Fetch fresh stats before opening
         const totalVisitsEl = document.getElementById('dev-stat-total-visits');
         const todayVisitsEl = document.getElementById('dev-stat-today-visits');
@@ -3370,12 +3494,12 @@ function initDevAdminModal() {
 
         const totalVisits = localStorage.getItem('dev_total_visits') || '1';
         const todayVisits = localStorage.getItem('dev_today_visits') || '1';
-        
+
         let savedPlansCount = 0;
         try {
             const plans = JSON.parse(localStorage.getItem('nursing_care_plans') || '[]');
             savedPlansCount = Array.isArray(plans) ? plans.length : 0;
-        } catch (e) {}
+        } catch (e) { }
 
         const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
         const deviceText = isMobile ? '📱 Mobil (Telefon/Tablet)' : '💻 Masaüstü Bilgisayar';
@@ -3388,14 +3512,14 @@ function initDevAdminModal() {
         modal.classList.add('active');
     };
 
-    window.closeDevAdminModal = function() {
+    window.closeDevAdminModal = function () {
         modal.classList.remove('active');
     };
 
     // 3 Fast Clicks Secret Gesture Listener
     let clickCount = 0;
     let clickTimer = null;
-    window.triggerDevBrandClick = function(e) {
+    window.triggerDevBrandClick = function (e) {
         if (e) e.preventDefault();
         if (window.getSelection) window.getSelection().removeAllRanges();
 
@@ -3433,10 +3557,10 @@ function initDevAdminModal() {
 /* ==========================================================================
    Theme Toggle System (Hastane Gece Nöbeti / Gece Modu)
    ========================================================================== */
-window.toggleThemeMode = function() {
+window.toggleThemeMode = function () {
     const isDark = document.body.classList.toggle('dark-theme');
     document.documentElement.classList.toggle('dark-theme', isDark);
-    
+
     const themeBtn = document.getElementById('theme-toggle-btn');
     const mobileThemeBtn = document.getElementById('mobile-theme-toggle-btn');
 
@@ -3514,32 +3638,32 @@ function handleHashRoute() {
             'kan-gazlari': '/kan-gazi-analizi'
         };
         const targetPath = calcMap[calcId] || '/klinik-hesaplayicilar';
-        try { history.replaceState({ tab: 'calculators' }, '', targetPath); } catch (e) {}
+        try { history.replaceState({ tab: 'calculators' }, '', targetPath); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('calculators', false);
     } else if (hash.startsWith('#sablon-')) {
         const templateId = hash.replace('#sablon-', '');
-        try { history.replaceState({ tab: 'templates' }, '', '/klinik-vaka-bakim-planlari'); } catch (e) {}
+        try { history.replaceState({ tab: 'templates' }, '', '/klinik-vaka-bakim-planlari'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('templates', false);
         if (typeof window.useTemplate === 'function') {
             setTimeout(() => window.useTemplate(templateId), 150);
         }
     } else if (hash === '#tani-rehberi') {
-        try { history.replaceState({ tab: 'dictionary' }, '', '/nanda-hemsirelik-tanilari'); } catch (e) {}
+        try { history.replaceState({ tab: 'dictionary' }, '', '/nanda-hemsirelik-tanilari'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('dictionary', false);
     } else if (hash === '#bakim-plani-olusturucu') {
-        try { history.replaceState({ tab: 'builder' }, '', '/hemsirelik-bakim-plani-olustur'); } catch (e) {}
+        try { history.replaceState({ tab: 'builder' }, '', '/hemsirelik-bakim-plani-olustur'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('builder', false);
     } else if (hash === '#klinik-hesaplayicilar') {
-        try { history.replaceState({ tab: 'calculators' }, '', '/klinik-hesaplayicilar'); } catch (e) {}
+        try { history.replaceState({ tab: 'calculators' }, '', '/klinik-hesaplayicilar'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('calculators', false);
     } else if (hash === '#hazir-sablonlar') {
-        try { history.replaceState({ tab: 'templates' }, '', '/klinik-vaka-bakim-planlari'); } catch (e) {}
+        try { history.replaceState({ tab: 'templates' }, '', '/klinik-vaka-bakim-planlari'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('templates', false);
     } else if (hash === '#kayitli-planlar') {
-        try { history.replaceState({ tab: 'saved' }, '', '/kayitli-bakim-planlari'); } catch (e) {}
+        try { history.replaceState({ tab: 'saved' }, '', '/kayitli-bakim-planlari'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('saved', false);
     } else if (hash === '#sss') {
-        try { history.replaceState({ tab: 'home' }, '', '/'); } catch (e) {}
+        try { history.replaceState({ tab: 'home' }, '', '/'); } catch (e) { }
         if (typeof window.switchTab === 'function') window.switchTab('home', false);
     }
 }
@@ -3555,7 +3679,7 @@ function handleInitialAppRoute() {
             const targetPath = tempUrl.pathname;
             const targetHash = tempUrl.hash;
 
-            try { history.replaceState({ tab: 'redirect' }, '', targetPath + targetHash); } catch (e) {}
+            try { history.replaceState({ tab: 'redirect' }, '', targetPath + targetHash); } catch (e) { }
 
             const match = window.resolveRouteFromPath(targetPath);
             if (match && match.tab) {
@@ -3593,7 +3717,7 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 
 // 1. Accordion Global Event Delegation
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     const trigger = e.target.closest('.accordion-trigger');
     if (trigger) {
         const panel = trigger.closest('.accordion-panel');
@@ -3604,7 +3728,7 @@ document.addEventListener('click', function(e) {
 });
 
 // 2. Calculator Category Filter Helper
-window.filterCalculatorsCategory = function(category, btn) {
+window.filterCalculatorsCategory = function (category, btn) {
     const container = document.getElementById('tab-calculators');
     if (!container) return;
 
@@ -3626,16 +3750,16 @@ window.filterCalculatorsCategory = function(category, btn) {
 
         if (category === 'noroloji' && (text.includes('glasgow') || text.includes('gks') || text.includes('nörolojik'))) matches = true;
         else if (category === 'basi-yarasi' && (text.includes('braden') || text.includes('norton') || text.includes('bası yarası'))) matches = true;
-        else if (category === 'ilac-sivi' && (text.includes('damla') || text.includes('dozaj') || text.includes('infüzyon') || text.includes('iv sıvı'))) matches = true;
+        else if (category === 'ilac-sivi' && (text.includes('damla') || text.includes('dozaj') || text.includes('pediatrik doz') || text.includes('infüzyon') || text.includes('iv sıvı') || text.includes('laboratuvar'))) matches = true;
         else if (category === 'dusme' && (text.includes('itaki') || text.includes('morse') || text.includes('düşme'))) matches = true;
-        else if (category === 'vki' && (text.includes('vücut kitle') || text.includes('vki') || text.includes('bilanço') || text.includes('sıvı dengesi') || text.includes('persentil'))) matches = true;
+        else if (category === 'vki' && (text.includes('vücut kitle') || text.includes('vki') || text.includes('bilanço') || text.includes('sıvı dengesi') || text.includes('persentil') || text.includes('apgar'))) matches = true;
 
         card.style.display = matches ? '' : 'none';
     });
 };
 
 // 3. Clinical Scales & Calculators Accordion Toggle Function
-window.toggleCalcAccordion = function(headerEl) {
+window.toggleCalcAccordion = function (headerEl) {
     if (!headerEl) return;
     const card = headerEl.closest('.calc-accordion-card');
     if (!card) return;
@@ -3663,7 +3787,7 @@ window.toggleCalcAccordion = function(headerEl) {
 /* ==========================================================================
    4. Mobile Menu Bottom Sheet & Wizard Sticky Action Bar
    ========================================================================== */
-window.toggleMobileMenuSheet = function(forceOpen) {
+window.toggleMobileMenuSheet = function (forceOpen) {
     const sheet = document.getElementById('mobile-menu-sheet');
     if (!sheet) return;
     const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !sheet.classList.contains('active');
@@ -3689,7 +3813,7 @@ window.toggleMobileMenuSheet = function(forceOpen) {
     }
 };
 
-window.updateWizardStickyBarUI = function() {
+window.updateWizardStickyBarUI = function () {
     const bar = document.getElementById('wizard-mobile-actions');
     if (!bar) return;
 
@@ -3706,7 +3830,7 @@ window.updateWizardStickyBarUI = function() {
         if (backBtn) {
             backBtn.style.visibility = step === 1 ? 'hidden' : 'visible';
             backBtn.textContent = step === 2 ? '← Hasta' : (step === 3 ? '← Tanı' : (step === 4 ? '← Düzenle' : '← Geri'));
-            backBtn.onclick = function() {
+            backBtn.onclick = function () {
                 if (step === 2) window.goToWizardStep(1);
                 else if (step === 3) window.goToWizardStep(2);
                 else if (step === 4) window.goToWizardStep(3);
@@ -3749,7 +3873,7 @@ window.updateWizardStickyBarUI = function() {
     }
 };
 
-window.wizardStickyNextHandler = function() {
+window.wizardStickyNextHandler = function () {
     const step = typeof currentStep !== 'undefined' ? currentStep : 1;
     if (step === 1) {
         if (typeof window.triggerAuto10PlansAndGoToStep === 'function') {
@@ -3771,6 +3895,54 @@ window.wizardStickyNextHandler = function() {
         }
     }
 };
+
+/* ==========================================================================
+   5. WhatsApp / Native Share & Ready-to-Enable GA4 / Clarity Analytics Hook
+   ========================================================================== */
+window.shareSiteOnWhatsApp = function () {
+    const shareUrl = 'https://hemsirelikrehberi.com.tr/';
+    const shareText = '🩺 Hemşirelik Rehberi: NANDA-I (2024-2026) bakım planı oluşturucu, 14 hazır vaka, 16 klinik ölçek (GKS, APGAR, Morse, Braden, Lab) ve ücretsiz PDF/Word çıktısı! 👉 ' + shareUrl;
+
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+        navigator.share({
+            title: 'Hemşirelik Rehberi - Bakım Planı & Klinik Asistan',
+            text: shareText,
+            url: shareUrl
+        }).catch(() => {
+            window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener');
+        });
+        return;
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener');
+};
+
+window.SITE_ANALYTICS_CONFIG = {
+    ga4MeasurementId: '', // Örn: 'G-XXXXXXXXXX' (Google Analytics 4 ölçüm kimliğinizi buraya yazabilirsiniz)
+    clarityProjectId: '' // Örn: 'xxxxxxxxxx' (Microsoft Clarity proje kimliğinizi buraya yazabilirsiniz)
+};
+
+window.initSiteAnalytics = function () {
+    const cfg = window.SITE_ANALYTICS_CONFIG || {};
+    if (cfg.ga4MeasurementId && /^G-[A-Z0-9]+$/i.test(cfg.ga4MeasurementId)) {
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga4MeasurementId;
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', cfg.ga4MeasurementId, { anonymize_ip: true });
+    }
+    if (cfg.clarityProjectId && /^[a-z0-9]+$/i.test(cfg.clarityProjectId)) {
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', cfg.clarityProjectId);
+    }
+};
+window.initSiteAnalytics();
+
 
 
 
